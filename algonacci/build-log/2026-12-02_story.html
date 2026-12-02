@@ -1,140 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, initial-scale=1" />
 <title>Algonacci Build Log — 2026-12-02</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="log.css">
 </head>
 <body>
-<main class="story">
-  <header class="id-row">
-    <div class="id-left"><span class="mark"></span><b>ALGONACCI</b><span>BUILD LOG</span></div>
-    <div class="id-right">02 DEC 2026 · WIB</div>
-  </header>
+<div class="canvas">
 
-  <section class="lead-block">
-    <h1>One UI baseline.<br>Ten desktop apps.</h1>
-    <p>Hari ini mostly ngerapihin Go desktop apps: MyGo v0.11.1, plus command palette, confirm, dan menu yang sama di semua app.</p>
-  </section>
+  <svg class="doodle" style="left:930px;top:30px" width="160" height="160" viewBox="0 0 160 160"><path d="M80 10 L92 66 L150 80 L92 94 L80 150 L68 94 L10 80 L68 66 Z" fill="none" stroke="#FF2D6F" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="doodle" style="left:880px;top:1500px" width="260" height="120" viewBox="0 0 260 120"><path d="M10 60 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#C8F03C" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="doodle" style="left:-30px;top:1700px" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="32" fill="none" stroke="#35E3C4" stroke-width="6"/></svg>
 
-  <section>
-    <div class="label-row"><span>24H · COMMITS BY AREA</span><span class="in-view">IN VIEW 09:30–10:45</span></div>
-    <svg id="day" width="912" height="216"></svg>
-  </section>
+  <div class="chip">ALGONACCI · BUILD LOG</div>
+  <div class="date">rabu, 2 des</div>
 
-  <section>
-    <svg id="zoom" width="912" height="372"></svg>
-  </section>
+  <h1 class="headline">hari ini bikin<br><span class="hl sodium">workflow</span> baru.</h1>
 
-  <section class="stats">
-    <div><b>55</b><span>COMMITS</span></div>
-    <div><b>13</b><span>REPOS</span></div>
-    <div><b>10/10</b><span>APPS ON v0.11.1</span></div>
-  </section>
+  <!-- A: orqestra workflow -->
+  <div class="card paper" style="left:58px;top:586px;width:572px;transform:rotate(-2.5deg)">
+    <div class="tape"></div>
+    <svg width="516" height="190" viewBox="0 0 516 190" font-family="IBM Plex Mono" font-size="24">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0A0A0D"/></marker></defs>
+      <g stroke="#0A0A0D" stroke-width="4" fill="none" marker-end="url(#ah)" stroke-linecap="round">
+        <path d="M108 44 C 140 44 150 120 182 132"/>
+        <path d="M288 132 C 320 120 326 54 352 46"/>
+        <path d="M446 72 C 470 110 470 130 446 150"/>
+      </g>
+      <rect x="2" y="16" width="104" height="56" rx="14" fill="#FF2D6F"/><text x="54" y="52" text-anchor="middle" fill="#0A0A0D">ide</text>
+      <rect x="186" y="104" width="100" height="56" rx="14" fill="#35E3C4"/><text x="236" y="140" text-anchor="middle" fill="#0A0A0D">naskah</text>
+      <rect x="356" y="16" width="120" height="56" rx="14" fill="#FFA524"/><text x="416" y="52" text-anchor="middle" fill="#0A0A0D">desain</text>
+      <rect x="322" y="128" width="120" height="56" rx="14" fill="#0A0A0D"/><text x="382" y="164" text-anchor="middle" fill="#C8F03C">posting</text>
+    </svg>
+    <h3 style="margin-top:14px">building Orqestra: created new workflow</h3>
+    <p>“Bikin Konten” — dari ide sampe siap posting, satu alur. Udah jalan di Mac mini.</p>
+  </div>
 
-  <section class="also">
-    <div class="also-h">ALSO TODAY</div>
-    <ul>
-      <li>Content Hub pindah server, email OTP jalan end-to-end</li>
-      <li>Rule baru buat agent: kerja selesai = branch + PR</li>
-      <li>Orqestra: workflow “Bikin Konten” live di Mac mini</li>
-    </ul>
-  </section>
-</main>
+  <div class="note" style="left:700px;top:610px;transform:rotate(5deg)">
+    71 menit<br>doang
+    <svg style="left:30px;top:100px" width="90" height="200" viewBox="0 0 90 200"><path d="M30 4 C 70 60 70 130 40 186" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round"/><path d="M26 166 L40 188 L60 170" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- B: ten apps -->
+  <div class="card magenta" style="left:612px;top:900px;width:408px;transform:rotate(4deg)">
+    <svg id="apps" width="352" height="132" viewBox="0 0 352 132"></svg>
+    <h3 style="margin-top:12px">10 desktop app, 1 UI baseline</h3>
+    <p>upgrade MyGo v0.11.1, command palette sama semua.</p>
+  </div>
+
+  <!-- C: content hub -->
+  <div class="card cyan" style="left:70px;top:1150px;width:480px;transform:rotate(2.5deg);display:flex;gap:18px;align-items:center">
+    <svg width="110" height="120" viewBox="0 0 110 120">
+      <path d="M8 56 L55 14 L102 56" fill="none" stroke="#0A0A0D" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="20" y="54" width="70" height="56" fill="#0A0A0D"/>
+      <rect x="44" y="76" width="22" height="34" fill="#35E3C4"/>
+      <path d="M84 6 l6 12 l12 6 l-12 6 l-6 12 l-6 -12 l-12 -6 l12 -6 Z" fill="#F2EFE9"/>
+    </svg>
+    <div><h3>Content Hub pindah rumah</h3><p>email OTP udah nyampe end-to-end.</p></div>
+  </div>
+
+  <!-- D: agent rule -->
+  <div class="card outline" style="left:520px;top:1380px;width:484px;transform:rotate(-3deg)">
+    <h3 style="font-size:40px">rule baru buat <span style="color:#C8F03C">agent</span></h3>
+    <p style="color:#A8A69F">kerja selesai = <b style="color:#F2EFE9">branch + PR</b>. Nggak ada lagi commit nyangkut di laptop.</p>
+  </div>
+
+  <div class="footer"><span>dirangkum dari <b>git log</b> + <b>second-brain</b></span><span><b>56</b> commits · <b>14</b> repos</span></div>
+</div>
 
 <script>
 const NS = "http://www.w3.org/2000/svg";
-const el = (p, tag, a = {}, text) => {
-  const n = document.createElementNS(NS, tag);
-  for (const k in a) n.setAttribute(k, a[k]);
-  if (text != null) n.textContent = text;
-  p.appendChild(n);
-  return n;
-};
-const m = t => { const [h, mm] = t.split(":").map(Number); return h * 60 + mm; };
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-
-const lanes = [
-  ["DESKTOP", "00:03 00:05 00:05 00:08 00:42 09:33 09:42 09:46 09:46 09:46 09:47 10:09 10:10 10:11 10:12 10:14 10:15 10:17 10:18 10:18 10:19 10:21 10:22 10:22 10:23 10:24 10:31 10:40 10:44 11:19"],
-  ["INFRA",   "09:08 09:08 10:06 10:21 10:34 11:08 11:20 11:31"],
-  ["SECURITY","00:09 00:13 00:16 00:33 00:42 00:47 11:22"],
-  ["AGENTS",  "09:14 09:14 09:20 09:20 21:02 21:02"],
-  ["ORQESTRA","13:11 13:27 21:11 21:13"],
-];
-const A0 = m("09:30"), A1 = m("10:45");
-
-// ── 24h strip ─────────────────────────────────────────────
-const day = document.getElementById("day");
-const LX = 148, RX = 912, laneH = 34, dTop = 8;
-const dx = t => LX + (t / 1440) * (RX - LX);
-lanes.forEach(([name, times], i) => {
-  const y = dTop + i * laneH + laneH / 2;
-  el(day, "text", { x: 0, y: y + 6, class: "lane" }, name);
-  el(day, "line", { x1: LX, x2: RX, y1: y, y2: y, class: "hair" });
-  times.split(" ").map(m).forEach(t => {
-    const inView = t >= A0 && t <= A1;
-    el(day, "line", { x1: dx(t), x2: dx(t), y1: y - 11, y2: y + 11, class: inView ? "tick in" : "tick out" });
-  });
-});
-const axisY = dTop + lanes.length * laneH + 14;
-el(day, "line", { x1: LX, x2: RX, y1: axisY - 6, y2: axisY - 6, class: "hair" });
-[0, 6, 12, 18, 24].forEach(h => {
-  const x = dx(h * 60);
-  el(day, "line", { x1: x, x2: x, y1: axisY - 12, y2: axisY - 6, class: "hair" });
-  el(day, "text", { x, y: axisY + 22, class: "axis", "text-anchor": h === 24 ? "end" : h === 0 ? "start" : "middle" }, String(h).padStart(2, "0"));
-});
-// aperture: two open vertical rules, measured from the time scale
-[A0, A1].forEach(t => el(day, "line", { x1: dx(t), x2: dx(t), y1: 0, y2: axisY - 6, class: "aperture" }));
-
-// ── magnified window ──────────────────────────────────────
-const zoom = document.getElementById("zoom");
-const apps = [
-  ["starter", "09:42", "09:33"],
-  ["memo",    "09:46", "10:11"],
-  ["recast",  "09:46", "10:09"],
-  ["recode",  "09:46", "10:14"],
-  ["daito",   "09:47", "10:17"],
-  ["gremlin", "10:10", "10:18"],
-  ["tomori",  "10:12", "10:21"],
-  ["kizuna",  "10:15", "10:22"],
-  ["sento",   "10:18", "10:23"],
-  ["vaulty",  "10:19", "10:24"],
-  ["nimbo",   "10:22", "10:31"],
-];
-const ZL = 148, ZR = 912, rowH = 25, zTop = 56;
-const zx = t => ZL + ((t - A0) / (A1 - A0)) * (ZR - ZL);
-// fan lines from aperture edges in the strip to the magnified field
-el(zoom, "line", { x1: dx(A0) - 0, y1: 0, x2: ZL, y2: zTop - 22, class: "fan" });
-el(zoom, "line", { x1: dx(A1), y1: 0, x2: ZR, y2: zTop - 22, class: "fan" });
-el(zoom, "line", { x1: ZL, x2: ZR, y1: zTop - 22, y2: zTop - 22, class: "hair" });
-apps.forEach(([name, up, base], i) => {
-  const y = zTop + i * rowH;
-  el(zoom, "text", { x: 0, y: y + 6, class: i === 0 ? "app starter" : "app" }, name);
-  el(zoom, "line", { x1: ZL, x2: ZR, y1: y, y2: y, class: "hair" });
-  const a = m(up), b = m(base);
-  const x1 = zx(Math.min(a, b)), x2 = zx(Math.max(a, b));
-  el(zoom, "line", { x1, x2, y1: y, y2: y, class: "span" });
-  el(zoom, "line", { x1: zx(a), x2: zx(a), y1: y - 9, y2: y + 9, class: "tick in" });
-  el(zoom, "rect", { x: zx(b) - 6, y: y - 6, width: 12, height: 12, class: "node" });
-});
-const zAxis = zTop + apps.length * rowH + 4;
-["09:30", "09:45", "10:00", "10:15", "10:30", "10:45"].forEach((t, i, arr) => {
-  const x = zx(m(t));
-  el(zoom, "line", { x1: x, x2: x, y1: zAxis - 8, y2: zAxis - 2, class: "hair" });
-  el(zoom, "text", { x, y: zAxis + 20, class: "axis", "text-anchor": i === 0 ? "start" : i === arr.length - 1 ? "end" : "middle" }, t);
-});
-const ly = zAxis + 58;
-el(zoom, "line", { x1: ZL, x2: ZL, y1: ly - 9, y2: ly + 9, class: "tick in" });
-el(zoom, "text", { x: ZL + 16, y: ly + 6, class: "legend" }, "MyGo v0.11.1");
-el(zoom, "rect", { x: ZL + 228, y: ly - 6, width: 12, height: 12, class: "node" });
-el(zoom, "text", { x: ZL + 250, y: ly + 6, class: "legend" }, "UI baseline");
-el(zoom, "text", { x: ZR, y: ly + 6, class: "legend dim", "text-anchor": "end" }, "09:33 → 10:44 · 71 MIN");
-zoom.setAttribute("height", ly + 14);
-day.setAttribute("height", axisY + 30);
+const svg = document.getElementById("apps");
+const mk = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); return n; };
+for (let i = 0; i < 10; i++) {
+  const x = (i % 5) * 72, y = Math.floor(i / 5) * 68;
+  mk("rect", { x, y, width: 62, height: 58, rx: 8, fill: "#0A0A0D" });
+  [0, 1, 2].forEach(d => mk("circle", { cx: x + 10 + d * 9, cy: y + 10, r: 3, fill: "#F2EFE9" }));
+  mk("rect", { x: x + 8, y: y + 22, width: 46, height: 8, rx: 3, fill: "#FFA524" });
+  mk("rect", { x: x + 8, y: y + 36, width: 30, height: 6, rx: 3, fill: "#6E6C73" });
+}
 </script>
 </body>
 </html>
