@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log · 2026-12-01 peta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+<style>
+  /* Systems at Scale tokens: colour always means state */
+  :root { --sas-canvas:#080908; --sas-text:#F0EDE3; --sas-muted:#85877F; --sas-cons:#30322E; --sas-ok:#C7F04B; --sas-warn:#F2AF35; }
+  .canvas { background: var(--sas-canvas); }
+  .id { position: absolute; left: 72px; right: 72px; top: 214px; display: flex; justify-content: space-between; align-items: center;
+        font-family: "Courier New", monospace; font-size: 20px; letter-spacing: .18em; color: var(--sas-muted); }
+  .id .l { display: flex; align-items: center; gap: 16px; color: var(--sas-text); font-weight: 700; }
+  .head { position: absolute; left: 72px; right: 72px; top: 300px; font-family: Inter, sans-serif; font-weight: 900;
+          font-size: 96px; line-height: .95; letter-spacing: -.045em; color: var(--sas-text); }
+  .head em { font-family: Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -.02em; color: var(--sas-ok); }
+  #map { position: absolute; left: 0; top: 0; }
+  .legend { position: absolute; left: 72px; right: 72px; top: 1600px; display: flex; justify-content: space-between;
+            font-family: "Courier New", monospace; font-size: 20px; letter-spacing: .14em; color: var(--sas-muted); }
+  .legend i { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 10px; vertical-align: -2px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <svg id="map" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+  <div class="id">
+    <div class="l">
+      <svg width="44" height="44" viewBox="0 0 190 190"><g fill="none" stroke="#F0EDE3" stroke-width="10"><rect x="20" y="35" width="110" height="35"/><rect x="45" y="78" width="110" height="35"/><rect x="70" y="121" width="100" height="35"/></g><rect x="130" y="35" width="40" height="35" fill="#C7F04B"/></svg>
+      BUILD LOG
+    </div>
+    <div>ALG / LOG / 01·12</div>
+  </div>
+
+  <h1 class="head">Selasa ini, semua<br>jalan ke <em>Daito.</em></h1>
+
+  <div class="legend">
+    <span><i style="background:#C7F04B"></i>SHIPPED</span>
+    <span><i style="border:2px dashed #85877F"></i>NOTES & LAIN-LAIN</span>
+    <span>NODE ∝ √COMMITS</span>
+  </div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const map = document.getElementById("map");
+const el = (tag, a, t) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (t != null) n.textContent = t; map.appendChild(n); return n; };
+const hub = { x: 540, y: 1010 };
+const nodes = [
+  { name: "Daito", c: 37, x: 300, y: 750, note: "redis · rabbitmq · ERD", lx: 0, ly: 1 },
+  { name: "lain-lain", c: 49, x: 790, y: 720, note: "notes, skills, infra", dormant: true, lx: 0, ly: 1 },
+  { name: "MyGo apps", c: 22, x: 836, y: 1040, note: "v0.10.0 · header 52px", lx: 0, ly: 1 },
+  { name: "Argus", c: 1, x: 180, y: 1060, note: "first deploy", lx: 0, ly: 1 },
+  { name: "Chronos", c: 4, x: 290, y: 1300, note: "spec · phase 1–2", lx: 0, ly: 1 },
+  { name: "Fleet", c: 7, x: 800, y: 1330, note: "node #18 · 18/18", lx: 0, ly: 1 },
+  { name: "Orqestra", c: 1, x: 560, y: 1430, note: "workflow baru", lx: 0, ly: 1 },
+];
+const R = c => 12 * Math.sqrt(c);
+
+// construction guides
+[160, 320].forEach(r => el("circle", { cx: hub.x, cy: hub.y, r, fill: "none", stroke: "#30322E", "stroke-width": 1, "stroke-dasharray": "2 8" }));
+
+nodes.forEach((n, i) => {
+  const mx = (hub.x + n.x) / 2 + (i % 2 ? 40 : -40), my = (hub.y + n.y) / 2 + (i % 2 ? -30 : 30);
+  const d = `M${hub.x} ${hub.y} Q ${mx} ${my} ${n.x} ${n.y}`;
+  const path = el("path", { d, fill: "none", stroke: n.dormant ? "#30322E" : "#85877F", "stroke-width": n.dormant ? 1 : 2, "stroke-dasharray": n.dormant ? "6 8" : "none" });
+  if (!n.dormant) {
+    const L = path.getTotalLength();
+    const packets = Math.max(1, Math.round(Math.sqrt(n.c)));
+    for (let k = 1; k <= packets; k++) {
+      const p = path.getPointAtLength(L * k / (packets + 1));
+      el("circle", { cx: p.x, cy: p.y, r: 5, fill: "#C7F04B" });
+    }
+  }
+});
+
+el("circle", { cx: hub.x, cy: hub.y, r: 46, fill: "#080908", stroke: "#F0EDE3", "stroke-width": 3 });
+el("text", { x: hub.x, y: hub.y - 4, "text-anchor": "middle", "font-family": "Inter", "font-weight": 900, "font-size": 30, fill: "#F0EDE3" }, "121");
+el("text", { x: hub.x, y: hub.y + 22, "text-anchor": "middle", "font-family": "Courier New", "font-size": 15, "letter-spacing": 2, fill: "#85877F" }, "COMMITS");
+
+nodes.forEach(n => {
+  const r = R(n.c);
+  el("circle", n.dormant
+    ? { cx: n.x, cy: n.y, r, fill: "none", stroke: "#85877F", "stroke-width": 2, "stroke-dasharray": "6 8" }
+    : { cx: n.x, cy: n.y, r: Math.max(r, 12), fill: "#C7F04B" });
+  if (!n.dormant && r > 40) el("text", { x: n.x, y: n.y + 12, "text-anchor": "middle", "font-family": "Inter", "font-weight": 900, "font-size": 36, fill: "#080908" }, n.c);
+  const ty = n.y + Math.max(r, 12) + 40;
+  el("text", { x: n.x, y: ty, "text-anchor": "middle", "font-family": "Inter", "font-weight": 700, "font-size": 30, fill: n.dormant ? "#85877F" : "#F0EDE3" }, n.name);
+  el("text", { x: n.x, y: ty + 30, "text-anchor": "middle", "font-family": "Courier New", "font-size": 20, "letter-spacing": 1, fill: "#85877F" }, (r <= 40 || n.dormant ? n.c + " · " : "") + n.note);
+});
+</script>
+</body>
+</html>

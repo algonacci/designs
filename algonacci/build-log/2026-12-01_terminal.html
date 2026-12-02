@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log · 2026-12-01 terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+<style>
+  .canvas { background: linear-gradient(160deg, #1B0F2E 0%, #0A0A0D 45%, #08201B 100%); }
+  .glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; filter: blur(120px); opacity: .45; }
+  .stack { position: absolute; left: 60px; right: 60px; top: 210px; bottom: 250px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+  .win {
+    position: relative;
+    background: rgba(10,10,13,.92); border: 2px solid #2A2B36; border-radius: 26px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,.6);
+  }
+  .bar { height: 70px; display: flex; align-items: center; gap: 14px; padding: 0 28px; background: #15151C; border-bottom: 2px solid #2A2B36; }
+  .bar i { width: 20px; height: 20px; border-radius: 50%; display: block; }
+  .bar span { margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: 22px; color: #6E6C73; letter-spacing: .06em; transform: translateX(-30px); }
+  .body { padding: 34px 40px; font-family: var(--mono); font-size: 27px; line-height: 1.55; color: #F2EFE9; }
+  .p { color: #C8F03C; } .c { color: #FFA524; } .d { color: #6E6C73; } .m { color: #FF2D6F; } .y { color: #35E3C4; }
+  .big { font-family: var(--sans); font-weight: 900; font-size: 150px; line-height: .9; letter-spacing: -.06em; margin: 10px 0 16px; }
+  .big small { font-size: 54px; letter-spacing: -.03em; color: #A8A69F; }
+  .ok { display: grid; grid-template-columns: 40px 170px 1fr; column-gap: 8px; }
+  .cursor { display: inline-block; width: 16px; height: 32px; background: #C8F03C; vertical-align: -5px; }
+  .tag { padding-left: 6px; font-family: var(--mono); font-size: 22px; letter-spacing: .16em; color: #A8A69F; }
+  .tag b { color: #FFA524; font-weight: 500; }
+  .hand { align-self: flex-end; margin-right: 20px; font-family: var(--hand); font-size: 52px; color: #FFA524; transform: rotate(-5deg); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="glow" style="left:-200px;top:200px;background:#FF2D6F"></div>
+  <div class="glow" style="right:-260px;top:1150px;background:#35E3C4"></div>
+
+  <div class="stack">
+  <div class="tag"><b>ALGONACCI</b> · BUILD LOG · 01.12.2026</div>
+
+  <div class="win">
+    <div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>~/today · zsh</span></div>
+    <div class="body">
+      <div><span class="p">❯</span> <span class="c">git log</span> --since=today --all <span class="d">|</span> <span class="c">wc</span> -l</div>
+      <div class="big">121<small> commits</small></div>
+      <div class="d"># 14 repo, dari 00:21 sampe 23:59</div>
+      <br>
+      <div><span class="p">❯</span> <span class="c">today</span> --shipped</div>
+      <div class="ok"><span class="p">✓</span><span class="y">daito</span><span>+37 · redis, rabbitmq, sql editor, ERD</span></div>
+      <div class="ok"><span class="p">✓</span><span class="y">mygo</span><span>v0.10.0 → 11 repo</span></div>
+      <div class="ok"><span class="p">✓</span><span class="y">header</span><span>52px, traffic lights di tengah</span></div>
+      <div class="ok"><span class="p">✓</span><span class="y">fleet</span><span>node #18 online · ssh 18/18</span></div>
+      <div class="ok"><span class="p">✓</span><span class="y">chronos</span><span>spec confirmed, phase 1–2</span></div>
+      <div class="ok"><span class="p">✓</span><span class="y">orqestra</span><span>new workflow “Bikin App Desktop”</span></div>
+      <br>
+      <div><span class="p">❯</span> <span class="c">daito</span> --last-commit</div>
+      <div><span class="m">23:59</span> Backup (pg_dump, mysqldump) + Restore</div>
+      <br>
+      <div><span class="p">❯</span> <span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <div class="hand">mepet tengah malem wkwk</div>
+  </div>
+</div>
+</body>
+</html>

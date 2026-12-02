@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log · 2026-12-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+</head>
+<body>
+<div class="canvas">
+
+  <svg class="doodle" style="left:930px;top:30px" width="160" height="160" viewBox="0 0 160 160"><path d="M80 10 L92 66 L150 80 L92 94 L80 150 L68 94 L10 80 L68 66 Z" fill="none" stroke="#FF2D6F" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="doodle" style="left:880px;top:1500px" width="260" height="120" viewBox="0 0 260 120"><path d="M10 60 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#C8F03C" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="doodle" style="left:-30px;top:1700px" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="32" fill="none" stroke="#35E3C4" stroke-width="6"/></svg>
+
+  <div class="chip">ALGONACCI · BUILD LOG</div>
+  <div class="date">rabu, 2 des</div>
+
+  <h1 class="headline">hari ini bikin<br><span class="hl sodium">workflow</span> baru.</h1>
+
+  <!-- A: orqestra workflow -->
+  <div class="card paper" style="left:58px;top:586px;width:572px;transform:rotate(-2.5deg)">
+    <div class="tape"></div>
+    <svg width="516" height="190" viewBox="0 0 516 190" font-family="IBM Plex Mono" font-size="24">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0A0A0D"/></marker></defs>
+      <g stroke="#0A0A0D" stroke-width="4" fill="none" marker-end="url(#ah)" stroke-linecap="round">
+        <path d="M108 44 C 140 44 150 120 182 132"/>
+        <path d="M288 132 C 320 120 326 54 352 46"/>
+        <path d="M446 72 C 470 110 470 130 446 150"/>
+      </g>
+      <rect x="2" y="16" width="104" height="56" rx="14" fill="#FF2D6F"/><text x="54" y="52" text-anchor="middle" fill="#0A0A0D">ide</text>
+      <rect x="186" y="104" width="100" height="56" rx="14" fill="#35E3C4"/><text x="236" y="140" text-anchor="middle" fill="#0A0A0D">naskah</text>
+      <rect x="356" y="16" width="120" height="56" rx="14" fill="#FFA524"/><text x="416" y="52" text-anchor="middle" fill="#0A0A0D">desain</text>
+      <rect x="322" y="128" width="120" height="56" rx="14" fill="#0A0A0D"/><text x="382" y="164" text-anchor="middle" fill="#C8F03C">posting</text>
+    </svg>
+    <h3 style="margin-top:16px;font-size:58px">building Orqestra</h3>
+  </div>
+
+  <div class="note" style="left:700px;top:610px;transform:rotate(5deg)">
+    71 menit<br>doang
+    <svg style="left:30px;top:100px" width="90" height="200" viewBox="0 0 90 200"><path d="M30 4 C 70 60 70 130 40 186" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round"/><path d="M26 166 L40 188 L60 170" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- B: ten apps -->
+  <div class="card magenta" style="left:612px;top:900px;width:408px;transform:rotate(4deg)">
+    <svg id="apps" width="352" height="132" viewBox="0 0 352 132"></svg>
+    <h3 style="margin-top:14px;font-size:52px">update 10 GUI desktop app</h3>
+  </div>
+
+  <!-- C: content hub -->
+  <div class="card cyan" style="left:70px;top:1150px;width:480px;transform:rotate(2.5deg);display:flex;gap:18px;align-items:center">
+    <svg width="110" height="120" viewBox="0 0 110 120">
+      <path d="M8 56 L55 14 L102 56" fill="none" stroke="#0A0A0D" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="20" y="54" width="70" height="56" fill="#0A0A0D"/>
+      <rect x="44" y="76" width="22" height="34" fill="#35E3C4"/>
+      <path d="M84 6 l6 12 l12 6 l-12 6 l-6 12 l-6 -12 l-12 -6 l12 -6 Z" fill="#F2EFE9"/>
+    </svg>
+    <h3 style="font-size:52px">deploy Content Hub</h3>
+  </div>
+
+  <!-- D: agent rule -->
+  <div class="card outline" style="left:520px;top:1380px;width:484px;transform:rotate(-3deg)">
+    <h3 style="font-size:46px">rule baru buat agent = <span style="color:#C8F03C">PR is now the new metrics</span></h3>
+  </div>
+
+  <div class="note" style="left:84px;top:1410px;transform:rotate(-4deg);color:#C8F03C">+ bikin Build Log ini,<br>6 gaya sekaligus lol</div>
+
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("apps");
+const mk = (tag, a) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); svg.appendChild(n); return n; };
+for (let i = 0; i < 10; i++) {
+  const x = (i % 5) * 72, y = Math.floor(i / 5) * 68;
+  mk("rect", { x, y, width: 62, height: 58, rx: 8, fill: "#0A0A0D" });
+  [0, 1, 2].forEach(d => mk("circle", { cx: x + 10 + d * 9, cy: y + 10, r: 3, fill: "#F2EFE9" }));
+  mk("rect", { x: x + 8, y: y + 22, width: 46, height: 8, rx: 3, fill: "#FFA524" });
+  mk("rect", { x: x + 8, y: y + 36, width: 30, height: 6, rx: 3, fill: "#6E6C73" });
+}
+</script>
+</body>
+</html>

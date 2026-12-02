@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log · 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+</head>
+<body>
+<div class="canvas">
+
+  <svg class="doodle" style="left:-30px;top:40px" width="160" height="160" viewBox="0 0 160 160"><path d="M80 10 L92 66 L150 80 L92 94 L80 150 L68 94 L10 80 L68 66 Z" fill="none" stroke="#C8F03C" stroke-width="5" stroke-linejoin="round"/></svg>
+  <svg class="doodle" style="left:-40px;top:1520px" width="260" height="120" viewBox="0 0 260 120"><path d="M10 60 q30 -50 60 0 t60 0 t60 0 t60 0" fill="none" stroke="#35E3C4" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="doodle" style="left:960px;top:1700px" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="32" fill="none" stroke="#FF2D6F" stroke-width="6"/></svg>
+
+  <div class="chip">ALGONACCI · BUILD LOG</div>
+  <div class="date">selasa, 1 des</div>
+
+  <h1 class="headline">hari ini <span class="hl">Daito</span><br>dikebut seharian.</h1>
+
+  <!-- A: daito -->
+  <div class="card paper" style="left:58px;top:586px;width:572px;transform:rotate(-3deg)">
+    <div class="tape"></div>
+    <svg id="erd" width="516" height="196" viewBox="0 0 516 196" font-family="IBM Plex Mono" font-size="18"></svg>
+    <h3 style="margin-top:14px">Daito: database GUI bikinan sendiri</h3>
+    <p>nambah Redis + RabbitMQ, SQL editor + asisten AI, ERD, import/export, backup.</p>
+    <div style="margin-top:16px;background:#0A0A0D;color:#C8F03C;border-radius:12px;padding:12px 16px" class="mono">37 commits · 10:38 → 23:59</div>
+  </div>
+
+  <div class="note" style="left:690px;top:604px;transform:rotate(6deg)">
+    commit<br>terakhir<br>23:59 lol
+    <svg style="left:-70px;top:150px" width="120" height="110" viewBox="0 0 120 110"><path d="M100 6 C 90 60, 60 80, 14 92" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round"/><path d="M30 76 L12 93 L36 100" fill="none" stroke="#FFA524" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- B: orqestra workflow -->
+  <div class="card magenta" style="left:612px;top:920px;width:408px;transform:rotate(4deg)">
+    <svg width="352" height="96" viewBox="0 0 352 96" font-family="IBM Plex Mono" font-size="20">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0A0A0D"/></marker></defs>
+      <g stroke="#0A0A0D" stroke-width="4" fill="none" marker-end="url(#ah)"><line x1="78" y1="28" x2="104" y2="28"/><line x1="190" y1="28" x2="216" y2="28"/><path d="M290 48 C 300 74 250 82 196 76"/></g>
+      <rect x="0" y="6" width="76" height="44" rx="12" fill="#0A0A0D"/><text x="38" y="35" text-anchor="middle" fill="#F2EFE9">spec</text>
+      <rect x="108" y="6" width="80" height="44" rx="12" fill="#F2EFE9"/><text x="148" y="35" text-anchor="middle" fill="#0A0A0D">build</text>
+      <rect x="220" y="6" width="86" height="44" rx="12" fill="#0A0A0D"/><text x="263" y="35" text-anchor="middle" fill="#F2EFE9">test</text>
+      <rect x="84" y="56" width="108" height="38" rx="12" fill="#C8F03C"/><text x="138" y="82" text-anchor="middle" fill="#0A0A0D">install</text>
+    </svg>
+    <h3 style="margin-top:12px">created new workflow</h3>
+    <p>di Orqestra: “Bikin App Desktop”, dari spec sampe ke-install.</p>
+  </div>
+
+  <!-- C: fleet -->
+  <div class="card cyan" style="left:70px;top:1176px;width:480px;transform:rotate(2.5deg);display:flex;gap:18px;align-items:center">
+    <svg width="100" height="130" viewBox="0 0 100 130">
+      <g fill="#0A0A0D"><rect x="6" y="4" width="88" height="34" rx="6"/><rect x="6" y="46" width="88" height="34" rx="6"/><rect x="6" y="88" width="88" height="34" rx="6"/></g>
+      <g fill="#C8F03C"><circle cx="76" cy="21" r="6"/><circle cx="76" cy="63" r="6"/><circle cx="76" cy="105" r="6"/></g>
+      <g stroke="#35E3C4" stroke-width="4" stroke-linecap="round"><line x1="20" y1="21" x2="50" y2="21"/><line x1="20" y1="63" x2="50" y2="63"/><line x1="20" y1="105" x2="50" y2="105"/></g>
+    </svg>
+    <div><h3>mesin ke-18 masuk fleet</h3><p>semua workstation sekarang bisa SSH 18/18.</p></div>
+  </div>
+
+  <!-- D: header -->
+  <div class="card outline" style="left:520px;top:1372px;width:484px;transform:rotate(-3deg)">
+    <h3 style="font-size:40px">header <span style="color:#FFA524">52 px</span> di 10 app</h3>
+    <p style="color:#A8A69F">traffic lights di tengah. Detail kecil, tapi <b style="color:#F2EFE9">kerasa</b>.</p>
+  </div>
+
+  <div class="footer"><span>dirangkum dari <b>git log</b> + <b>second-brain</b></span><span><b>121</b> commits · <b>14</b> repos</span></div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("erd");
+const mk = (tag, a, t) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (t) n.textContent = t; svg.appendChild(n); return n; };
+const tables = [
+  { x: 0, y: 8, name: "users", rows: 3, fill: "#FF2D6F" },
+  { x: 196, y: 70, name: "orders", rows: 4, fill: "#FFA524" },
+  { x: 392, y: 0, name: "items", rows: 3, fill: "#35E3C4" },
+];
+mk("path", { d: "M124 60 C 160 60 160 120 196 120", fill: "none", stroke: "#0A0A0D", "stroke-width": 3 });
+mk("path", { d: "M320 140 C 356 140 356 52 392 52", fill: "none", stroke: "#0A0A0D", "stroke-width": 3 });
+tables.forEach(t => {
+  const h = 34 + t.rows * 24;
+  mk("rect", { x: t.x, y: t.y, width: 124, height: h, rx: 10, fill: "#0A0A0D" });
+  mk("rect", { x: t.x, y: t.y, width: 124, height: 32, rx: 10, fill: t.fill });
+  mk("text", { x: t.x + 12, y: t.y + 22, fill: "#0A0A0D" }, t.name);
+  for (let i = 0; i < t.rows; i++) mk("rect", { x: t.x + 12, y: t.y + 44 + i * 24, width: i === 0 ? 70 : 92 - i * 14, height: 8, rx: 4, fill: i === 0 ? "#F2EFE9" : "#6E6C73" });
+});
+</script>
+</body>
+</html>
