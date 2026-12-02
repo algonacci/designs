@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log — 2026-12-02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+</head>
+<body>
+<main class="story">
+  <header class="id-row">
+    <div class="id-left"><span class="mark"></span><b>ALGONACCI</b><span>BUILD LOG</span></div>
+    <div class="id-right">02 DEC 2026 · WIB</div>
+  </header>
+
+  <section class="lead-block">
+    <h1>One UI baseline.<br>Ten desktop apps.</h1>
+    <p>Hari ini mostly ngerapihin Go desktop apps: MyGo v0.11.1, plus command palette, confirm, dan menu yang sama di semua app.</p>
+  </section>
+
+  <section>
+    <div class="label-row"><span>24H · COMMITS BY AREA</span><span class="in-view">IN VIEW 09:30–10:45</span></div>
+    <svg id="day" width="912" height="216"></svg>
+  </section>
+
+  <section>
+    <svg id="zoom" width="912" height="372"></svg>
+  </section>
+
+  <section class="stats">
+    <div><b>55</b><span>COMMITS</span></div>
+    <div><b>13</b><span>REPOS</span></div>
+    <div><b>10/10</b><span>APPS ON v0.11.1</span></div>
+  </section>
+
+  <section class="also">
+    <div class="also-h">ALSO TODAY</div>
+    <ul>
+      <li>Content Hub pindah server, email OTP jalan end-to-end</li>
+      <li>Rule baru buat agent: kerja selesai = branch + PR</li>
+      <li>Orqestra: workflow “Bikin Konten” live di Mac mini</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const el = (p, tag, a = {}, text) => {
+  const n = document.createElementNS(NS, tag);
+  for (const k in a) n.setAttribute(k, a[k]);
+  if (text != null) n.textContent = text;
+  p.appendChild(n);
+  return n;
+};
+const m = t => { const [h, mm] = t.split(":").map(Number); return h * 60 + mm; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+const lanes = [
+  ["DESKTOP", "00:03 00:05 00:05 00:08 00:42 09:33 09:42 09:46 09:46 09:46 09:47 10:09 10:10 10:11 10:12 10:14 10:15 10:17 10:18 10:18 10:19 10:21 10:22 10:22 10:23 10:24 10:31 10:40 10:44 11:19"],
+  ["INFRA",   "09:08 09:08 10:06 10:21 10:34 11:08 11:20 11:31"],
+  ["SECURITY","00:09 00:13 00:16 00:33 00:42 00:47 11:22"],
+  ["AGENTS",  "09:14 09:14 09:20 09:20 21:02 21:02"],
+  ["ORQESTRA","13:11 13:27 21:11 21:13"],
+];
+const A0 = m("09:30"), A1 = m("10:45");
+
+// ── 24h strip ─────────────────────────────────────────────
+const day = document.getElementById("day");
+const LX = 148, RX = 912, laneH = 34, dTop = 8;
+const dx = t => LX + (t / 1440) * (RX - LX);
+lanes.forEach(([name, times], i) => {
+  const y = dTop + i * laneH + laneH / 2;
+  el(day, "text", { x: 0, y: y + 6, class: "lane" }, name);
+  el(day, "line", { x1: LX, x2: RX, y1: y, y2: y, class: "hair" });
+  times.split(" ").map(m).forEach(t => {
+    const inView = t >= A0 && t <= A1;
+    el(day, "line", { x1: dx(t), x2: dx(t), y1: y - 11, y2: y + 11, class: inView ? "tick in" : "tick out" });
+  });
+});
+const axisY = dTop + lanes.length * laneH + 14;
+el(day, "line", { x1: LX, x2: RX, y1: axisY - 6, y2: axisY - 6, class: "hair" });
+[0, 6, 12, 18, 24].forEach(h => {
+  const x = dx(h * 60);
+  el(day, "line", { x1: x, x2: x, y1: axisY - 12, y2: axisY - 6, class: "hair" });
+  el(day, "text", { x, y: axisY + 22, class: "axis", "text-anchor": h === 24 ? "end" : h === 0 ? "start" : "middle" }, String(h).padStart(2, "0"));
+});
+// aperture: two open vertical rules, measured from the time scale
+[A0, A1].forEach(t => el(day, "line", { x1: dx(t), x2: dx(t), y1: 0, y2: axisY - 6, class: "aperture" }));
+
+// ── magnified window ──────────────────────────────────────
+const zoom = document.getElementById("zoom");
+const apps = [
+  ["starter", "09:42", "09:33"],
+  ["memo",    "09:46", "10:11"],
+  ["recast",  "09:46", "10:09"],
+  ["recode",  "09:46", "10:14"],
+  ["daito",   "09:47", "10:17"],
+  ["gremlin", "10:10", "10:18"],
+  ["tomori",  "10:12", "10:21"],
+  ["kizuna",  "10:15", "10:22"],
+  ["sento",   "10:18", "10:23"],
+  ["vaulty",  "10:19", "10:24"],
+  ["nimbo",   "10:22", "10:31"],
+];
+const ZL = 148, ZR = 912, rowH = 25, zTop = 56;
+const zx = t => ZL + ((t - A0) / (A1 - A0)) * (ZR - ZL);
+// fan lines from aperture edges in the strip to the magnified field
+el(zoom, "line", { x1: dx(A0) - 0, y1: 0, x2: ZL, y2: zTop - 22, class: "fan" });
+el(zoom, "line", { x1: dx(A1), y1: 0, x2: ZR, y2: zTop - 22, class: "fan" });
+el(zoom, "line", { x1: ZL, x2: ZR, y1: zTop - 22, y2: zTop - 22, class: "hair" });
+apps.forEach(([name, up, base], i) => {
+  const y = zTop + i * rowH;
+  el(zoom, "text", { x: 0, y: y + 6, class: i === 0 ? "app starter" : "app" }, name);
+  el(zoom, "line", { x1: ZL, x2: ZR, y1: y, y2: y, class: "hair" });
+  const a = m(up), b = m(base);
+  const x1 = zx(Math.min(a, b)), x2 = zx(Math.max(a, b));
+  el(zoom, "line", { x1, x2, y1: y, y2: y, class: "span" });
+  el(zoom, "line", { x1: zx(a), x2: zx(a), y1: y - 9, y2: y + 9, class: "tick in" });
+  el(zoom, "rect", { x: zx(b) - 6, y: y - 6, width: 12, height: 12, class: "node" });
+});
+const zAxis = zTop + apps.length * rowH + 4;
+["09:30", "09:45", "10:00", "10:15", "10:30", "10:45"].forEach((t, i, arr) => {
+  const x = zx(m(t));
+  el(zoom, "line", { x1: x, x2: x, y1: zAxis - 8, y2: zAxis - 2, class: "hair" });
+  el(zoom, "text", { x, y: zAxis + 20, class: "axis", "text-anchor": i === 0 ? "start" : i === arr.length - 1 ? "end" : "middle" }, t);
+});
+const ly = zAxis + 58;
+el(zoom, "line", { x1: ZL, x2: ZL, y1: ly - 9, y2: ly + 9, class: "tick in" });
+el(zoom, "text", { x: ZL + 16, y: ly + 6, class: "legend" }, "MyGo v0.11.1");
+el(zoom, "rect", { x: ZL + 228, y: ly - 6, width: 12, height: 12, class: "node" });
+el(zoom, "text", { x: ZL + 250, y: ly + 6, class: "legend" }, "UI baseline");
+el(zoom, "text", { x: ZR, y: ly + 6, class: "legend dim", "text-anchor": "end" }, "09:33 → 10:44 · 71 MIN");
+zoom.setAttribute("height", ly + 14);
+day.setAttribute("height", axisY + 30);
+</script>
+</body>
+</html>
