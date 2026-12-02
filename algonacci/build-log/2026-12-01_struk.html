@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Build Log — 2026-12-01 struk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+<style>
+  .canvas { background: radial-gradient(circle at 1px 1px, #24252E 1.5px, transparent 0) 0 0 / 36px 36px, #0A0A0D; }
+  .receipt {
+    position: absolute; left: 150px; top: 50%; width: 780px; margin-top: -40px; padding: 56px 56px 64px;
+    background: #F2EFE9; color: #0A0A0D; font-family: var(--mono); font-size: 27px; line-height: 1.5;
+    transform: translateY(-50%) rotate(-1.8deg); box-shadow: 0 30px 0 -10px rgba(0,0,0,.6);
+  }
+  .center { text-align: center; }
+  .shop { font-family: var(--sans); font-weight: 900; font-size: 64px; letter-spacing: -.04em; line-height: 1; }
+  .sub { font-size: 21px; letter-spacing: .16em; margin-top: 10px; }
+  .rule { border-top: 3px dashed #0A0A0D; margin: 22px 0; }
+  .row { display: flex; justify-content: space-between; gap: 20px; }
+  .row .q { width: 66px; flex: none; }
+  .row .n { flex: 1; }
+  .row .v { flex: none; font-weight: 600; }
+  .muted { color: #6E6C73; font-size: 21px; padding-left: 86px; margin-top: -4px; margin-bottom: 8px; }
+  .total { font-family: var(--sans); font-weight: 900; font-size: 52px; letter-spacing: -.03em; }
+  .barcode { height: 90px; margin: 26px auto 8px; width: 520px; }
+  .thanks { font-family: var(--hand); font-size: 44px; text-align: center; }
+  .stamp {
+    position: absolute; transform: translate(-50%,-50%) rotate(-14deg); z-index: 2;
+    border: 6px solid #FF2D6F; color: #FF2D6F; padding: 8px 22px 6px; border-radius: 12px;
+    font-family: var(--sans); font-weight: 900; font-size: 46px; letter-spacing: .04em; line-height: 1;
+    background: rgba(10,10,13,.0);
+  }
+  .edge { position: absolute; left: 0; width: 100%; height: 22px; }
+  .edge.top { top: -21px; } .edge.bot { bottom: -21px; transform: scaleY(-1); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="receipt">
+    <svg class="edge top" viewBox="0 0 780 22" preserveAspectRatio="none" id="zt"></svg>
+    <svg class="edge bot" viewBox="0 0 780 22" preserveAspectRatio="none" id="zb"></svg>
+
+    <div class="center shop">TOKO ALGONACCI</div>
+    <div class="center sub">BUILD LOG · SELASA 1 DES 2026</div>
+    <div class="center sub">JAM BUKA 00:21 – 23:59</div>
+    <div class="rule"></div>
+
+    <div class="row"><span class="q">1x</span><span class="n">Daito: database GUI</span><span class="v">37</span></div>
+    <div class="muted">redis, rabbitmq, sql editor, ERD, backup</div>
+    <div class="row"><span class="q">11x</span><span class="n">upgrade MyGo v0.10.0</span><span class="v">11</span></div>
+    <div class="row"><span class="q">11x</span><span class="n">header 52 px</span><span class="v">11</span></div>
+    <div class="muted">traffic lights di tengah</div>
+    <div class="row"><span class="q">1x</span><span class="n">fleet: mesin ke-18</span><span class="v">7</span></div>
+    <div class="row"><span class="q">1x</span><span class="n">Chronos spec + phase 1–2</span><span class="v">4</span></div>
+    <div class="row"><span class="q">1x</span><span class="n">workflow “Bikin App Desktop”</span><span class="v">1</span></div>
+    <div class="row"><span class="q"></span><span class="n">lain-lain</span><span class="v">50</span></div>
+
+    <div class="rule"></div>
+    <div class="row total" style="position:relative"><span>TOTAL</span><div class="stamp" style="left:58%;top:40%">LUNAS</div><span>121</span></div>
+    <div class="row"><span class="n">satuan: commit · 14 repo</span></div>
+    <div class="rule"></div>
+
+    <svg class="barcode" id="bc" viewBox="0 0 520 90" preserveAspectRatio="none"></svg>
+    <div class="center sub" style="margin-top:0">git log --since=2026-12-01</div>
+    <div class="thanks" style="margin-top:18px">makasih, besok ngoding lagi ya</div>
+  </div>
+
+  
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+for (const id of ["zt", "zb"]) {
+  const s = document.getElementById(id), p = document.createElementNS(NS, "path");
+  let d = "M0 22"; for (let x = 0; x <= 780; x += 26) d += ` L${x + 13} 0 L${x + 26} 22`;
+  p.setAttribute("d", d + " Z"); p.setAttribute("fill", "#F2EFE9"); s.appendChild(p);
+}
+const bc = document.getElementById("bc");
+let x = 0, seed = 121;
+while (x < 520) {
+  seed = (seed * 9301 + 49297) % 233280;
+  const w = 2 + (seed % 5);
+  const r = document.createElementNS(NS, "rect");
+  r.setAttribute("x", x); r.setAttribute("y", 0); r.setAttribute("width", w); r.setAttribute("height", 90); r.setAttribute("fill", "#0A0A0D");
+  bc.appendChild(r); x += w + 2 + (seed % 4);
+}
+</script>
+</body>
+</html>
