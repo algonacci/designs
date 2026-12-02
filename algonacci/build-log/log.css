@@ -35,7 +35,7 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--
   background: var(--sodium); color: var(--ground); padding: 10px 18px 9px; transform: rotate(-2deg);
 }
 .date {
-  position: absolute; right: 78px; top: 212px;
+  position: absolute; right: 78px; top: 222px;
   font-family: var(--hand); font-weight: 700; font-size: 64px; color: var(--ink); transform: rotate(4deg);
 }
 
