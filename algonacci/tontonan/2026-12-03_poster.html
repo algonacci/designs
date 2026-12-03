@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci Tontonan · Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ground:#0A0A0D; --ink:#F2EFE9; --ink-2:#A8A69F; --ink-3:#6E6C73; --ink-4:#2A2A32; --sodium:#FFA524; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); color:var(--ink); font-family:"Archivo",sans-serif; }
+  .canvas { position:relative; width:1080px; height:1920px; padding:210px 72px 250px; display:flex; flex-direction:column; justify-content:center; }
+  .mono { font-family:"IBM Plex Mono",monospace; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
+  .top { display:flex; justify-content:space-between; font-size:22px; color:var(--ink-3); }
+  .top b { color:var(--sodium); font-weight:500; }
+  .rule { height:2px; background:var(--ink-4); margin:26px 0 0; }
+  h1 { margin-top:48px; font-weight:900; font-size:150px; line-height:.9; letter-spacing:-.055em; }
+  h1 em { font-style:normal; color:var(--sodium); }
+  .shot { position:relative; margin:48px -72px 0; }
+  .shot img { display:block; width:1080px; aspect-ratio:16/9; object-fit:cover; }
+  .meta { margin-top:34px; display:flex; justify-content:space-between; align-items:flex-end; gap:40px; }
+  .meta h2 { font-weight:700; font-size:50px; line-height:1; letter-spacing:-.035em; }
+  .meta .by { margin-top:14px; font-size:20px; color:var(--ink-2); }
+  .meta .num { font-size:20px; color:var(--ink-3); white-space:nowrap; }
+  .cta { margin-top:56px; text-align:center; }
+  .cta .mono { font-size:20px; color:var(--ink-3); }
+  .slot { margin:22px auto 0; width:540px; height:132px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="top mono"><span><b>●</b> algonacci</span><span>watchlist · 03.12</span></div>
+  <div class="rule"></div>
+
+  <h1>a <em>good</em> watch<br>for SWE.</h1>
+
+  <div class="shot"><img src="2026-12-03_thumb.jpg" alt=""></div>
+
+  <div class="meta">
+    <div>
+      <h2>All Code Is Slop<br>(Except Mine)</h2>
+      <div class="by mono">Lauren Tan · AI Engineer</div>
+    </div>
+    <div class="num mono">youtube</div>
+  </div>
+
+  <div class="cta">
+    <div class="mono">↓ watch here ↓</div>
+    <div class="slot"></div>
+  </div>
+</div>
+</body>
+</html>
