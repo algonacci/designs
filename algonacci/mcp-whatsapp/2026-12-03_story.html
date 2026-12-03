@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci · mcp-whatsapp</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ground:#0A0A0D; --ink:#F2EFE9; --ink-2:#A8A69F; --ink-3:#6E6C73; --ink-4:#2A2A32; --sodium:#FFA524; --wa:#25D366; --bubble:#17171C; --sent:#0F3D2A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--ground); color:var(--ink); font-family:"Archivo","Noto Color Emoji",sans-serif; }
+  .canvas { position:relative; width:1080px; height:1920px; padding:210px 72px 250px; display:flex; flex-direction:column; justify-content:center; }
+  .mono { font-family:"IBM Plex Mono",monospace; font-weight:500; letter-spacing:.14em; text-transform:uppercase; }
+  .top { display:flex; justify-content:space-between; font-size:22px; color:var(--ink-3); }
+  .top b { color:var(--wa); font-weight:500; }
+  .rule { height:2px; background:var(--ink-4); margin:26px 0 0; }
+  h1 { margin-top:44px; font-weight:900; font-size:124px; line-height:.9; letter-spacing:-.055em; }
+  h1 em { font-style:normal; color:var(--sodium); }
+  .sob { margin-top:18px; font-size:30px; color:var(--ink-3); font-family:"IBM Plex Mono",monospace; }
+
+  .chat { margin-top:44px; padding:34px 32px; border:2px solid var(--ink-4); border-radius:28px; display:flex; flex-direction:column; gap:20px; }
+  .who { font-size:18px; color:var(--ink-3); }
+  .b { max-width:78%; padding:20px 26px; border-radius:24px; font-size:32px; line-height:1.25; }
+  .me { align-self:flex-end; background:var(--ink); color:var(--ground); border-bottom-right-radius:6px; }
+  .tool { align-self:flex-start; font-family:"IBM Plex Mono",monospace; font-size:24px; color:var(--wa); padding:4px 0; }
+  .tool span { color:var(--ink-3); }
+  .wa { align-self:flex-start; background:var(--sent); border-bottom-left-radius:6px; }
+  .wa .t { display:block; margin-top:8px; text-align:right; font-size:20px; color:#53BDEB; font-family:"IBM Plex Mono",monospace; }
+
+  .tag { margin-top:44px; font-weight:700; font-size:56px; line-height:1.05; letter-spacing:-.035em; }
+  .tag em { font-style:normal; color:var(--wa); }
+  .tools { margin-top:26px; display:flex; flex-wrap:wrap; gap:12px; }
+  .tools span { font-size:19px; color:var(--ink-2); border:1.5px solid var(--ink-4); border-radius:999px; padding:9px 16px; letter-spacing:.06em; text-transform:none; }
+
+  .cta { margin-top:44px; text-align:center; }
+  .cta .mono { font-size:22px; color:var(--ink-2); letter-spacing:.06em; text-transform:none; }
+  .slot { margin:20px auto 0; width:540px; height:120px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="top mono"><span><b>●</b> algonacci</span><span>open source · 03.12</span></div>
+  <div class="rule"></div>
+
+  <h1>mcp agak<br><em>terlarang</em><br>nihh.</h1>
+  <div class="sob">huhuhu</div>
+
+  <div class="chat">
+    <div class="who mono">you → agent</div>
+    <div class="b me">bales grup kantor, bilang gue telat 10 menit</div>
+    <div class="tool">→ whatsapp.send_message <span>(“Tim Kantor”)</span></div>
+    <div class="b wa">otw guys, telat 10 menit 🙏<span class="t">✓✓ 08:52</span></div>
+  </div>
+
+  <div class="tag">let ur agent<br>control ur <em>WA</em> 🫰🏻😔</div>
+  <div class="tools mono">
+    <span>list_chats</span><span>send_message</span><span>react_message</span><span>send_file</span><span>transcribe_audio</span><span>screenshot</span>
+  </div>
+
+  <div class="cta">
+    <div class="mono">github.com/algonacci/mcp-whatsapp</div>
+    <div class="slot"></div>
+  </div>
+</div>
+</body>
+</html>
