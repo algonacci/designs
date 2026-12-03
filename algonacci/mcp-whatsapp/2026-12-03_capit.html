@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1" />
+<title>Algonacci · mcp-whatsapp · capit</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#25D366; --ink:#0A0A0D; --tape:#FFD400; --paper:#F2EFE9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--green); color:var(--ink); font-family:"Archivo","Noto Color Emoji",sans-serif; }
+  .canvas { position:relative; width:1080px; height:1920px; overflow:hidden; }
+  .dots { position:absolute; inset:0; background:radial-gradient(rgba(10,10,13,.13) 2.5px, transparent 3px) 0 0/36px 36px; }
+
+  .head { position:absolute; left:0; right:0; top:212px; text-align:center; }
+  .head .l { font-weight:900; font-size:136px; line-height:.86; letter-spacing:-.06em; }
+  .head .stamp { display:inline-block; margin:18px 0 14px; padding:6px 34px 18px; background:var(--ink); color:var(--tape); transform:rotate(-4deg); font-weight:900; font-size:136px; line-height:.86; letter-spacing:-.06em; }
+  .huhu { position:absolute; left:724px; top:500px; font-family:"Caveat",cursive; font-size:76px; transform:rotate(-9deg); color:var(--paper); -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; }
+
+  .tape { position:absolute; left:-200px; width:1480px; height:84px; background:var(--tape); border-block:5px solid var(--ink); display:flex; align-items:center; white-space:nowrap; overflow:hidden; font-weight:900; font-size:42px; letter-spacing:.04em; }
+  .tape span { padding-right:28px; }
+  .t1 { top:1000px; transform:rotate(-14deg); }
+  .t2 { top:1090px; transform:rotate(11deg); z-index:3; }
+
+  .rig { position:absolute; left:285px; top:600px; z-index:2; }
+
+  .note { position:absolute; font-family:"Caveat",cursive; font-size:58px; line-height:.95; z-index:4; }
+  .note b { font-weight:700; color:var(--paper); -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; }
+  .note svg { position:absolute; }
+  .go { display:inline-block; font-family:"Archivo",sans-serif; font-weight:900; font-style:italic; font-size:44px; color:#fff; background:#00ADD8; border:4px solid var(--ink); border-radius:12px; padding:0 14px 4px; transform:rotate(-6deg); letter-spacing:-.02em; }
+
+  .foot { position:absolute; left:0; right:0; top:1330px; text-align:center; z-index:4; }
+  .foot .tag { display:inline-block; background:var(--ink); color:var(--paper); font-weight:700; font-size:52px; letter-spacing:-.03em; padding:16px 30px 20px; border-radius:18px; transform:rotate(1.5deg); }
+  .gh { margin:18px auto 0; display:inline-flex; align-items:center; gap:18px; background:var(--paper); border:4px solid var(--ink); border-radius:999px; padding:8px 30px 8px 8px; box-shadow:6px 6px 0 var(--ink); }
+  .gh img { width:64px; height:64px; border-radius:50%; border:3px solid var(--ink); }
+  .gh .repo { font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:26px; }
+  .gh .repo b { font-weight:500; color:#5c5a60; }
+  .gh .lang { display:flex; align-items:center; gap:8px; font-family:"IBM Plex Mono",monospace; font-size:22px; color:#5c5a60; }
+  .gh .lang i { width:16px; height:16px; border-radius:50%; background:#00ADD8; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="dots"></div>
+
+  <div class="head">
+    <div class="l">mcp agak</div>
+    <div class="stamp">terlarang</div>
+    <div class="l">nihh</div>
+  </div>
+  <div class="huhu">huhuhu</div>
+
+  <div class="tape t1" id="t1"></div>
+
+  <svg class="rig" width="510" height="714" viewBox="0 0 600 840">
+    <rect x="291" y="64" width="18" height="76" fill="#0A0A0D"/>
+    <rect x="232" y="128" width="136" height="78" rx="18" fill="#0A0A0D"/>
+    <circle cx="300" cy="167" r="14" fill="#FFD400"/>
+    <g transform="rotate(5 300 560)">
+      <rect x="150" y="290" width="300" height="540" rx="46" fill="#0A0A0D"/>
+      <rect x="166" y="306" width="268" height="508" rx="34" fill="#ECE5DD"/>
+      <path d="M166 340 a34 34 0 0 1 34 -34 h200 a34 34 0 0 1 34 34 v40 h-268 Z" fill="#075E54"/>
+      <circle cx="202" cy="356" r="16" fill="#F2EFE9"/>
+      <rect x="228" y="346" width="110" height="10" rx="5" fill="#F2EFE9"/>
+      <rect x="228" y="362" width="64" height="8" rx="4" fill="#25D366"/>
+      <rect x="182" y="408" width="170" height="54" rx="14" fill="#FFFFFF"/>
+      <rect x="250" y="476" width="168" height="54" rx="14" fill="#D9FDD3"/>
+      <rect x="182" y="544" width="130" height="54" rx="14" fill="#FFFFFF"/>
+      <rect x="226" y="612" width="192" height="74" rx="14" fill="#D9FDD3"/>
+      <rect x="182" y="700" width="150" height="54" rx="14" fill="#FFFFFF"/>
+      <rect x="182" y="770" width="200" height="30" rx="15" fill="#FFFFFF"/>
+      <circle cx="404" cy="785" r="16" fill="#25D366"/>
+    </g>
+    <g fill="none" stroke="#0A0A0D" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M252 200 C 170 220 118 270 122 360 C 124 400 140 420 172 428"/>
+      <path d="M348 200 C 430 220 482 270 478 360 C 476 400 460 420 428 428"/>
+    </g>
+    <g stroke="#0A0A0D" stroke-width="6" stroke-linecap="round" fill="none">
+      <path d="M70 250 l-36 -14 M74 300 l-44 4 M80 350 l-34 18"/>
+      <path d="M530 250 l36 -14 M526 300 l44 4 M520 350 l34 18"/>
+    </g>
+  </svg>
+
+  <div class="tape t2" id="t2"></div>
+
+  <div class="note" style="left:70px;top:640px;transform:rotate(-5deg)">
+    <span class="go">GO</span><br><b>1 binary</b><br><b>doang</b>
+    <svg style="left:150px;top:150px" width="140" height="110" viewBox="0 0 140 110"><path d="M8 8 C 30 80 80 96 128 92" fill="none" stroke="#0A0A0D" stroke-width="6" stroke-linecap="round"/><path d="M108 76 L130 92 L106 104" fill="none" stroke="#0A0A0D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="note" style="left:830px;top:650px;transform:rotate(6deg);text-align:center">
+    <b>19</b><br><b>tools</b>
+    <svg style="left:-10px;top:120px" width="110" height="130" viewBox="0 0 110 130"><path d="M70 6 C 90 60 60 100 14 118" fill="none" stroke="#0A0A0D" stroke-width="6" stroke-linecap="round"/><path d="M24 98 L10 120 L36 124" fill="none" stroke="#0A0A0D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="foot">
+    <div class="tag">let ur agent control ur WA 🫰🏻😔</div>
+    <div><div class="gh"><img src="avatar.png" alt=""><span class="repo"><b>algonacci /</b> mcp-whatsapp</span><span class="lang"><i></i>Go</span></div></div>
+  </div>
+</div>
+<script>
+for (const id of ["t1", "t2"]) document.getElementById(id).innerHTML = "<span>TERLARANG ✕</span>".repeat(14);
+</script>
+</body>
+</html>
