@@ -1,0 +1,294 @@
+{
+  "week": "W1",
+  "posts": [
+    {
+      "id": "w1-01-relaunch-saas",
+      "day": "Senin",
+      "pillar": "Thesis & Positioning",
+      "seriesTag": "SERVICE-AS-A-SOFTWARE",
+      "accent": "#6fff63",
+      "footerUrl": "bizzagi.com/services",
+      "caption": "Berapa banyak langganan SaaS di kantor lo yang dibayar tiap bulan, tapi kerjaannya tetap numpuk?\n\nMasalah kebanyakan bisnis bukan kekurangan tools. Masalahnya nggak ada yang ngerjain sampai beres.\n\nHari ini Bizzagi resmi naik level jadi platform Service-as-a-Software:\n• Bukan jual dashboard yang harus lo operasikan sendiri\n• Bukan agensi lama yang harus meeting 3x dulu baru tahu harga\n• Kami jual hasil kerja beres lewat 28 SKU terstandar (BZ-001 s.d. BZ-028)\n\nSetiap layanan punya ruang lingkup tertulis, harga mulai terbuka dalam Rupiah & USD, plus Quality Gate sebelum serah terima.\n\nCek semua 28 SKU & harganya langsung di link bio → bizzagi.com/services\n\nSave post ini buat referensi kalau tim lo butuh eksekusi cepat tanpa drama.\n\n#Bizzagi #ServiceAsASoftware #DigitalOperations #WebEngineering #AIAutomation #BisnisIndonesia",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "RE-LAUNCH · BIZZAGI 2026",
+          "headline": "Stop beli tools yang ujungnya tetap <hl>lo kerjain sendiri.</hl>",
+          "callout": "Bisnis butuh hasil kerja yang beres — bukan tambahan dashboard baru dan bukan agensi ribet minta penawaran.",
+          "hint": "Geser untuk lihat model barunya"
+        },
+        {
+          "type": "versus",
+          "eyebrow": "MASALAH LAMA VS CARA BARU",
+          "headline": "Kenapa model lama <hl>bikin lambat?</hl>",
+          "leftTitle": "SaaS & Agensi Konvensional",
+          "leftItems": [
+            "Bayar langganan software, tapi tim tetap pusing operasikan sendiri",
+            "Agensi 'DM for price' — butuh 3x meeting baru keluar estimasi",
+            "Ruang lingkup abu-abu, rawan scope creep & molor jadwal",
+            "Output seadanya tanpa kriteria selesai yang jelas"
+          ],
+          "rightTitle": "Bizzagi · Service-as-a-Software",
+          "rightItems": [
+            "Bayar untuk hasil kerja beres (deliverables & outcome)",
+            "28 SKU terstandar (BZ-001..BZ-028) dengan harga mulai terbuka",
+            "Ruang lingkup tertulis & batasan Out-of-Scope jelas sejak awal",
+            "Workflow terotomasi + Quality Gate (HITL) sebelum serah terima"
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "5 PILAR KAPABILITAS BIZZAGI",
+          "headline": "Semua kerjaan digital inti, <hl>dalam satu katalog.</hl>",
+          "items": [
+            { "num": "01", "title": "Web & App Engineering", "desc": "Landing page, company profile, CI/CD, hingga web app MVP · Mulai Rp 600rb" },
+            { "num": "02", "title": "Growth & Digital Operations", "desc": "Technical SEO + GEO, Meta Ads, konten sosmed, email, bot · Mulai Rp 1,5jt" },
+            { "num": "03", "title": "Marketplace Optimization", "desc": "Audit toko Shopee, SEO 30 SKU, iklan & analitik order · Mulai Rp 1,2jt" },
+            { "num": "04", "title": "Security & Technical Audits", "desc": "OWASP pentest, audit API/kode, hardening Cloudflare · Mulai Rp 1,25jt" },
+            { "num": "05", "title": "AI Agents & Business Automation", "desc": "AI WA support agent, n8n workflow, OCR invoice, RAG · Mulai Rp 2,25jt" }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "CARA KERJA DETERMINISTIK",
+          "headline": "4 langkah sama <hl>untuk semua SKU.</hl>",
+          "items": [
+            { "num": "01", "title": "Pilih SKU langsung di katalog", "desc": "Lihat deliverables, estimasi hari, dan harga mulai tanpa perlu chat dulu." },
+            { "num": "02", "title": "Setujui kerangka tertulis (Tahap 1)", "desc": "Satu-satunya tahap revisi arah agar ruang lingkup terkunci rapi." },
+            { "num": "03", "title": "Eksekusi & verifikasi Quality Gate", "desc": "Pipeline terotomasi + operator manusia mengecek semua kriteria selesai." },
+            { "num": "04", "title": "Pelunasan & serah terima 100%", "desc": "Source code, aset final, akses produksi, atau laporan sepenuhnya milik Anda." }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "MOAT & AKUNTABILITAS",
+          "headline": "Bukan sekadar <hl>prompting asal jadi.</hl>",
+          "items": [
+            { "num": "A", "title": "Acceptance Criteria Terukur", "desc": "Setiap halaman SKU mencantumkan syarat lulus QA yang konkret." },
+            { "num": "B", "title": "Kepemilikan Penuh di Tangan Klien", "desc": "Domain, hosting, dan API didaftarkan atas nama bisnis Anda sendiri." },
+            { "num": "C", "title": "Badan Hukum Resmi", "desc": "Invoice & legalitas diterbitkan resmi oleh PT Algonacci Sobat Nusantara." }
+          ]
+        },
+        {
+          "type": "cta",
+          "eyebrow": "ZERO-FRICTION DISCOVERY",
+          "headline": "Pilih kerjaan yang mau <hl>langsung diberesin.</hl>",
+          "body": "Buka katalog 28 SKU lengkap dengan deliverables, estimasi hari kerja, dan harga mulai dalam IDR & USD.",
+          "ctaLabel": "bizzagi.com/services",
+          "subNote": "Link tersedia di bio @bizzagi · Atau DM/WhatsApp buat request custom"
+        }
+      ]
+    },
+    {
+      "id": "w1-02-sku-bz001-landing-page",
+      "day": "Selasa",
+      "pillar": "SKU Spotlight",
+      "seriesTag": "SKU SPOTLIGHT · BZ-001",
+      "accent": "#6fff63",
+      "sku": "BZ-001",
+      "footerUrl": "bizzagi.com/services/one-page-landing-page",
+      "caption": "SKU Spotlight minggu ini: BZ-001 — Landing Page Satu Halaman.\n\nCocok buat lo yang mau langsung jualan, jalanin iklan Meta/Google, atau validasi penawaran baru tanpa nunggu berminggu-minggu.\n\n• Harga mulai: Rp 750.000 (atau $49)\n• Estimasi pengerjaan: 3 hari kerja\n• Sudah termasuk: kerangka pesan Tahap 1, kode HTML/CSS/JS responsif mobile & desktop, tag SEO dasar, CTA WhatsApp/form, dan panduan deploy ke Vercel/Netlify\n• Quality Gate: nol overflow di layar 375px & 1440px, nol error konsol, semua link & metadata SEO tervalidasi\n\nDomain & hosting berbayar tetap atas nama bisnis lo biar 100% milik lo.\n\nLihat detail lengkap & ketentuannya di:\nbizzagi.com/services/one-page-landing-page (link di bio)\n\n#Bizzagi #BZ001 #LandingPage #JasaPembuatanWebsite #ServiceAsASoftware #UMKMIndonesia",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "SKU SPOTLIGHT · BZ-001",
+          "headline": "Landing page satu halaman, <hl>beres 3 hari kerja.</hl>",
+          "callout": "Mulai Rp 750.000 · Ruang lingkup tertulis, responsif mobile/desktop, siap langsung buat kampanye & iklan.",
+          "hint": "Geser untuk lihat deliverables & Quality Gate"
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-001",
+          "field": "deliverables",
+          "eyebrow": "IN-SCOPE · APA YANG ANDA DAPATKAN",
+          "headline": "5 deliverable nyata <hl>dalam BZ-001.</hl>"
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-001",
+          "field": "acceptanceCriteria",
+          "eyebrow": "QUALITY GATE SEBELUM SERAH TERIMA",
+          "headline": "Kriteria lulus QA <hl>yang wajib terpenuhi.</hl>"
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-001",
+          "field": "clientInputs",
+          "eyebrow": "PERSIAPAN SEBELUM MULAI",
+          "headline": "Cuma butuh 3 hal ini <hl>dari tim Anda.</hl>"
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-001",
+          "field": "exclusions",
+          "eyebrow": "TRANSPARANSI BATAS SCOPE",
+          "headline": "Yang tidak termasuk <hl>(Out-of-Scope).</hl>"
+        },
+        {
+          "type": "cta",
+          "eyebrow": "BZ-001 · MULAI RP 750.000 · 3 HARI KERJA",
+          "headline": "Mau langsung eksekusi <hl>landing page Anda?</hl>",
+          "body": "Baca ketentuan lengkap dan kirim brief 3 baris langsung dari halaman layanan — tanpa meeting panjang.",
+          "ctaLabel": "bizzagi.com/services/one-page-landing-page",
+          "subNote": "Butuh company profile 5 halaman? Cek BZ-003 di katalog link bio"
+        }
+      ]
+    },
+    {
+      "id": "w1-03-checklist-seo-geo",
+      "day": "Rabu",
+      "pillar": "Teardown / Checklist",
+      "seriesTag": "CHECKLIST SEO & GEO 2026",
+      "accent": "#34e89e",
+      "footerUrl": "bizzagi.com/services/technical-seo-audit",
+      "caption": "Website udah live, tapi dicari di Google susah muncul — apalagi di ChatGPT & Perplexity?\n\nSering kali masalahnya bukan di kurang artikel, tapi fondasi Technical SEO + GEO yang diam-diam rusak.\n\nSimpan checklist 5 langkah ini buat audit situs bisnis lo hari ini:\n1. Canonical & indexing bersih (bebas URL ganda / localhost bocor)\n2. Sitemap.xml & robots.txt sinkron dengan URL aktif produksi\n3. Structured data JSON-LD valid (Organization, Service, Breadcrumb, FAQ)\n4. File llms.txt aktif agar mesin pencari AI tahu layanan & harga resmi lo\n5. Submit ke Google Search Console + Bing Webmaster Tools (penting untuk ChatGPT Search!)\n\nMales ngoprek teknisnya sendiri? Di Bizzagi ada SKU BZ-007 (Audit & Perbaikan Technical SEO + GEO) — Mulai Rp 1.500.000, beres 4 hari kerja langsung sampai implementasi PR.\n\nCek detailnya di bizzagi.com/services/technical-seo-audit (link di bio).\n\n#TechnicalSEO #GEO #AISearch #SEOIndonesia #Bizzagi #BZ007",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "SAVE-ABLE CHECKLIST · SEO + GEO",
+          "headline": "Checklist biar bisnis muncul di <hl>Google &amp; ChatGPT.</hl>",
+          "callout": "Kebanyakan situs gagal dapat trafik organik bukan karena kurang konten, tapi fondasi teknisnya diam-diam rusak.",
+          "hint": "Save & geser untuk 5 cek wajib"
+        },
+        {
+          "type": "list",
+          "eyebrow": "CEK 01 & 02 · CRAWL & INDEX",
+          "headline": "Pastikan Google <hl>tidak bingung.</hl>",
+          "items": [
+            { "num": "01", "title": "Canonical self-referencing yang bersih", "desc": "Pastikan tidak ada canonical ganda, mengarah ke staging, atau rusak antar halaman." },
+            { "num": "02", "title": "Sitemap.xml & robots.txt sinkron produksi", "desc": "Semua URL uang (layanan & blog) wajib masuk sitemap tanpa 404 atau halaman lorem ipsum." },
+            { "num": "03", "title": "H1 tunggal + meta <=60 & <=155 karakter", "desc": "Judul & deskripsi unik per halaman supaya tidak terpotong elipsis di hasil pencarian." }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "CEK 04 & 05 · STRUCTURED DATA & GEO",
+          "headline": "Bikin mesin AI <hl>paham entitas Anda.</hl>",
+          "items": [
+            { "num": "04", "title": "JSON-LD valid tanpa duplikasi entitas", "desc": "Pasang Organization (@id konsisten), Service, Offer, BreadcrumbList, dan FAQPage." },
+            { "num": "05", "title": "Sediakan /llms.txt yang faktual", "desc": "Ringkas layanan, harga mulai, halaman utama, dan kontak resmi dalam format Markdown bersih." },
+            { "num": "06", "title": "Hreflang ID & EN kalau bilingual", "desc": "Pasangkan hreflang bolak-balik (id, en, x-default) agar tidak saling kanibal." }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "CEK 07 · DISTRIBUSI INDEX",
+          "headline": "Jangan cuma submit <hl>ke Google.</hl>",
+          "items": [
+            { "num": "GSC", "title": "Google Search Console", "desc": "Submit sitemap.xml, cek URL Inspection, dan pastikan halaman penting berstatus Indexed." },
+            { "num": "BING", "title": "Bing Webmaster Tools + IndexNow", "desc": "ChatGPT Search & Copilot bergantung besar pada index Bing — wajib diimpor dari GSC." },
+            { "num": "OG", "title": "OG Image 1200×630 per rute", "desc": "Preview link di WhatsApp & LinkedIn tampil profesional, bukan logo pecah generik." }
+          ]
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-007",
+          "field": "deliverables",
+          "eyebrow": "MAU LANGSUNG DIBERESIN? · BZ-007",
+          "headline": "Audit + implementasi langsung <hl>dalam 4 hari kerja.</hl>"
+        },
+        {
+          "type": "cta",
+          "eyebrow": "BZ-007 · MULAI RP 1.500.000 · 4 HARI KERJA",
+          "headline": "Beresin Technical SEO + GEO <hl>tanpa pusing teknis.</hl>",
+          "body": "Bukan cuma kasih PDF audit — kami langsung implementasi lewat Pull Request & checklist submit GSC/Bing.",
+          "ctaLabel": "bizzagi.com/services/technical-seo-audit",
+          "subNote": "Save post ini · Link katalog lengkap ada di bio @bizzagi"
+        }
+      ]
+    },
+    {
+      "id": "w1-04-guardrails-stage1",
+      "day": "Kamis",
+      "pillar": "Behind the System / Guardrails",
+      "seriesTag": "OPERATING GUARDRAILS",
+      "accent": "#2dd4bf",
+      "footerUrl": "bizzagi.com/terms",
+      "caption": "Banyak orang kaget pas lihat halaman ketentuan Bizzagi: kok revisi cuma sampai Tahap 1? Kok harga langsung dipajang di depan?\n\nJustru itu yang bikin proyek selesai tepat waktu, kualitas terjaga, dan harganya tetap masuk akal.\n\nIni 3 aturan main yang tidak pernah kami langgar di Bizzagi:\n01 · Dibayar penuh sebelum serah terima akhir — preview dibagikan selama proses, lalu 100% source code/aset/akses berpindah ke klien saat pelunasan.\n02 · Revisi arah terkunci di Tahap 1 — semua diskusi struktur & spesifikasi tuntas di kerangka tertulis. Setelah setuju, eksekusi jalan lurus tanpa scope creep.\n03 · Biaya pihak ketiga terpisah & atas nama klien — domain, hosting, ad spend, dan API tetap milik bisnis lo 100%.\n\nAturan tegas bukan buat mempersulit klien — tapi buat melindungi jadwal dan hasil akhir klien.\n\nBaca ketentuan standar & per-SKU kami secara terbuka di bizzagi.com/terms\n\n#Bizzagi #ProductizedServices #ServiceAsASoftware #TransparentPricing #ProjectDelivery",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "TRANSPARANSI ATURAN MAIN",
+          "headline": "Kenapa kami kunci revisi <hl>di Tahap 1?</hl>",
+          "callout": "Aturan tegas di depan bukan buat bikin ribet — justru buat melindungi jadwal, kualitas, dan harga tetap Anda.",
+          "hint": "Geser untuk lihat 3 aturan non-negotiable Bizzagi"
+        },
+        {
+          "type": "list",
+          "eyebrow": "ATURAN #01 · REVISI TAHAP 1",
+          "headline": "Semua penyesuaian arah <hl>tuntas sebelum coding.</hl>",
+          "items": [
+            { "num": "01", "title": "Kerangka tertulis sebelum eksekusi", "desc": "Anda melihat struktur, alur, dan spesifikasi kerja secara utuh di Tahap 1." },
+            { "num": "02", "title": "Bebas sesuaikan sampai disetujui", "desc": "Revisi besar dilakukan saat biaya perubahan masih nol, bukan saat sudah 90% jadi." },
+            { "num": "03", "title": "Bebas drama scope creep", "desc": "Fitur baru di luar kerangka selalu bisa ditambah sebagai SKU terpisah yang transparan." }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "ATURAN #02 · PEMBAYARAN & SERAH TERIMA",
+          "headline": "Preview dulu, <hl>lunas baru serah terima penuh.</hl>",
+          "items": [
+            { "num": "01", "title": "Preview & cek Quality Gate", "desc": "Selama pengerjaan Anda memantau kemajuan lewat link preview / laporan uji." },
+            { "num": "02", "title": "Invoice resmi badan hukum", "desc": "Tagihan resmi diterbitkan atas nama PT Algonacci Sobat Nusantara." },
+            { "num": "03", "title": "100% hak milik setelah lunas", "desc": "Seluruh source code, repositori, aset, dan akses produksi jadi milik Anda sepenuhnya." }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "ATURAN #03 · KEPEMILIKAN ASET PIHAK KETIGA",
+          "headline": "Domain & akun cloud <hl>wajib atas nama Anda.</hl>",
+          "items": [
+            { "num": "01", "title": "Anti lock-in vendor", "desc": "Domain, hosting, saldo iklan, dan API LLM tidak kami tahan di akun agensi." },
+            { "num": "02", "title": "Biaya transparan apa adanya", "desc": "Tidak ada mark-up tersembunyi pada biaya langganan cloud atau ad spend Anda." },
+            { "num": "03", "title": "Bisnis Anda pegang kendali penuh", "desc": "Kapan pun tim internal Anda mau ambil alih operasional, semuanya sudah atas nama Anda." }
+          ]
+        },
+        {
+          "type": "versus",
+          "eyebrow": "DAMPAKNYA UNTUK KLIEN",
+          "headline": "Hasilnya terasa <hl>dari hari pertama.</hl>",
+          "leftTitle": "Tanpa Guardrails",
+          "leftItems": [
+            "Revisi tanpa ujung bikin launch molor berbulan-bulan",
+            "Harga awal murah, ujung-ujungnya penuh biaya tambahan",
+            "Domain/akun iklan nyangkut di vendor lama"
+          ],
+          "rightTitle": "Dengan Guardrails Bizzagi",
+          "rightItems": [
+            "Estimasi hari kerja jelas (2–14 hari sesuai SKU)",
+            "Harga & batas scope tertulis sebelum bayar apa pun",
+            "100% aset & kode sumber jadi milik bisnis Anda"
+          ]
+        },
+        {
+          "type": "cta",
+          "eyebrow": "TERBUKA SEBELUM ANDA MEMESAN",
+          "headline": "Baca ketentuan tiap SKU <hl>secara terbuka.</hl>",
+          "body": "Semua 28 SKU punya halaman ketentuannya sendiri: In-Scope, Out-of-Scope, Input Klien, dan Acceptance Criteria.",
+          "ctaLabel": "bizzagi.com/terms",
+          "subNote": "Tersedia dalam Bahasa Indonesia & English di bizzagi.com"
+        }
+      ]
+    },
+    {
+      "id": "w1-05-price-board-5-pilar",
+      "day": "Jumat",
+      "pillar": "Direct Offer / Price Board",
+      "seriesTag": "DAFTAR HARGA TERBUKA · 28 SKU",
+      "accent": "#6fff63",
+      "footerUrl": "bizzagi.com/services",
+      "alsoStory": true,
+      "caption": "Mau kerjaan digital beres minggu depan tanpa drama minta penawaran?\n\nIni cuplikan 7 SKU paling dicari dari 28 katalog Service-as-a-Software Bizzagi:\n• BZ-001 Landing page satu halaman — Mulai Rp 750.000 (3 hari)\n• BZ-003 Company profile multi-halaman — Mulai Rp 2.500.000 (7 hari)\n• BZ-007 Audit & perbaikan Technical SEO + GEO — Mulai Rp 1.500.000 (4 hari)\n• BZ-014 Audit & optimasi toko Shopee — Mulai Rp 1.500.000 (4 hari)\n• BZ-018 Web app penetration test (OWASP) — Mulai Rp 3.500.000 (5 hari)\n• BZ-023 Agen AI Customer Support (WA/Web) — Mulai Rp 3.500.000 (7 hari)\n• BZ-024 Automasi workflow bisnis (n8n/CRM) — Mulai Rp 2.500.000 (5 hari)\n\nSemua 28 SKU bisa dilihat langsung lengkap dengan ruang lingkup & ketentuannya di:\nbizzagi.com/services (link di bio @bizzagi)\n\nPekerjaan yang lo cari belum ada di daftar? Klik tombol WhatsApp di katalog dan ceritain dalam 3 baris.\n\n#Bizzagi #DaftarHarga #ServiceAsASoftware #WebDevelopment #SEOIndonesia #OptimizeShopee #AIAutomation",
+      "slides": [
+        {
+          "type": "price-board",
+          "eyebrow": "KATALOG BIZZAGI · 28 SKU TERSTANDAR",
+          "headline": "Kerjaan beres minggu depan, <hl>mulai Rp 600rb.</hl>",
+          "subtitle": "Harga terbuka · Ruang lingkup tertulis · Quality Gate sebelum serah terima",
+          "skus": ["BZ-001", "BZ-003", "BZ-007", "BZ-014", "BZ-018", "BZ-023", "BZ-024"],
+          "ctaLabel": "Lihat semua 28 SKU → bizzagi.com/services"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+Website udah live, tapi dicari di Google susah muncul — apalagi di ChatGPT & Perplexity?
+
+Sering kali masalahnya bukan di kurang artikel, tapi fondasi Technical SEO + GEO yang diam-diam rusak.
+
+Simpan checklist 5 langkah ini buat audit situs bisnis lo hari ini:
+1. Canonical & indexing bersih (bebas URL ganda / localhost bocor)
+2. Sitemap.xml & robots.txt sinkron dengan URL aktif produksi
+3. Structured data JSON-LD valid (Organization, Service, Breadcrumb, FAQ)
+4. File llms.txt aktif agar mesin pencari AI tahu layanan & harga resmi lo
+5. Submit ke Google Search Console + Bing Webmaster Tools (penting untuk ChatGPT Search!)
+
+Males ngoprek teknisnya sendiri? Di Bizzagi ada SKU BZ-007 (Audit & Perbaikan Technical SEO + GEO) — Mulai Rp 1.500.000, beres 4 hari kerja langsung sampai implementasi PR.
+
+Cek detailnya di bizzagi.com/services/technical-seo-audit (link di bio).
+
+#TechnicalSEO #GEO #AISearch #SEOIndonesia #Bizzagi #BZ007
