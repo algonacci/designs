@@ -1,0 +1,99 @@
+{
+  "week": "W2",
+  "posts": [
+    {
+      "id": "w2-03-shopee-ads-boncos",
+      "day": "Rabu",
+      "pillar": "Teardown / Checklist",
+      "seriesTag": "IKLAN SHOPEE",
+      "accent": "#6FFF63",
+      "footerUrl": "bizzagi.com/services",
+      "caption": "Iklan Shopee lo ramai klik, tapi saldo habis duluan? Buka laporan iklan dan pilih produk yang paling banyak makan biaya.\n\nKalau belum ada pesanan, buka halaman produk seperti calon pembeli. Warna atau ukuran di foto utama masih bisa dipilih?\n\nKalau pesanan sudah masuk, hitung rata-rata biaya iklan per pesanan. Bandingkan dengan rata-rata uang yang tersisa per pesanan setelah dikurangi modal barang, biaya platform, dan promo yang lo tanggung. Kalau laporan penjualan sudah memotong diskon toko, jangan kurangi lagi.\n\nSimpan rumus ini buat cek produk lain sebelum isi saldo lagi.\n\nMau Bizzagi bantu audit dan optimasi iklan? Kirim nama produk dan kendala lo lewat DM ke @bizzagi. Saldo iklan lo bayar langsung ke Shopee. Kami tidak menjanjikan angka omzet tertentu.\n\nhttps://bizzagi.com/services/marketplace-ads-optimization\n\n#IklanShopee #SellerShopee #Bizzagi",
+      "slides": [
+        {
+          "type": "cover",
+          "eyebrow": "AUDIT MANDIRI",
+          "headline": "Iklan Shopee ramai klik,<br><hl>kok boncos?</hl>",
+          "callout": "Cek 5 hal ini sebelum lo isi saldo iklan lagi.",
+          "hint": "Geser buat mulai"
+        },
+        {
+          "type": "list",
+          "eyebrow": "PENCARIAN DAN STOK",
+          "headline": "Yang dicari pembeli<br><hl>ada di toko lo?</hl>",
+          "items": [
+            {
+              "num": "01",
+              "title": "Kata kunci meleset",
+              "desc": "Lo jual kaus polos. Kalau data pencarian tersedia, cek apakah klik dari “kaus sablon” makan biaya tanpa menghasilkan pesanan."
+            },
+            {
+              "num": "02",
+              "title": "Varian di foto habis",
+              "desc": "Coba pilih warna kaus yang muncul di foto utama. Kalau habis, ganti fotonya dengan warna yang masih bisa dipesan."
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "BIAYA PER PESANAN",
+          "headline": "Pesanan masuk.<br><hl>Masih ada untung?</hl>",
+          "items": [
+            {
+              "num": "03",
+              "title": "Berapa biaya iklan per pesanan?",
+              "desc": "Bagi total biaya iklan dengan jumlah pesanan dari iklan. Pakai produk dan periode yang sama."
+            },
+            {
+              "num": "04",
+              "title": "Berapa sisa uang setelah promo?",
+              "desc": "Kurangi nilai pesanan dengan modal barang, biaya platform, dan diskon toko. Rata-rata sisanya cukup buat bayar iklan tadi?"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "eyebrow": "CEK 05  /  HITUNG PER PRODUK",
+          "headline": "Total toko untung.<br><hl>Tiap produk juga?</hl>",
+          "items": [
+            {
+              "num": "+",
+              "title": "Penjualan dari iklan",
+              "desc": "Ambil omzet satu produk dari laporan iklan."
+            },
+            {
+              "num": "−",
+              "title": "Modal barang dan biaya pesanan",
+              "desc": "Masukkan biaya platform, kemasan, dan promo toko. Jangan hitung potongan yang sama dua kali."
+            },
+            {
+              "num": "−",
+              "title": "Biaya iklan",
+              "desc": "Pakai produk dan periode yang sama."
+            },
+            {
+              "num": "=",
+              "title": "Sisa setelah iklan",
+              "desc": "Kalau minus, cek lagi anggaran iklan produk ini."
+            }
+          ]
+        },
+        {
+          "type": "sku-spec",
+          "sku": "BZ-016",
+          "field": "deliverables",
+          "eyebrow": "JASA IKLAN MARKETPLACE",
+          "headline": "Apa yang <hl>Bizzagi kerjakan?</hl>"
+        },
+        {
+          "type": "cta",
+          "eyebrow": "AUDIT & OPTIMASI IKLAN",
+          "headline": "Produk mana yang<br><hl>makan saldo lo?</hl>",
+          "body": "Kirim nama produk dan kendala yang lo temui. Tim Bizzagi bantu cek apakah layanan ini cocok buat toko lo.",
+          "ctaLabel": "Kirim DM ke @bizzagi",
+          "subNote": "Saldo iklan lo bayar langsung ke Shopee. Biayanya terpisah dari jasa Bizzagi."
+        }
+      ]
+    }
+  ]
+}

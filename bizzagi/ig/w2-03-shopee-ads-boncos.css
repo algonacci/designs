@@ -1,0 +1,125 @@
+.canvas {
+  padding: 70px 76px 72px;
+  background: linear-gradient(155deg, #080c08 32%, #101b12);
+  --green: #6fff63;
+}
+
+.logo { height: 66px; margin-left: -18px; }
+.top-meta, .sku-chip.is-accent { display: none; }
+.topbar::after {
+  content: "";
+  width: 152px;
+  height: 50px;
+  background: url("shopee.svg") right center / contain no-repeat;
+}
+.foot, .cta-sub { font-size: 24px; color: #bdc9bb; }
+.eyebrow, .swipe-hint { font-size: 25px; letter-spacing: .055em; }
+.eyebrow { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+.eyebrow::before {
+  content: "";
+  height: 22px;
+  width: 22px;
+  background: linear-gradient(90deg, currentColor 37%, transparent 37% 63%, currentColor 63%);
+  transform: skew(-24deg);
+  margin-left: 5px;
+}
+.section-h2 { font-size: 76px; line-height: 1.04; margin-bottom: 40px; }
+
+.canvas:has(.cover-h1)::before {
+  background:
+    linear-gradient(180deg, #080c08 0, #080c08f2 8%, #080c0824 22%, transparent 35%, #080c08a6 49%, #080c08 62%),
+    url("shopee/rifki-kurniawan-k63Or81F8-M.jpg") -605px -528px / 2070px auto no-repeat;
+}
+.canvas:has(.cover-h1) .bg-grid { mask-image: linear-gradient(transparent 44%, black 80%); }
+.body:has(.cover-h1) { justify-content: end; padding-bottom: 72px; }
+.cover-h1 {
+  font-size: 83px;
+  line-height: 1.06;
+  letter-spacing: -.048em;
+  margin: 0 0 30px;
+}
+.cover-h1 .hl {
+  font-size: 154px;
+  letter-spacing: -.065em;
+  line-height: 1.02;
+}
+.callout {
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 35px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.swipe-hint { margin-top: 46px; }
+
+.rows li { grid-template-columns: 80px 1fr; padding: 30px 0; }
+.row-num { font-size: 36px; line-height: 1.2; padding: 0; }
+.row-title { font-size: 40px; margin-bottom: 12px; letter-spacing: -.025em; }
+.row-desc { font-size: 32px; color: #d6ded4; line-height: 1.36; text-wrap: pretty; }
+
+[data-slide="2"] .rows::before {
+  content: "";
+  display: block;
+  height: 204px;
+  background: url("shopee/bernd-dittrich-AISimklDWqw.jpg") center 25% / cover;
+}
+[data-slide="2"] .section-h2 { font-size: 72px; margin-bottom: 30px; }
+[data-slide="2"] .rows { border-top: 0; }
+[data-slide="2"] .rows li { padding: 24px 0; }
+
+[data-slide="3"]::before {
+  background:
+    linear-gradient(180deg, #080c08 0%, #080c08f2 9%, transparent 22%, transparent 31%, #080c08 50%),
+    linear-gradient(90deg, transparent 22%, #080c0826 32%, #080c08cc 58%, #080c08 86%),
+    url("shopee/towfiqu-barbhuiya-JhevWHCbVyw.jpg") -820px -394px / 1760px auto no-repeat;
+}
+[data-slide="3"] .body { justify-content: flex-end; padding-bottom: 64px; }
+[data-slide="3"] .eyebrow, [data-slide="3"] .section-h2 { align-self: flex-end; text-align: right; }
+[data-slide="3"] .section-h2 { font-size: 76px; margin-bottom: 70px; }
+
+[data-slide="4"] .rows {
+  background: linear-gradient(115deg, #edf2e6 0, #fcfcf1 52%, #e0e9dd);
+  color: #101b12;
+  padding: 26px 42px 30px;
+  border: 0;
+  mask:
+    conic-gradient(from 135deg at top, black 90deg, transparent 0) center top / 24px 13px repeat-x,
+    linear-gradient(black, black) center / 100% calc(100% - 24px) no-repeat,
+    conic-gradient(from -45deg at bottom, black 90deg, transparent 0) center bottom / 24px 13px repeat-x;
+}
+[data-slide="4"] .rows li { padding: 20px 0; grid-template-columns: 54px 1fr; border: 0; }
+[data-slide="4"] .row-num { color: inherit; }
+[data-slide="4"] .row-title { font-size: 37px; margin-bottom: 5px; color: inherit; }
+[data-slide="4"] .row-desc { font-size: 30px; color: #314337; }
+[data-slide="4"] .rows li:last-child {
+  border-top: 3px dashed #667860;
+  margin-top: 12px;
+  padding-top: 30px;
+}
+[data-slide="4"] .rows li:last-child .row-title {
+  background: var(--green);
+  padding: 2px 10px;
+  width: fit-content;
+  margin-left: -10px;
+  margin-bottom: 10px;
+}
+
+.body:has(.sku-strip) .section-h2 { font-size: 64px; margin-bottom: 32px; }
+.sku-strip { background: var(--green); padding: 24px; justify-content: space-between; }
+.sku-chip { font-size: 28px; color: #081208; border: 0; background: none; padding: 0; }
+.sku-chip:last-child::before { content: "Estimasi setup "; }
+.plain-rows li { padding: 20px 0; font-size: 31px; text-wrap: pretty; }
+.plain-rows .row-num { font-size: 28px; }
+
+.canvas:has(.cta-box)::before {
+  background:
+    linear-gradient(180deg, #080c08 0, #080c08ef 10%, transparent 22%, #080c084d 32%, #080c08c9 42%, #080c08 61%),
+    url("shopee/bench-accounting-MGaFENpDCsw.jpg") 18% -238px / 1750px auto no-repeat;
+}
+.canvas:has(.cta-box) .bg-grid { mask-image: linear-gradient(transparent 38%, black 80%); }
+.body:has(.cta-box) { justify-content: end; padding-bottom: 52px; }
+.cta-box { padding: 0; border: none; background: none; }
+.cta-body { font-size: 34px; max-width: 865px; margin: 28px 0 38px; text-wrap: pretty; }
+.cta-url { font-size: 34px; padding: 24px 34px; }
+.cta-sub { margin-top: 24px; line-height: 1.5; max-width: 740px; }

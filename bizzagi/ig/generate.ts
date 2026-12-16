@@ -1,10 +1,3 @@
-// Generates 1080x1350 IG feed HTML slides (and optional 1080x1920 story HTML)
-// from posts-w1.json + live Bizzagi/data/services.json (auto-syncing SKU prices,
-// deliverables, quality gates, client inputs, and exclusions).
-// Also writes ready-to-paste caption.txt into designs/output/bizzagi/ig/<post-id>/.
-//
-// Usage: cd designs && bun run bizzagi/ig/generate.ts [posts-file.json]
-
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -316,6 +309,7 @@ function renderSlideBody(slide: any): string {
 
 function renderHtml(post: any, slide: any, idx: number, total: number, width: number, height: number): string {
   const numLabel = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+  const stylesheet = `${post.id}.css`;
   return `<!doctype html>
 <html lang="id">
 <head>
@@ -326,9 +320,10 @@ function renderHtml(post: any, slide: any, idx: number, total: number, width: nu
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 <style>${baseCss(post.accent || "#6fff63", width, height)}</style>
+${existsSync(join(SCRIPT_DIR, stylesheet)) ? `<link rel="stylesheet" href="../../${encodeURIComponent(stylesheet)}">` : ""}
 </head>
 <body>
-  <div class="canvas">
+  <div class="canvas" data-slide="${idx + 1}">
     <div class="bg-grid"></div>
     <header class="topbar">
       <img src="${logoDataUri}" alt="Bizzagi" class="logo" />
