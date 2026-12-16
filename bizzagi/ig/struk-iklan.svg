@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 485" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="85" y1="34" x2="310" y2="358" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#beffab"/>
+      <stop offset=".45" stop-color="#6fff63"/>
+      <stop offset="1" stop-color="#38d97c"/>
+    </linearGradient>
+    <path id="slip" d="M80 53l12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 12 12v314l-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12-12 12-12-12z"/>
+    <pattern id="bars" width="29" height="38" patternUnits="userSpaceOnUse">
+      <path fill="#091908" d="M0 0h5v38H0zM8 0h2v38H8zM13 0h7v38h-7zM24 0h3v38h-3z"/>
+    </pattern>
+    <path id="pointer" d="M237 267l134 72-60 17 38 66-35 19-36-67-39 47z"/>
+  </defs>
+  <g transform="rotate(-12 200 222)">
+    <use href="#slip" transform="translate(-22 20)" stroke="#6fff63" stroke-width="2" fill="#0d2815"/>
+    <use href="#slip" transform="translate(-11 10)" stroke="#6fff63" stroke-width="2" fill="#20612e"/>
+    <use href="#slip" fill="url(#paper)"/>
+    <g stroke="#102311">
+      <path d="M107 82h21l9 46h50l10-32h-66" stroke-width="8" stroke-linejoin="round"/>
+      <path d="M218 90h73m-73 19h46" stroke-width="8"/>
+      <path d="M106 170h188M106 275h188" stroke-width="3" stroke-dasharray="8 6"/>
+      <path d="M107 198h74m61 0h51m-186 23h47m88 0h51m-186 23h90" stroke-width="7"/>
+    </g>
+    <g fill="#102311">
+      <circle cx="145" cy="146" r="8"/><circle cx="179" cy="146" r="8"/>
+      <path d="M108 299h184v38H108z" fill="url(#bars)"/>
+    </g>
+  </g>
+  <g stroke="#0b130b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M235 237l-4-31m31 45 25-18m-72 13-23-20m17 48-26 7" stroke-width="9"/>
+    <use href="#pointer" fill="#0b130b" stroke-width="20" transform="translate(1 6)"/>
+    <use href="#pointer" fill="#f4fff0" stroke-width="11"/>
+  </g>
+</svg>

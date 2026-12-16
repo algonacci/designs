@@ -1,0 +1,70 @@
+.canvas {
+  padding: 70px 76px 72px;
+  background: linear-gradient(150deg, #080c08 28%, #101b12);
+  --green: #6fff63;
+}
+
+.logo { height: 66px; margin-left: -18px; }
+.top-meta, .foot, .cta-sub { font-size: 24px; color: #bdc9bb; }
+.slide-num { border: none; padding: 0 0 0 24px; background: none; }
+.eyebrow, .swipe-hint { font-size: 25px; letter-spacing: .06em; }
+.eyebrow { margin-bottom: 32px; }
+.section-h2 { font-size: 78px; line-height: 1.04; margin-bottom: 54px; }
+
+.cover-h1 {
+  font-size: 105px;
+  line-height: 1.03;
+  letter-spacing: -.055em;
+  margin: 0 0 44px;
+}
+.cover-h1::after {
+  content: "";
+  position: absolute;
+  width: 322px;
+  height: 410px;
+  right: 0;
+  top: 50%;
+  transform: translateY(-47%);
+  background: url("struk-iklan.svg") center / contain no-repeat;
+}
+.callout {
+  max-width: 570px;
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 36px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.swipe-hint { margin-top: 68px; }
+
+.rows li { grid-template-columns: 90px 1fr; padding: 42px 0; }
+.row-num { font-size: 38px; line-height: 1.2; padding: 0; }
+.row-title { font-size: 41px; margin-bottom: 14px; letter-spacing: -.025em; }
+.row-desc { font-size: 32px; color: #c9d3c6; text-wrap: pretty; }
+
+.rows:has(li:nth-child(4)) {
+  background: #111e13;
+  border: 1px solid #425443;
+  padding: 4px 40px;
+}
+.rows:has(li:nth-child(4)) li { padding: 23px 0; grid-template-columns: 52px 1fr; }
+.rows:has(li:nth-child(4)) .row-title { font-size: 37px; margin-bottom: 6px; }
+.rows:has(li:nth-child(4)) .row-desc { font-size: 30px; }
+.rows:has(li:nth-child(4)) li:last-child {
+  border: none;
+  border-top: 2px dashed var(--green);
+  padding: 32px 0;
+}
+.rows:has(li:nth-child(4)) li:last-child .row-title { color: var(--green); }
+
+.body:has(.sku-strip) .section-h2 { font-size: 64px; margin-bottom: 32px; }
+.sku-chip { font-size: 25px; }
+.sku-chip:last-child::before { content: "Estimasi setup "; }
+.plain-rows li { padding: 20px 0; font-size: 31px; text-wrap: pretty; }
+.plain-rows .row-num { font-size: 28px; }
+
+.cta-box { padding: 0; border: none; background: none; }
+.cta-body { font-size: 36px; max-width: 830px; margin: 40px 0 60px; text-wrap: pretty; }
+.cta-url { font-size: 34px; padding: 24px 34px; }
+.cta-sub { margin-top: 32px; line-height: 1.5; max-width: 700px; }
