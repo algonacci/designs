@@ -13,24 +13,24 @@
         {
           "type": "cover",
           "eyebrow": "AUDIT MANDIRI",
-          "headline": "Iklan Shopee<br>ramai klik,<br><hl>kok boncos?</hl>",
+          "headline": "Iklan Shopee ramai klik,<br><hl>kok boncos?</hl>",
           "callout": "Cek 5 hal ini sebelum lo isi saldo iklan lagi.",
           "hint": "Geser buat mulai"
         },
         {
           "type": "list",
-          "eyebrow": "DARI PENCARIAN KE KERANJANG",
-          "headline": "Yang pembeli cari<br><hl>ada di toko lo?</hl>",
+          "eyebrow": "PENCARIAN DAN STOK",
+          "headline": "Yang dicari pembeli<br><hl>ada di toko lo?</hl>",
           "items": [
             {
               "num": "01",
               "title": "Kata kunci meleset",
-              "desc": "Misalnya, lo jual tutup botol. Kalau ada data pencarian, cek berapa biaya yang habis untuk kata kunci “botol minum” tanpa ada pesanan."
+              "desc": "Lo jual kaus polos. Kalau data pencarian tersedia, cek apakah klik dari “kaus sablon” makan biaya tanpa menghasilkan pesanan."
             },
             {
               "num": "02",
               "title": "Varian di foto habis",
-              "desc": "Buka produk dari sisi pembeli. Kalau warna di foto utama sudah habis, tampilkan varian yang masih bisa dipesan."
+              "desc": "Coba pilih warna kaus yang muncul di foto utama. Kalau habis, ganti fotonya dengan warna yang masih bisa dipesan."
             }
           ]
         },
@@ -41,19 +41,19 @@
           "items": [
             {
               "num": "03",
-              "title": "Biaya iklan per pesanan tinggi",
-              "desc": "Pilih satu produk. Bagi total biaya iklannya dengan jumlah pesanan dari iklan itu pada periode yang sama."
+              "title": "Berapa biaya iklan per pesanan?",
+              "desc": "Bagi total biaya iklan dengan jumlah pesanan dari iklan. Pakai produk dan periode yang sama."
             },
             {
               "num": "04",
-              "title": "Promo ikut makan margin",
-              "desc": "Kurangi nilai tiap pesanan dengan modal barang, biaya platform, dan diskon toko. Rata-rata sisanya cukup buat nutup biaya iklan tadi?"
+              "title": "Berapa sisa uang setelah promo?",
+              "desc": "Kurangi nilai pesanan dengan modal barang, biaya platform, dan diskon toko. Rata-rata sisanya cukup buat bayar iklan tadi?"
             }
           ]
         },
         {
           "type": "list",
-          "eyebrow": "CEK 05  /  RUGI PER PRODUK",
+          "eyebrow": "CEK 05  /  HITUNG PER PRODUK",
           "headline": "Total toko untung.<br><hl>Tiap produk juga?</hl>",
           "items": [
             {

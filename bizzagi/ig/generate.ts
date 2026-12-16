@@ -323,7 +323,7 @@ function renderHtml(post: any, slide: any, idx: number, total: number, width: nu
 ${existsSync(join(SCRIPT_DIR, stylesheet)) ? `<link rel="stylesheet" href="../../${encodeURIComponent(stylesheet)}">` : ""}
 </head>
 <body>
-  <div class="canvas">
+  <div class="canvas" data-slide="${idx + 1}">
     <div class="bg-grid"></div>
     <header class="topbar">
       <img src="${logoDataUri}" alt="Bizzagi" class="logo" />
