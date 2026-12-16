@@ -2,11 +2,11 @@ Iklan Shopee lo ramai klik, tapi saldo habis duluan? Buka laporan iklan dan pili
 
 Kalau belum ada pesanan, buka halaman produk seperti calon pembeli. Warna atau ukuran di foto utama masih bisa dipilih?
 
-Kalau pesanan sudah masuk, hitung rata-rata biaya iklan per pesanan. Bandingkan dengan rata-rata uang yang tersisa per pesanan setelah dikurangi modal barang, biaya platform, dan promo yang lo tanggung. Hati-hati kalau laporan penjualan sudah memotong diskon toko. Jangan kurangi lagi.
+Kalau pesanan sudah masuk, hitung rata-rata biaya iklan per pesanan. Bandingkan dengan rata-rata uang yang tersisa per pesanan setelah dikurangi modal barang, biaya platform, dan promo yang lo tanggung. Kalau laporan penjualan sudah memotong diskon toko, jangan kurangi lagi.
 
-Simpan rumus di slide 4 buat cek produk lain sebelum isi saldo lagi.
+Simpan rumus ini buat cek produk lain sebelum isi saldo lagi.
 
-Mau Bizzagi bantu audit dan optimasi iklan? DM BZ-016 ke @bizzagi, lalu tulis nama produk dan kendalanya. Saldo iklan lo bayar langsung ke Shopee. Kami tidak menjanjikan angka omzet tertentu.
+Mau Bizzagi bantu audit dan optimasi iklan? Kirim nama produk dan kendala lo lewat DM ke @bizzagi. Saldo iklan lo bayar langsung ke Shopee. Kami tidak menjanjikan angka omzet tertentu.
 
 https://bizzagi.com/services/marketplace-ads-optimization
 

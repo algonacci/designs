@@ -5,8 +5,14 @@
 }
 
 .logo { height: 66px; margin-left: -18px; }
-.top-meta, .foot, .cta-sub { font-size: 24px; color: #bdc9bb; }
-.slide-num { border: none; padding: 0 0 0 24px; background: none; }
+.top-meta, .sku-chip.is-accent { display: none; }
+.topbar::after {
+  content: "";
+  width: 152px;
+  height: 50px;
+  background: url("shopee.svg") right center / contain no-repeat;
+}
+.foot, .cta-sub { font-size: 24px; color: #bdc9bb; }
 .eyebrow, .swipe-hint { font-size: 25px; letter-spacing: .06em; }
 .eyebrow { margin-bottom: 32px; }
 .section-h2 { font-size: 78px; line-height: 1.04; margin-bottom: 54px; }
