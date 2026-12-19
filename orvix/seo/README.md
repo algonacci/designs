@@ -5,6 +5,11 @@ Branded Open Graph (`og:image`) banners for every route on orvix.id.
 
 Same pipeline as `designs/omniflow/seo`, retuned for the Orvix brand.
 
+> **orvix.id compro banners are no longer made here.** The compro renders its own
+> from `orvix-id/scripts/generate-og.mjs` (27 banners, blog included). Running
+> `convert.ts` without `--platform` or `--docs` would overwrite them with the stale
+> entries below, so don't. Only `banner_platform` and `banner_docs` ship from here.
+
 ```
 designs/orvix/seo/
 ├── data.toml       ← single source of truth, edit this
