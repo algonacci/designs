@@ -5,52 +5,56 @@
 // The default stays JPEG on purpose: it is the fallback every scraper hits,
 // and a few still handle WebP badly.
 //
-// banner_platform belongs to a different site — the app on platform.orvix.id,
-// which lives in another repository — so it is excluded here and shipped by
-// `--platform` instead. Without that split it would be written into the
-// compro's og/ directory, where nothing would ever request it.
+// banner_platform and banner_docs belong to other sites (platform.orvix.id and
+// docs.orvix.id), each in its own repository, so they are excluded here and
+// shipped by `--platform` / `--docs` instead. Without that split they would be
+// written into the compro's og/ directory, where nothing would ever request them.
 //
 // Usage: cd designs && bun run orvix/seo/convert.ts
 //        cd designs && bun run orvix/seo/convert.ts --platform
+//        cd designs && bun run orvix/seo/convert.ts --docs
 // Pass --force to overwrite existing outputs.
 
 import { readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
-const SCRIPT_DIR = dirname(new URL(import.meta.url).pathname);
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const PNG_DIR = join(SCRIPT_DIR, "..", "..", "output", "orvix", "seo");
 const PUBLIC_DIR = join(SCRIPT_DIR, "..", "..", "..", "orvix-id", "public");
 const OG_DIR = join(PUBLIC_DIR, "og");
 
-// The platform is a separate app in a separate repository.
-const PLATFORM_PUBLIC_DIR = join(
-  SCRIPT_DIR, "..", "..", "..", "orvix-project", "platform", "public",
-);
+// Banners for sites that live in other repositories, keyed by CLI flag.
+// Every platform route except /login sits behind auth, so one banner covers
+// the only link anybody can share there.
+const SEPARATE_SITES: Record<string, { key: string; publicDir: string }> = {
+  "--platform": {
+    key: "banner_platform",
+    publicDir: join(SCRIPT_DIR, "..", "..", "..", "orvix-project", "platform", "public"),
+  },
+  "--docs": {
+    key: "banner_docs",
+    publicDir: join(SCRIPT_DIR, "..", "..", "..", "orvix-project", "docs", "public"),
+  },
+};
+const SEPARATE_KEYS = new Set(Object.values(SEPARATE_SITES).map((site) => site.key));
 
 const FORCE = process.argv.includes("--force");
-const PLATFORM = process.argv.includes("--platform");
-
-// Every platform route except /login sits behind auth, so one banner covers
-// the only link anybody can share.
-const PLATFORM_KEY = "banner_platform";
 const BATCH = 8;
 
-async function convertPlatform() {
-  const png = join(PNG_DIR, PLATFORM_KEY + ".png");
+async function convertSeparateSite(key: string, publicDir: string) {
+  const png = join(PNG_DIR, key + ".png");
   if (!existsSync(png)) {
-    console.log(`No ${PLATFORM_KEY}.png — run generate.ts and render.ts first.`);
+    console.log(`No ${key}.png — run generate.ts and render.ts first.`);
     process.exit(1);
   }
-  if (!existsSync(PLATFORM_PUBLIC_DIR)) {
-    console.log("Platform repo not found at " + PLATFORM_PUBLIC_DIR);
-    process.exit(1);
-  }
+  if (!existsSync(publicDir)) mkdirSync(publicDir, { recursive: true });
 
   // JPEG, and only JPEG. The compro can ship WebP because it also ships an
   // og.jpg fallback; a single-banner site has no fallback to fall back to, and
   // WhatsApp in particular is where these links actually get shared.
-  const outJpg = join(PLATFORM_PUBLIC_DIR, "og.jpg");
+  const outJpg = join(publicDir, "og.jpg");
   if (!FORCE && existsSync(outJpg)) {
     console.log("  SKIP og.jpg (exists) — pass --force to overwrite");
     return;
@@ -60,8 +64,10 @@ async function convertPlatform() {
 }
 
 async function main() {
-  if (PLATFORM) {
-    await convertPlatform();
+  const flag = Object.keys(SEPARATE_SITES).find((f) => process.argv.includes(f));
+  if (flag) {
+    const site = SEPARATE_SITES[flag];
+    await convertSeparateSite(site.key, site.publicDir);
     return;
   }
 
@@ -72,7 +78,7 @@ async function main() {
 
   const pngs = readdirSync(PNG_DIR)
     .filter((f) => f.endsWith(".png"))
-    .filter((f) => basename(f, ".png") !== PLATFORM_KEY)
+    .filter((f) => !SEPARATE_KEYS.has(basename(f, ".png")))
     .sort();
   if (pngs.length === 0) {
     console.log("No PNGs to convert — run render.ts first.");

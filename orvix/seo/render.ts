@@ -5,8 +5,9 @@
 import { chromium, type Browser, type Page } from "playwright";
 import { readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SCRIPT_DIR = dirname(new URL(import.meta.url).pathname);
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = join(SCRIPT_DIR, "..", "..", "output", "orvix", "seo");
 
 const WIDTH = 1200;

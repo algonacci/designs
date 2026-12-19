@@ -3,8 +3,9 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const SCRIPT_DIR = dirname(new URL(import.meta.url).pathname);
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 
 interface Banner {
   key: string;
@@ -43,27 +44,10 @@ function parseToml(src: string): Banner[] {
   return result;
 }
 
-// Orvix logomark: three skewed bars, cyan -> blue -> purple. Mirrors
-// orvix-id/public/logo.svg but with banner-scoped gradient ids and a viewBox
-// cropped to the bars themselves.
-//
-// The shipped logo.svg draws into a 64x64 box but the skewed bars only occupy
-// x 1.8-47.4, y 16-56 — roughly 26% of the width is empty on the right. Left
-// uncropped, that dead space stacks on top of the flex gap and the wordmark
-// drifts away from the mark. Cropping means the gap value below is the gap.
-const LOGOMARK_SVG =
-  '<svg viewBox="1.8 16 45.6 40" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-  '<defs>' +
-  '<linearGradient id="og-cyan" x1="0" y1="0" x2="0" y2="1">' +
-  '<stop stop-color="#4de4ff"/><stop offset="1" stop-color="#5b8cff"/></linearGradient>' +
-  '<linearGradient id="og-purple" x1="0" y1="0" x2="0" y2="1">' +
-  '<stop stop-color="#5b8cff"/><stop offset="1" stop-color="#9b72ff"/></linearGradient>' +
-  '</defs>' +
-  '<g transform="translate(12 8) skewX(-12)">' +
-  '<rect x="0" y="25" width="11" height="23" rx="3" fill="url(#og-cyan)"/>' +
-  '<rect x="14" y="8" width="11" height="40" rx="3" fill="url(#og-cyan)"/>' +
-  '<rect x="28" y="17" width="11" height="31" rx="3" fill="url(#og-purple)"/>' +
-  '</g></svg>';
+// Official ORVIX lockup from the brand guideline: designer's Alt 4 horizontal, solid white for dark
+// backgrounds. The guideline forbids altering the layout, so it is embedded as-is and only scaled.
+const LOGO_PATH = join(SCRIPT_DIR, "..", "..", "..", "orvix-project", "logo", "svg", "horizontal-alt-4-solid-white.svg");
+const LOGO_DATA_URI = "data:image/svg+xml;base64," + readFileSync(LOGO_PATH).toString("base64");
 
 function hexToRgba(hex: string, alpha: number): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -155,18 +139,9 @@ html,body{width:1200px;height:630px;overflow:hidden;font-family:"Plus Jakarta Sa
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0.85),transparent 92%);
   mask-image:linear-gradient(180deg,rgba(0,0,0,0.85),transparent 92%);}
 .frame{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 80px 64px;}
-/* Lockup follows the navbar: Plus Jakarta Sans 600, ".id" flush against the
-   wordmark (the navbar's -ml-2.5 only cancels the flex gap it would otherwise
-   inherit — it is not a real negative offset), and the mark sized to ~0.97x
-   the type so it reads the same weight next to it.
-   The gap is deliberately tighter than the navbar's em-ratio: identical ratios
-   read looser as type scales up, and at 50px the navbar spacing leaves the
-   mark floating away from the word. */
-.brand-block{display:flex;align-items:center;gap:22px;}
-.logomark{width:56px;height:49px;display:block;filter:drop-shadow(0 4px 22px ${hexToRgba(b.accent, 0.45)});}
-.wordmark{font-family:"Plus Jakarta Sans",sans-serif;font-size:50px;font-weight:600;letter-spacing:-0.02em;color:#F8FAFC;line-height:1;}
-.wordmark .tld{color:#4de4ff;}
-.badge-pill{display:inline-block;padding:5px 16px;border-radius:100px;border:1px solid ${hexToRgba(b.accent, 0.3)};background:${hexToRgba(b.accent, 0.08)};color:${lighten(b.accent, 0.16)};font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;font-family:"JetBrains Mono",monospace;margin-top:26px;}
+/* The SVG viewBox already carries the guideline's safe space, so no extra padding here. */
+.logo{display:block;width:308px;height:132px;}
+.badge-pill{display:inline-block;padding:5px 16px;border-radius:100px;border:1px solid ${hexToRgba(b.accent, 0.3)};background:${hexToRgba(b.accent, 0.08)};color:${lighten(b.accent, 0.16)};font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;font-family:"JetBrains Mono",monospace;margin-top:8px;}
 .headline{font-size:50px;font-weight:800;line-height:1.16;letter-spacing:-0.02em;text-align:center;max-width:900px;margin-top:16px;}
 .headline .grad{background:linear-gradient(115deg,${lighten(b.accent, 0.22)},${b.accent},${accent2});-webkit-background-clip:text;background-clip:text;color:transparent;}
 .sub{font-size:22px;line-height:1.45;color:#94A3B8;text-align:center;max-width:700px;margin-top:14px;}
@@ -175,10 +150,7 @@ html,body{width:1200px;height:630px;overflow:hidden;font-family:"Plus Jakarta Sa
   background:linear-gradient(90deg,transparent 8%,${b.accent} 50%,transparent 92%);opacity:0.65;z-index:1;}
 </style></head>
 <body><div class="canvas"><div class="bg-grid"></div><div class="frame">
-<div class="brand-block">
-<div class="logomark">${LOGOMARK_SVG}</div>
-<div class="wordmark">Orvix<span class="tld">.id</span></div>
-</div>
+<img class="logo" src="${LOGO_DATA_URI}" alt="ORVIX">
 <span class="badge-pill">${b.tag}</span>
 <h1 class="headline">${applyGrad(b.headline)}</h1>
 <p class="sub">${b.subtitle}</p>

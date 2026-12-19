@@ -79,19 +79,22 @@ in each page component — deliberately left for the SEO pass.
 
 - **Canvas**: 1200×630, `linear-gradient(135deg,#070b14,#0b0e19,#121a2e)` with a
   56 px grid overlay masked out toward the bottom, plus two radial accent glows.
-- **Fonts**: Plus Jakarta Sans (headline/subtitle), Syne (wordmark), JetBrains
-  Mono (badge + URL) — from Google Fonts, matching the site's own stack.
-- **Lockup**: logomark and wordmark sit side by side, as in the navbar, not
-  stacked the way Omniflow does it. Logomark keeps its cyan→purple gradient
-  bars rather than the flat white treatment.
-- **Layout** (centered column): logo → badge (26 px) → headline (16 px, 50 px/800)
+- **Fonts**: Plus Jakarta Sans (headline/subtitle), JetBrains Mono (badge + URL)
+  — from Google Fonts, matching the site's own stack.
+- **Lockup**: the official ORVIX planet + wordmark from the brand guideline,
+  `orvix-project/logo/svg/horizontal-alt-4-solid-white.svg` (designer's Alt 4,
+  solid white for dark backgrounds). The guideline forbids changing the layout,
+  so it is embedded as-is and only scaled; its viewBox already holds the safe
+  space. The old three skewed bars are retired — do not bring them back.
+- **Layout** (centered column): logo → badge (8 px) → headline (16 px, 50 px/800)
   → subtitle (14 px, 22 px) → URL (18 px, mono) → 4 px accent bar at the bottom.
 
 ### Accent colours — keep them cool
 
 `accent` drives the glow, badge, headline gradient, and bottom bar. **Only use
-hues inside the Orvix ramp** (cyan `#4de4ff` → blue `#5b8cff` → purple
-`#9b72ff`, teal and indigo are fine too). Warm accents like amber were tried and
+cool hues.** Prefer the guideline palette (`#3aa2fa`, `#385eee`, `#2e3192`,
+`#00549b`, `#ad8cf3`); the older ramp (cyan `#4de4ff` → blue `#5b8cff` → purple
+`#9b72ff`) is still acceptable. Warm accents like amber were tried and
 tint the entire canvas brown — the banner stops looking like Orvix at a glance.
 `generate.ts` derives its second gradient stop only 26° away for the same reason.
 
@@ -124,3 +127,19 @@ Per-route banners there would be rendered, shipped, and never requested.
 
 The `domain` field in `data.toml` is what keeps the bottom URL line honest —
 without it every banner claims `orvix.id`, including ones pointing elsewhere.
+
+## The docs banner
+
+`banner_docs` belongs to **docs.orvix.id** (`orvix-project/docs`) and ships with
+`--docs`, the same way as the platform banner:
+
+```bash
+cd designs
+bun run orvix/seo/generate.ts
+bun run orvix/seo/render.ts --force
+bun run orvix/seo/convert.ts --docs --force
+```
+
+It becomes `docs/public/og.jpg`, used by the docs home pages (`/` and `/id`).
+Every other docs page gets a per-page card from `docs/src/app/og/[...slug]/route.tsx`,
+which copies this layout with the page's own title. Change both together.
