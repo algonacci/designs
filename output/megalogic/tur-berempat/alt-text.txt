@@ -1,0 +1,14 @@
+01
+Dua tiket ilustrasi tur Bromo, satu untuk dua peserta hari Sabtu dan satu untuk dua peserta hari Minggu. Pertanyaannya, bisakah dua dari empat peserta dalam satu pesanan pindah jadwal?
+
+02
+Contoh layar pemilihan peserta tur Sabtu. Agen mencentang C dan D untuk pindah ke Minggu. A dan B tetap berangkat Sabtu.
+
+03
+Simulasi tur dengan sepuluh kursi per hari. Setelah dua peserta pindah, Sabtu turun dari sembilan ke tujuh peserta dan Minggu naik dari delapan ke sepuluh. Tiga kursi kosong tersisa pada Sabtu.
+
+04
+Ilustrasi tiket Minggu untuk dua orang. Karena pemesan utama berangkat Sabtu, peserta yang pindah perlu menerima tiket sendiri. Daftar pemandu kedua hari juga harus diperbarui.
+
+05
+Matahari oranye di balik pegunungan. Megalogic merancang aplikasi web dan mobile sesuai cara kerja tim. Ceritakan lewat DM ke @megalogic.id jika masih harus membaca ulang chat untuk mengecek jadwal tur.
