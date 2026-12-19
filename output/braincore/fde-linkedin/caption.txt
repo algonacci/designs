@@ -1,0 +1,15 @@
+Sudah pakai AI, tapi tim Anda masih harus menyalin percakapan pelanggan dari WhatsApp ke chatbot, membuka aplikasi pengiriman, lalu mengetik ulang keluhan di helpdesk?
+
+Coba mulai dari satu pertanyaan pelanggan. “Kak, pesanan saya belum sampai. Bisa dicek?”
+
+Jika ketiga aplikasi itu terhubung, AI bisa mencari status pengiriman berdasarkan nomor pesanan. Saat paket terlambat, AI bisa membuat tiket berisi ringkasan keluhan dan status terakhir. Tim layanan pelanggan tinggal menentukan tindak lanjutnya.
+
+Di gudang, AI bisa memperkirakan barang mana yang akan habis sebelum kiriman berikutnya tiba. Tim pembelian bisa langsung meninjau draf pesanan yang disiapkan sistem.
+
+Lewat Forward Deployed Engineering (FDE), engineer Braincore bekerja bersama tim Anda untuk memetakan alur kerja, menghubungkan aplikasi, dan menguji hasilnya bersama pengguna. Tim Anda ikut menentukan langkah mana yang tetap perlu persetujuan manusia. Kami mendampingi rilis dan menyiapkan panduan untuk tim yang akan mengelola sistem.
+
+Di perusahaan Anda, tugas apa yang paling sering membuat orang berpindah aplikasi?
+
+Diskusikan alur kerja tim Anda dengan Braincore di https://braincore.id/fde
+
+#ForwardDeployedEngineering #Otomatisasi #Braincore
