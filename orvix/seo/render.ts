@@ -14,6 +14,8 @@ const WIDTH = 1200;
 const HEIGHT = 630;
 const CONCURRENCY = 4;
 const FORCE = process.argv.includes("--force");
+// e.g. --channel=msedge to use an installed browser when Playwright's own Chromium is missing.
+const CHANNEL = process.argv.find((a) => a.startsWith("--channel="))?.split("=")[1];
 
 async function renderOne(page: Page, htmlPath: string, outputPath: string): Promise<void> {
   await page.goto("file://" + htmlPath.replace(/\\/g, "/"), {
@@ -52,7 +54,7 @@ async function main() {
     return;
   }
 
-  const browser: Browser = await chromium.launch();
+  const browser: Browser = await chromium.launch(CHANNEL ? { channel: CHANNEL } : {});
   const context = await browser.newContext({
     viewport: { width: WIDTH, height: HEIGHT },
     deviceScaleFactor: 1,
