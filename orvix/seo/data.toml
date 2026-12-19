@@ -147,3 +147,23 @@ subtitle = "Akses Claude, GPT, DeepSeek, dan lainnya lewat satu endpoint. Kredit
 accent   = "#5b8cff"
 url_path = ""
 domain   = "platform.orvix.id"
+
+# ---------------------------------------------------------------------------
+# Orvix Docs — docs.orvix.id
+#
+# Site-wide default for the docs home pages (/ and /id). Every other docs page
+# gets a per-page card from docs/src/app/og, which copies this layout with the
+# page's own title, so keep the two in step when this one changes.
+#
+# Convert with `--docs` so it lands in orvix-project/docs/public/.
+# ---------------------------------------------------------------------------
+
+[banners.docs]
+key      = "docs"
+page     = "Orvix Docs"
+tag      = "Orvix Docs"
+headline = "One OpenAI-compatible API,<br><grad>every model</grad>"
+subtitle = "Quickstart, API reference, Coding Plan setup, and API Store guides."
+accent   = "#3aa2fa"
+url_path = ""
+domain   = "docs.orvix.id"
