@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flutter vs Kotlin | Omniflow Starter Android</title>
+    <style>
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("fonts/barlow-condensed/barlow-condensed-latin-800-normal.woff2") format("woff2");
+        font-weight: 800;
+      }
+
+      @font-face {
+        font-family: Outfit;
+        src: url("fonts/outfit/outfit-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+
+      :root {
+        --ink: #101416;
+        --paper: #f4f1e9;
+        --blue: #254fef;
+        --muted: #465368;
+        --line: #c5c6c6;
+        font-size: min(calc(100vw / 192), calc(100vh / 108));
+        font-family: Outfit, sans-serif;
+        color: var(--ink);
+        background: #22272f;
+      }
+
+      * { box-sizing: border-box; }
+      body, h1, p, figure { margin: 0; }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+
+      main {
+        width: 192rem;
+        height: 108rem;
+        padding: 4.4rem 8rem 4rem;
+        display: grid;
+        grid-template-rows: 7.2rem 1fr 9rem;
+        background: var(--paper);
+      }
+
+      header, .brand, .context, footer {
+        display: flex;
+        align-items: center;
+      }
+
+      header {
+        justify-content: space-between;
+        padding-bottom: 1.7rem;
+        border-bottom: 0.2rem solid;
+      }
+
+      .brand {
+        gap: 1.1rem;
+        font-size: 3.7rem;
+        letter-spacing: -0.04em;
+        font-weight: 700;
+      }
+
+      .brand img {
+        width: 6.4rem;
+        height: 6.4rem;
+        margin-left: -0.8rem;
+      }
+
+      .brand span {
+        border-left: 0.16rem solid var(--muted);
+        margin-left: 1.5rem;
+        padding-left: 2.5rem;
+        font-size: 2.8rem;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+
+      .context {
+        gap: 3rem;
+        font-size: 2.5rem;
+        font-weight: 550;
+      }
+
+      time {
+        font: 600 2.2rem/1.3 ui-monospace, Consolas, monospace;
+        color: var(--muted);
+      }
+
+      .spread {
+        display: grid;
+        grid-template-columns: 100rem 69.6rem;
+        gap: 6.4rem;
+        padding: 3.4rem 0 3.8rem;
+      }
+
+      .comparison {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 3.2rem;
+        font: 800 14.4rem/0.92 "Barlow Condensed", sans-serif;
+        letter-spacing: -0.015em;
+        text-transform: uppercase;
+      }
+
+      h1 small {
+        font: 550 5.2rem/1 Outfit, sans-serif;
+        letter-spacing: -0.04em;
+        text-transform: lowercase;
+        color: var(--muted);
+        padding-top: 1rem;
+      }
+
+      h1 span, .kotlin { color: var(--blue); }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        white-space: nowrap;
+      }
+
+      th, td { padding: 0; }
+
+      tr + tr { border-top: 0.12rem solid var(--line); }
+      thead { border-bottom: 0.18rem solid var(--ink); }
+      thead th { font-size: 2.6rem; font-weight: 650; height: 5.2rem; }
+      tbody th { font-weight: 500; }
+
+      .results {
+        background: white;
+        border: 0.2rem solid var(--ink);
+        border-radius: 1.4rem;
+        box-shadow: 0.65rem 0.65rem var(--ink);
+        padding: 0.8rem 2.7rem 1.1rem;
+      }
+
+      .results table { text-align: right; }
+      .results tr > :first-child { text-align: left; width: 38%; }
+      .results th + th { width: 21%; }
+      .results th:last-child { width: 20%; }
+      .results tbody th { font-size: 2.55rem; }
+      .results td {
+        height: 6.6rem;
+        font-size: 3.1rem;
+        letter-spacing: -0.02em;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .results td:nth-child(3) { color: var(--blue); }
+
+      .metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .bars {
+        width: 11rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .bars::before, .bars::after {
+        content: "";
+        height: 0.9rem;
+        width: var(--flutter, 100%);
+        background: var(--ink);
+      }
+
+      .bars::after {
+        width: var(--kotlin, 100%);
+        background: var(--blue);
+      }
+
+      .stack { font-size: 2.6rem; }
+      .stack th:first-child { width: 28%; }
+      .stack th:nth-child(2) { width: 35%; }
+      .stack td { height: 4.4rem; }
+      .stack tbody th { color: var(--muted); }
+
+      .screens {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 0 1.8rem;
+        gap: 6rem;
+        align-self: center;
+      }
+
+      .device {
+        position: relative;
+        padding: 0.95rem;
+        background: var(--ink);
+        border: 0.2rem solid var(--ink);
+        border-radius: 4.1rem;
+        box-shadow: inset 0 0 0 0.16rem #64686d, 0.72rem 0.72rem currentColor;
+      }
+
+      .device::after {
+        content: "";
+        position: absolute;
+        right: -0.48rem;
+        top: 15rem;
+        width: 0.35rem;
+        height: 7rem;
+        border-radius: 0 0.2rem 0.2rem 0;
+        background: var(--ink);
+        box-shadow: 0 8.6rem var(--ink);
+      }
+
+      .device img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 3rem;
+      }
+
+      figcaption {
+        text-align: center;
+        font-weight: 650;
+        font-size: 2.9rem;
+        line-height: 1.2;
+        margin-top: 2.2rem;
+      }
+
+      figcaption span {
+        display: block;
+        margin-top: 0.4rem;
+        font-size: 2.3rem;
+        font-weight: 450;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 0.2rem solid var(--ink);
+        padding-top: 1.8rem;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 2.35rem;
+        line-height: 1.38;
+      }
+
+      footer strong { color: var(--ink); font-weight: 650; }
+      footer p:last-child { text-align: right; }
+    </style>
+  </head>
+  <body>
+    <main aria-labelledby="title">
+      <header>
+        <div class="brand">
+          <img src="../../img/logo_logo-blue-logomark.svg" width="64" height="64" alt="" />
+          Omniflow <span>Starter Android</span>
+        </div>
+        <div class="context">
+          <span>Uji ADB di vivo · Android 15 · ARM64</span>
+          <time datetime="2026-12-20">20 Des 2026</time>
+        </div>
+      </header>
+
+      <div class="spread">
+        <section class="comparison" aria-labelledby="title">
+          <h1 id="title">Flutter <small>vs</small> <span>Kotlin</span></h1>
+          <div class="results">
+            <table aria-label="Hasil pengukuran kedua build rilis. Selisih Kotlin terhadap Flutter." aria-describedby="method">
+              <thead>
+                <tr>
+                  <th scope="col">Hasil uji</th>
+                  <th scope="col">Flutter</th>
+                  <th scope="col" class="kotlin">Kotlin</th>
+                  <th scope="col">Selisih</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <div class="metric">APK rilis <span class="bars" style="--kotlin: 7.302%" aria-hidden="true"></span></div>
+                  </th>
+                  <td>20,55 MB</td>
+                  <td>1,50 MB</td>
+                  <td>−92,7%</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <div class="metric">RAM saat login <span class="bars" style="--kotlin: 49.047%" aria-hidden="true"></span></div>
+                  </th>
+                  <td>148,9 MiB</td>
+                  <td>73,0 MiB</td>
+                  <td>−51,0%</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <div class="metric">Buka awal <span class="bars" style="--kotlin: 76.94%" aria-hidden="true"></span></div>
+                  </th>
+                  <td>232 ms</td>
+                  <td>178,5 ms</td>
+                  <td>−53,5 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <div class="metric">Buka kembali <span class="bars" style="--flutter: 83.951%" aria-hidden="true"></span></div>
+                  </th>
+                  <td>68 ms</td>
+                  <td>81 ms</td>
+                  <td>+13 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <table class="stack" aria-label="Implementasi modul starter Android">
+            <thead>
+              <tr>
+                <th scope="col">Modul starter</th>
+                <th scope="col">Flutter</th>
+                <th scope="col" class="kotlin">Kotlin</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Antarmuka</th><td>Widget Flutter (Dart)</td><td>Jetpack Compose</td></tr>
+              <tr><th scope="row">Manajemen state</th><td>Provider + ChangeNotifier</td><td>ViewModel + StateFlow</td></tr>
+              <tr><th scope="row">Preferensi</th><td>SharedPreferences</td><td>DataStore</td></tr>
+              <tr><th scope="row">Klien HTTP</th><td>Dio</td><td>OkHttp</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="screens">
+          <figure>
+            <div class="device">
+              <img src="flutter-login.png" width="1172" height="2748" fetchpriority="high"
+                   alt="Login Flutter dengan pilihan bahasa di atas formulir dan tombol masuk bergaris tepi." />
+            </div>
+            <figcaption>Flutter <span>Dua tombol pilihan bahasa</span></figcaption>
+          </figure>
+          <figure class="kotlin">
+            <div class="device">
+              <img src="kotlin-login.png" width="1172" height="2748" fetchpriority="high"
+                   alt="Login Kotlin dengan menu bahasa di kanan atas, petunjuk demo, dan tombol masuk biru." />
+            </div>
+            <figcaption>Kotlin <span>Menu bahasa di kanan atas</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <footer>
+        <p id="method">
+          Waktu hingga frame pertama dan RAM login (PSS) memakai <strong>median 10 uji per aplikasi.</strong><br />
+          Saat membuka kembali aplikasi dari latar belakang, hanya <strong>2 dari 4 putaran</strong> yang selesai.
+        </p>
+        <p>
+          <strong>Layar login dari emulator API 37.</strong><br />
+          Keduanya lulus 12/12 uji fungsi di emulator API 35 dan 37.
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>
