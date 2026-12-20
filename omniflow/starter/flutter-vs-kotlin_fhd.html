@@ -107,21 +107,42 @@
       h1 {
         display: flex;
         align-items: center;
-        gap: 3.2rem;
-        font: 800 14.4rem/0.92 "Barlow Condensed", sans-serif;
+        justify-content: space-between;
+        min-height: 13.2rem;
+        font: 800 10.5rem/1 "Barlow Condensed", sans-serif;
         letter-spacing: -0.015em;
         text-transform: uppercase;
       }
 
+      h1 span {
+        display: flex;
+        align-items: center;
+      }
+
+      h1 img {
+        width: 7.4rem;
+        height: auto;
+        margin: 1rem 5.2rem 0 0;
+      }
+
+      h1 span:last-child img { margin-right: 3.8rem; }
+
+      h1 sup {
+        align-self: flex-start;
+        margin: 1.6rem 0 0 0.35rem;
+        font: 550 2.3rem/1 Outfit, sans-serif;
+        letter-spacing: normal;
+      }
+
       h1 small {
-        font: 550 5.2rem/1 Outfit, sans-serif;
+        font: 550 4.5rem/1 Outfit, sans-serif;
         letter-spacing: -0.04em;
         text-transform: lowercase;
         color: var(--muted);
-        padding-top: 1rem;
+        padding-top: 0.7rem;
       }
 
-      h1 span, .kotlin { color: var(--blue); }
+      .kotlin { color: var(--blue); }
 
       table {
         width: 100%;
@@ -270,7 +291,18 @@
 
       <div class="spread">
         <section class="comparison" aria-labelledby="title">
-          <h1 id="title">Flutter <small>vs</small> <span>Kotlin</span></h1>
+          <h1 id="title" aria-label="Flutter vs Kotlin">
+            <span>
+              <img src="flutter.svg" width="300" height="371" alt=""
+                   title="Flutter and the related logo are trademarks of Google LLC. We are not endorsed by or affiliated with Google LLC." />
+              Flutter<sup>™</sup>
+            </span>
+            <small>vs</small>
+            <span>
+              <img src="kotlin.svg" width="48" height="48" alt="" />
+              Kotlin<sup>®</sup>
+            </span>
+          </h1>
           <div class="results">
             <table aria-label="Hasil pengukuran kedua build rilis. Selisih Kotlin terhadap Flutter." aria-describedby="method">
               <thead>
