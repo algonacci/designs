@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1400,initial-scale=1" />
+    <title>Argus — System-1 Routing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1400px;
+        height: 788px;
+        overflow: hidden;
+        background: #f4f1e9;
+        color: #101416;
+        font-family: "Outfit", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .canvas {
+        width: 1400px;
+        height: 788px;
+        padding: 56px 72px 52px;
+        background: #f4f1e9;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Top hairline */
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        border-bottom: 1.5px solid #101416;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .top b {
+        color: #2855ff;
+      }
+
+      .top .muted {
+        color: #64748b;
+      }
+
+      /* Single punchy headline */
+      .title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 76px;
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.015em;
+        text-transform: uppercase;
+        margin-top: 22px;
+      }
+
+      .title span {
+        color: #2855ff;
+      }
+
+      /* Compact 3-step horizontal diagram */
+      .flow {
+        display: grid;
+        grid-template-columns: 175px 46px 280px 64px 1fr;
+        align-items: center;
+        margin: 24px 0;
+      }
+
+      .node {
+        background: #ffffff;
+        border: 1.5px solid #101416;
+        border-radius: 10px;
+        padding: 22px 22px;
+        box-shadow: 4px 4px 0 #101416;
+      }
+
+      .node.jev {
+        border: 2px solid #2855ff;
+        box-shadow: 5px 5px 0 #2855ff;
+      }
+
+      .step-num {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #64748b;
+        margin-bottom: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .node.jev .step-num {
+        color: #2855ff;
+      }
+
+      .node-title {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .node-sub {
+        margin-top: 8px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        color: #475569;
+        line-height: 1.45;
+      }
+
+      .logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+      }
+
+      .logo.dark {
+        background: #101416;
+        border-color: #101416;
+      }
+
+      .logo img {
+        width: 22px;
+        height: 22px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Branches */
+      .branches {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .branch {
+        background: #ffffff;
+        border: 1.5px solid #101416;
+        border-radius: 10px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        box-shadow: 4px 4px 0 #101416;
+      }
+
+      .branch.cheap {
+        border: 2px solid #16a34a;
+        box-shadow: 5px 5px 0 #16a34a;
+      }
+
+      .branch .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 9px;
+      }
+
+      .branch .logo img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .branch-main {
+        flex: 1;
+      }
+
+      .branch-kicker {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #16a34a;
+        margin-bottom: 4px;
+      }
+
+      .branch.frontier .branch-kicker {
+        color: #475569;
+      }
+
+      .branch-name {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .branch-meta {
+        margin-top: 6px;
+        font-size: 15px;
+        color: #475569;
+      }
+
+      .branch-stat {
+        text-align: right;
+        font-family: "IBM Plex Mono", monospace;
+        flex-shrink: 0;
+      }
+
+      .stat-big {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1;
+        color: #16a34a;
+      }
+
+      .branch.frontier .stat-big {
+        color: #101416;
+      }
+
+      .stat-small {
+        margin-top: 4px;
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      /* Minimal bottom bar: Before vs After in one crisp line */
+      .footer {
+        border-top: 1.5px solid #101416;
+        padding-top: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 36px;
+      }
+
+      .bar-block {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 74px 1fr 165px;
+        align-items: center;
+        gap: 14px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .bar-row .lbl {
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .track {
+        height: 12px;
+        background: #e5e0d4;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .fill-before {
+        width: 100%;
+        height: 100%;
+        background: #101416;
+        opacity: 0.35;
+      }
+
+      .fill-after {
+        width: 48.6%;
+        height: 100%;
+        background: #16a34a;
+      }
+
+      .val {
+        text-align: right;
+        color: #101416;
+      }
+
+      .val.green {
+        color: #15803d;
+      }
+
+      .foot-note {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        color: #475569;
+        text-align: right;
+        line-height: 1.5;
+        flex-shrink: 0;
+      }
+
+      .foot-note b {
+        color: #101416;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="top">
+        <div><b>ARGUS</b> · CODE REVIEW ROUTING</div>
+        <div class="muted">SYSTEM-1 + HYBRID TIERS</div>
+      </div>
+
+      <h1 class="title">ROUTE DIFFS <span>BEFORE REVIEW.</span></h1>
+
+      <div class="flow">
+        <!-- 01 -->
+        <div class="node">
+          <div class="step-num"><span>01</span></div>
+          <div class="node-title">PR Diff</div>
+          <div class="node-sub">hunks +<br />import graph</div>
+        </div>
+
+        <div class="arrow">
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none">
+            <path d="M2 12H26M26 12L18 4M26 12L18 20" stroke="#101416" stroke-width="2.5" stroke-linecap="square" />
+          </svg>
+        </div>
+
+        <!-- 02 -->
+        <div class="node jev">
+          <div class="step-num">
+            <span>02 · SYSTEM-1</span>
+            <div class="logo">
+              <img src="../img/jev-transparent.png" alt="Jev" />
+            </div>
+          </div>
+          <div class="node-title">orvix/jev</div>
+          <div class="node-sub">/v1/evaluate · ~1.1s<br />risk_tier + confidence</div>
+        </div>
+
+        <!-- Fork -->
+        <div class="arrow">
+          <svg width="56" height="170" viewBox="0 0 56 170" fill="none">
+            <path d="M0 85H18C24 85 27 81 27 75V42C27 36 30 33 36 33H51" stroke="#16A34A" stroke-width="2.5" />
+            <path d="M44 26L52 33L44 40" stroke="#16A34A" stroke-width="2.5" stroke-linecap="square" />
+            <path d="M0 85H18C24 85 27 89 27 95V128C27 134 30 137 36 137H51" stroke="#101416" stroke-width="2.5" />
+            <path d="M44 130L52 137L44 144" stroke="#101416" stroke-width="2.5" stroke-linecap="square" />
+          </svg>
+        </div>
+
+        <!-- 03 -->
+        <div class="branches">
+          <div class="branch cheap">
+            <div class="logo">
+              <img src="../orvix/assets/model-logos/deepseek-color.png" alt="DeepSeek" />
+            </div>
+            <div class="branch-main">
+              <div class="branch-kicker">03A · Routine / Standard</div>
+              <div class="branch-name">DeepSeek v4.1 Flash</div>
+              <div class="branch-meta">2 reviewers · HTTP + KV cache</div>
+            </div>
+            <div class="branch-stat">
+              <div class="stat-big">−51.4%</div>
+              <div class="stat-small">tokens</div>
+            </div>
+          </div>
+
+          <div class="branch frontier">
+            <div class="logo dark">
+              <img src="../orvix/assets/model-logos/openai-white.png" alt="GPT" />
+            </div>
+            <div class="branch-main">
+              <div class="branch-kicker">03B · Payment / High-Risk</div>
+              <div class="branch-name">GPT Frontier (Codex ACP)</div>
+              <div class="branch-meta">Full 5 reviewers · fail-closed</div>
+            </div>
+            <div class="branch-stat">
+              <div class="stat-big">100%</div>
+              <div class="stat-small">gate recall</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="bar-block">
+          <div class="bar-row">
+            <span class="lbl">Before</span>
+            <div class="track"><div class="fill-before"></div></div>
+            <span class="val">24,045 tok · GPT</span>
+          </div>
+          <div class="bar-row">
+            <span class="lbl">After</span>
+            <div class="track"><div class="fill-after"></div></div>
+            <span class="val green">11,683 tok · DeepSeek</span>
+          </div>
+        </div>
+        <div class="foot-note">
+          <b>Routine commit</b> → DeepSeek (−51.4% tok)<br />
+          <b>Payment gateway repo</b> → GPT Frontier (0.89–1.00 conf)
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
