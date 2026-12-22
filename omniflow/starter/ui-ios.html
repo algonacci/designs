@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UI Flutter vs Swift | Omniflow Starter iOS</title>
+    <style>
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("fonts/barlow-condensed/barlow-condensed-latin-800-normal.woff2") format("woff2");
+        font-weight: 800;
+      }
+
+      @font-face {
+        font-family: Outfit;
+        src: url("fonts/outfit/outfit-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+
+      :root {
+        --ink: #101416;
+        --paper: #f4f1e9;
+        --blue: #254fef;
+        --muted: #465368;
+        --line: #c5c6c6;
+        font-size: min(calc(100vw / 192), calc(100vh / 108));
+        font-family: Outfit, sans-serif;
+        color: var(--ink);
+        background: #22272f;
+      }
+
+      * { box-sizing: border-box; }
+      body, h1, p, figure { margin: 0; }
+
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+      }
+
+      main {
+        width: 192rem;
+        height: 108rem;
+        padding: 4.4rem 8rem 4rem;
+        display: grid;
+        grid-template-rows: 7.2rem 1fr 5rem;
+        background: var(--paper);
+      }
+
+      header, .brand, .context, footer {
+        display: flex;
+        align-items: center;
+      }
+
+      header {
+        justify-content: space-between;
+        padding-bottom: 1.7rem;
+        border-bottom: 0.2rem solid;
+      }
+
+      .brand {
+        gap: 1.1rem;
+        font-size: 3.7rem;
+        letter-spacing: -0.04em;
+        font-weight: 700;
+      }
+
+      .brand img {
+        width: 6.4rem;
+        height: 6.4rem;
+        margin-left: -0.8rem;
+      }
+
+      .brand span {
+        border-left: 0.16rem solid var(--muted);
+        margin-left: 1.5rem;
+        padding-left: 2.5rem;
+        font-size: 2.8rem;
+        font-weight: 500;
+        letter-spacing: -0.015em;
+      }
+
+      .context {
+        gap: 3rem;
+        font-size: 2.5rem;
+        font-weight: 550;
+      }
+
+      time {
+        font: 600 2.2rem/1.3 ui-monospace, Consolas, monospace;
+        color: var(--muted);
+      }
+
+      .spread {
+        display: grid;
+        grid-template-columns: 100rem 69.6rem;
+        gap: 6.4rem;
+        padding: 3.4rem 0 3.8rem;
+      }
+
+      .device {
+        position: relative;
+        padding: 0.95rem;
+        background: var(--ink);
+        border: 0.2rem solid var(--ink);
+        border-radius: 4.1rem;
+        box-shadow: inset 0 0 0 0.16rem #64686d, 0.72rem 0.72rem currentColor;
+      }
+
+      .device::after {
+        content: "";
+        position: absolute;
+        right: -0.48rem;
+        top: 15rem;
+        width: 0.35rem;
+        height: 7rem;
+        border-radius: 0 0.2rem 0.2rem 0;
+        background: var(--ink);
+        box-shadow: 0 8.6rem var(--ink);
+      }
+
+      .device img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 3rem;
+      }
+
+      .spread {grid-template-columns: 86rem 82rem; gap:8rem; align-items:center; padding:0}
+      .screens {display:flex; justify-content:space-between}
+      figure {width:37.4rem}
+      figcaption,.label {display:flex; align-items:center; gap:1.4rem; font-size:3rem; font-weight:650}
+      figcaption {justify-content:center; margin-top:2.2rem}
+      figcaption img {height:3.5rem; width:3.5rem; object-fit:contain}
+      .swift {color:var(--blue)}
+      h1 {font:800 9.7rem/1 "Barlow Condensed";text-transform:uppercase; letter-spacing:-.015em}
+      .intro {margin:1.7rem 0 3.8rem;font-size:3.3rem;line-height:1.26;color:var(--muted)}
+      article + article {margin-top:3.6rem}
+      .label {margin-bottom:1.3rem}
+      .label span {font-size:2.65rem;font-weight:450;color:var(--ink);border-left:.15rem solid var(--muted);padding-left:1.5rem}
+      .zoom {width:100%;height:17.6rem;overflow:hidden;border:.2rem solid var(--ink);border-radius:1.6rem;box-shadow:.55rem .55rem currentColor;background-size:100% auto;background-repeat:no-repeat}
+      footer {display:flex;justify-content:space-between;border-top:.2rem solid var(--ink);padding-top:1.6rem;font-size:2.35rem;color:var(--muted)}
+      nav {display:flex;align-items:center;gap:1.1rem}
+      a {display:block;width:4.7rem;height:2rem;background:linear-gradient(var(--line),var(--line)) center/100% .6rem no-repeat}
+      a[aria-current],a:hover {background-image:linear-gradient(var(--blue),var(--blue))}
+      [data-slide=settings] .zoom {height:15rem}
+      [data-slide=language] #details {display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+      [data-slide=language] article {margin:0}
+      [data-slide=language] .label {display:block}
+      [data-slide=language] .label span {display:block;border:0;padding:0;margin-top:.6rem}
+      [data-slide=language] .zoom {height:28rem}
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand"><img src="../../img/logo_logo-blue-logomark.svg" alt="">Omniflow <span>Starter iOS</span></div>
+        <div class="context">Flutter vs SwiftUI <time></time></div>
+      </header>
+      <div class="spread">
+        <section><h1></h1><p class="intro"></p><div id="details"></div></section>
+        <section class="screens" aria-label="Tampilan lengkap"></section>
+      </div>
+      <footer><p>Simulator iPhone 16 · iOS 18.4 · Debug</p><nav aria-label="Pilih halaman"></nav><p>Omniflow · Perbandingan antarmuka</p></footer>
+    </main>
+    <script>
+      const slides = [
+        ['login','Formulir masuk','Di SwiftUI, kolom email dan kata sandi menyatu dalam satu grup. Tombol biru menonjol di bawahnya.',
+          ['Tombol berbingkai dengan ikon masuk',79.8],['Tombol biru selebar formulir',73.8]],
+        ['home','Navigasi tab','Di beranda, lihat penanda tab aktif. Versi SwiftUI memakai ikon dan teks biru khas tab bar iOS.',
+          ['Latar ungu di belakang ikon aktif',95.6],['Ikon dan label aktif berwarna biru',97.8]],
+        ['settings','Pengaturan','SwiftUI memakai Form dan Toggle bawaan iOS. Ikon di sisi kiri membantu membedakan tiap baris.',
+          ['Sakelar disertai teks penjelas',30.8],['Ikon dan nama pengaturan di samping sakelar',28.9]],
+        ['language','Pilihan bahasa','Saat bahasa diketuk, Flutter membuka dialog di tengah layar. Menu SwiftUI muncul tepat di bawah pilihan saat ini.',
+          ['Dialog di tengah layar',51.6],['Menu di dekat tombol',47.5]]
+      ]
+      const find = selector => document.querySelector(selector)
+      const brands = ['Flutter','SwiftUI']
+      function show(){
+        const i = Math.max(0,slides.findIndex(([id])=>id===location.hash.slice(1)))
+        const [id,title,copy,...items] = slides[i]
+        document.body.dataset.slide=id
+        find('time').textContent='0'+(i+1)+' / 04'
+        find('h1').textContent=title
+        find('.intro').textContent=copy
+        find('nav').innerHTML=slides.map(([slug,label],n)=>`<a href="#${slug}" aria-label="${label}" ${i===n?'aria-current="page"':''}></a>`).join('')
+        find('.screens').innerHTML=''
+        find('#details').innerHTML=''
+        items.forEach(([caption,y],n)=>{
+          const brand = n?'swift':'flutter'
+          const src = i===0 ? (n?'swift-login.png':'flutter-ios-login.png') : `ui-ios/${brand}-${id}.png`
+          find('.screens').insertAdjacentHTML('beforeend',`<figure class="${brand}"><div class="device"><img alt="${title} di ${brands[n]}" src="${src}"></div><figcaption><img src="${brand}.svg" alt="">${brands[n]}</figcaption></figure>`)
+          find('#details').insertAdjacentHTML('beforeend',`<article class="${brand}"><div class="label">${brands[n]}<span>${caption}</span></div><div class="zoom" style="background-image:url(${src});background-position:50% ${y}%"></div></article>`)
+        })
+        document.onkeydown=e=>{
+          const step = e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0
+          if(step)location.hash=slides[(i+step+slides.length)%slides.length][0]
+        }
+      }
+      window.onhashchange=show
+      show()
+    </script>
+  </body>
+</html>
