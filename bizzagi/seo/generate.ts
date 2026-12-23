@@ -1,6 +1,6 @@
 // Reads Bizzagi/data/services.json (ID) and services.en.json (EN) directly so
 // OG banners never drift from the live SKU catalog. Writes 1200x630 HTML here:
-// home, services and terms, plus one per SKU, each in ID and EN.
+// home, services and terms, plus one per SKU, each in ID and EN. The blog is ID only.
 //
 // Usage: cd designs && bun run bizzagi/seo/generate.ts
 
@@ -128,6 +128,14 @@ for (const lang of ["id", "en"] as const) {
     );
   }
 }
+
+const blogTopics = ["SEO dan content marketing", "Social media dan iklan digital", "Jualan di marketplace"].map((topic) => `<li>${topic}</li>`);
+banners["blog-id"] = page(
+  "id",
+  "blog",
+  headed("Panduan pemasaran<br>untuk bisnis Anda.", `<ul class="rules">${blogTopics.join("\n")}</ul>`),
+  "dark",
+);
 
 for (const [key, html] of Object.entries(banners)) writeFileSync(join(SCRIPT_DIR, `banner_${key}.html`), html, "utf8");
 console.log(`Done! ${Object.keys(banners).length} HTML files written to ${SCRIPT_DIR}`);
