@@ -1,25 +1,23 @@
 // Reads Bizzagi/data/services.json (ID) and services.en.json (EN) directly so
-// OG banners never drift from the live SKU catalog. Generates 62 HTML banners
-// (1200x630) into this directory:
-//   - home-id, home-en
-//   - services-id, services-en
-//   - terms-id, terms-en
-//   - sku-id-<slug> (28), sku-en-<slug> (28)
+// OG banners never drift from the live SKU catalog. Generates 1200x630 HTML
+// banners into this directory: home, services and terms, plus one per SKU,
+// each in ID and EN.
 //
 // Usage: cd designs && bun run bizzagi/seo/generate.ts
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { siteDir } from "../../seo/sites";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
-const BIZZAGI_DIR = join(SCRIPT_DIR, "..", "..", "..", "Bizzagi");
+const BIZZAGI_DIR = siteDir("Bizzagi");
 
 const catalogId = JSON.parse(readFileSync(join(BIZZAGI_DIR, "data", "services.json"), "utf8"));
 const catalogEn = JSON.parse(readFileSync(join(BIZZAGI_DIR, "data", "services.en.json"), "utf8"));
 const logoDataUri =
   "data:image/png;base64," +
-  readFileSync(join(BIZZAGI_DIR, "assets", "img", "New_bizzagi.png")).toString("base64");
+  readFileSync(join(BIZZAGI_DIR, "public", "assets", "img", "New_bizzagi.png")).toString("base64");
 
 const CATEGORY_ACCENTS: Record<string, string> = {
   "web-app-engineering": "#6fff63",
@@ -27,7 +25,18 @@ const CATEGORY_ACCENTS: Record<string, string> = {
   "marketplace-commerce": "#4ade80",
   "security-audits": "#2dd4bf",
   "ai-agents-automation": "#84ff54",
+  "data-ai-engineering": "#5eead4",
+  "ai-consulting-training": "#a3e635",
+  "infrastructure-devops": "#22c98b",
+  "tech-training-workshops": "#bef264",
 };
+
+const skuCount = catalogId.services.length;
+const pillarCount = catalogId.categories.length;
+if (catalogEn.services.length !== skuCount) throw new Error("ID and EN catalogs have different SKU counts");
+for (const { id } of catalogId.categories) {
+  if (!CATEGORY_ACCENTS[id]) throw new Error(`No accent colour for category ${id}`);
+}
 
 interface Banner {
   key: string;
@@ -186,8 +195,8 @@ html,body{width:1200px;height:630px;overflow:hidden;font-family:"Plus Jakarta Sa
 }
 .sub{
   font-size:21px;line-height:1.45;color:#a6b0a4;
-  text-align:center;max-width:780px;margin-top:16px;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  text-align:center;text-wrap:balance;max-width:780px;margin-top:16px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
 }
 .meta-row{
   display:flex;align-items:center;gap:14px;margin-top:24px;
@@ -237,8 +246,8 @@ const banners: Banner[] = [
     lang: "id",
     tag: "SERVICE-AS-A-SOFTWARE · JAKARTA",
     headline: "Hasil Kerja Beres,<br><grad>Bukan Sekadar Tools.</grad>",
-    subtitle: "28 SKU layanan terstandar dengan ruang lingkup tertulis, harga terbuka, dan quality gate sebelum serah terima.",
-    metaPill: "28 SKU · Mulai Rp 600.000",
+    subtitle: `${skuCount} SKU layanan terstandar dengan ruang lingkup tertulis, harga terbuka, dan quality gate sebelum serah terima.`,
+    metaPill: `${skuCount} SKU · ${pillarCount} Kategori`,
     accent: "#6fff63",
     urlPath: "",
   },
@@ -247,28 +256,28 @@ const banners: Banner[] = [
     lang: "en",
     tag: "SERVICE-AS-A-SOFTWARE · JAKARTA",
     headline: "Completed Work,<br><grad>Not Another Tool.</grad>",
-    subtitle: "28 standardized SKUs with explicit written scopes, transparent USD pricing, and human-in-the-loop quality gates.",
-    metaPill: "28 SKUs · From $39",
+    subtitle: `${skuCount} standardized SKUs with explicit written scopes, transparent USD pricing, and human-in-the-loop quality gates.`,
+    metaPill: `${skuCount} SKUs · ${pillarCount} Categories`,
     accent: "#6fff63",
     urlPath: "en",
   },
   {
     key: "services-id",
     lang: "id",
-    tag: "KATALOG 28 SKU · HARGA TERBUKA",
+    tag: `KATALOG ${skuCount} SKU · HARGA TERBUKA`,
     headline: "Semua layanan Bizzagi,<br><grad>dalam satu daftar harga.</grad>",
-    subtitle: "Web & App Engineering, Technical SEO, Optimasi Shopee, Security Audit, dan AI Agents & Automation.",
-    metaPill: "5 Pilar · 100% Scope Tertulis",
+    subtitle: "Web, SEO, marketplace, security, AI, data, consulting, infrastruktur, dan training.",
+    metaPill: `${pillarCount} Kategori · 100% Scope Tertulis`,
     accent: "#6fff63",
     urlPath: "services",
   },
   {
     key: "services-en",
     lang: "en",
-    tag: "28 SERVICE SKUS · TRANSPARENT PRICING",
+    tag: `${skuCount} SERVICE SKUS · TRANSPARENT PRICING`,
     headline: "Every Bizzagi service,<br><grad>in one price sheet.</grad>",
-    subtitle: "Web & App Engineering, Technical SEO, Marketplace Optimization, Security Audits, and AI Automation.",
-    metaPill: "5 Pillars · 100% Fixed Scope",
+    subtitle: "Web, SEO, marketplace, security, AI, data, consulting, infrastructure, and training.",
+    metaPill: `${pillarCount} Categories · 100% Fixed Scope`,
     accent: "#6fff63",
     urlPath: "en/services",
   },

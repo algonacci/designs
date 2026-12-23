@@ -4,10 +4,11 @@
 import { readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import sharp from "sharp";
+import { siteDir } from "../../seo/sites";
 
 const SCRIPT_DIR = dirname(new URL(import.meta.url).pathname);
 const PNG_DIR = join(SCRIPT_DIR, "..", "..", "output", "omniflow", "seo");
-const OUT_DIR = join(SCRIPT_DIR, "..", "..", "..", "Omniflow-id", "public", "og");
+const OUT_DIR = join(siteDir("Omniflow-id"), "public", "og");
 
 async function main() {
   const pngs = readdirSync(PNG_DIR).filter((f) => f.endsWith(".png"));

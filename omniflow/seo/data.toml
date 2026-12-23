@@ -960,3 +960,32 @@ accent    = "#F59E0B"
 tag       = "工具与实用程序"
 lang      = "zh"
 url_path  = "zh/modules/ecf"
+
+[banners.module-vecta]
+key       = "module-vecta"
+page      = "Vecta"
+headline  = "Vecta Customer Conversations"
+subtitle  = "AI bot CRM for customer conversations, agent assistance, and service workflows."
+accent    = "#06B6D4"
+tag       = "AI Bot CRM"
+url_path  = "en/modules/vecta"
+
+[banners.module-vecta-id]
+key       = "module-vecta-id"
+page      = "Vecta"
+headline  = "Percakapan Pelanggan Vecta"
+subtitle  = "AI bot CRM untuk percakapan pelanggan, agent assistance, dan workflow layanan."
+accent    = "#06B6D4"
+tag       = "AI Bot CRM"
+lang      = "id"
+url_path  = "id/modules/vecta"
+
+[banners.module-vecta-zh]
+key       = "module-vecta-zh"
+page      = "Vecta"
+headline  = "使用 Omniflow Vecta 管理客户对话"
+subtitle  = "面向客户对话、坐席辅助与服务流程的 AI Bot CRM。"
+accent    = "#06B6D4"
+tag       = "AI Bot CRM"
+lang      = "zh"
+url_path  = "zh/modules/vecta"

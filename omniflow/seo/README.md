@@ -1,7 +1,7 @@
 # Omniflow OG Banner Generator
 
 Generate branded Open Graph (og:image) banners for every page on omniflow.id.
-96 banners (32 routes × 3 languages), each 1200×630, ~22 KB WebP.
+102 banners (34 routes × 3 languages), each 1200×630, ~22 KB WebP.
 
 ```
 designs/omniflow/seo/
@@ -139,5 +139,5 @@ Example: adding a "Careers" page:
 - **Badge**: Space Grotesk monospace pill between wordmark and headline. The `tag` field in data.toml becomes the badge text.
 - **Logo**: Inline SVG (white logomark polygon + cropped wordmark paths) — no external assets needed.
 - **File size**: PNG → WebP at quality 85 via `sharp`. Each ~21 KB.
-- **Total**: 96 banners, ~2 MB on disk.
-- **Playwright**: 1 browser session, 4 concurrent pages. Renders all 96 in ~2-3 minutes.
+- **Total**: 102 banners, ~2 MB on disk.
+- **Playwright**: 1 browser session, 4 concurrent pages. Renders all 102 in ~2-3 minutes.
