@@ -3,11 +3,12 @@
 Branded Open Graph (`og:image`) banners for every route and SKU on `bizzagi.com` (ID + EN).
 6 page banners plus one per SKU in both languages (240 with 117 SKUs), 1200×630, ~25 KB WebP each, plus progressive JPEG defaults (`og.jpg` & `og-en.jpg`).
 
-Same 3-stage pipeline as `designs/orvix/seo` and `designs/omniflow/seo`, retuned for Bizzagi's Service-as-a-Software dark obsidian + electric green (`#6FFF63`) identity. Reads `Bizzagi/data/services.json` and `Bizzagi/data/services.en.json` directly so titles, SKUs, and starting prices never drift.
+Solid green (`#6FFF63`) price-sheet design: SKU banners put the starting price first, page banners list real catalog rows. Reads `Bizzagi/data/services.json` and `Bizzagi/data/services.en.json` directly so titles, SKUs, and starting prices never drift.
 
 ```
 designs/bizzagi/seo/
 ├── generate.ts     ← reads Bizzagi/data/services*.json → banner_*.html
+├── banner.css      ← styles for every banner
 ├── render.ts       ← 1 Playwright browser → screenshots every HTML to WebP
 ├── convert.ts      ← copies into Bizzagi/public/assets/img/og/, plus og.jpg & og-en.jpg
 ├── banner_*.html   ← generated, gitignored

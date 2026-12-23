@@ -14,6 +14,21 @@ Semua banner OG diproduksi di repo ini, lalu hasil jadinya dicopy ke repo situs.
 | megalogic.id | `megalogic/seo/banner_home.html` | – | `bun run seo/copy.ts megalogic` |
 | algonetwork.id | `algonetwork/seo/banner_home.html` | – | `bun run seo/copy.ts algonetwork` |
 
+## Gaya per brand
+
+Tiap brand punya gaya sendiri yang diambil dari situsnya. Jangan samakan antar brand (keputusan owner, 23 Desember 2026).
+
+| Brand | Gaya |
+|---|---|
+| Braincore | Foto hasil kerja nyata di atas, judul di blok biru |
+| Bizzagi | Hijau penuh, harga paling besar |
+| Omniflow | Putih dengan ilustrasi ruko |
+| Revolta | Diagram jaringan, logo di switch |
+| AlgoNetwork | Bola dunia dan daftar unit bisnis |
+| Orvix | Gelap, teks di tengah |
+| Megalogic | Putih, teks rata kiri, garis hijau |
+| Ironline | Gelap, rata kiri, logo besar samar |
+
 ## Render
 
 Bizzagi, Orvix, dan Omniflow punya `render.ts` sendiri. Tambahkan `--force` kalau PNG lama harus ditimpa. Yang lain:

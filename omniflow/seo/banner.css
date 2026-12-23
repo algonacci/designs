@@ -1,0 +1,13 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:Manrope,"Noto Sans SC",sans-serif;background:#fff;color:#0b1b3b}
+.logo{position:absolute;left:56px;top:50px;height:46px}
+.panel{position:absolute;right:0;top:0;width:690px;height:630px;overflow:hidden}
+.panel img{position:absolute}
+.shop{position:absolute;left:408px;bottom:-14px;width:880px;mix-blend-mode:multiply}
+.text{position:absolute;left:56px;top:96px;bottom:0;width:426px;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
+.wide .text{width:380px}
+h1{line-height:1.04;font-weight:700;letter-spacing:-.05em}
+.wide h1{font-weight:600;letter-spacing:-.045em}
+:lang(zh) h1{letter-spacing:-.01em;line-height:1.16}
+p{margin-top:24px;font-size:30px;line-height:1.36;font-weight:500;color:#33415c}
