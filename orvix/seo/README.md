@@ -14,6 +14,7 @@ Two sources live here:
 ```
 designs/orvix/seo/
 ├── compro.ts       ← orvix.id banners → banner_*.html in this dir
+├── art.ts          ← one line drawing per orvix.id banner
 ├── data.toml       ← platform and docs banners
 ├── generate.ts     ← data.toml → banner_*.html in this dir
 ├── render.ts       ← 1 Playwright browser → screenshots every HTML to PNG
@@ -53,8 +54,8 @@ few still handle WebP badly. Per-route banners can safely be WebP.
 
 ## Adding a route
 
-- **Blog article**: nothing to add. Run `compro.ts` after the article is in `orvix-id`.
-- **Page or service**: add a row to `banners` in `compro.ts`, then point the
+- **Blog article**: draw it in `art.ts` and map the slug in `POST_DRAWINGS` (`compro.ts`). Without a mapping it gets the generic book.
+- **Page or service**: draw it in `art.ts`, add a row to `banners` in `compro.ts`, then point the
   route's `og:image` at `/og/banner_KEY.webp`.
 
 ## Design notes (platform and docs)

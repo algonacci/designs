@@ -9,12 +9,14 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { siteDir } from "./sites";
 
+const slug = (name: string) => name.replace("banner_", "");
+
 const BRANDS: Record<string, { repo: string; target: (name: string) => string }> = {
-  algonetwork: { repo: "AlgoNetwork", target: () => "public/images/banner.png" },
+  algonetwork: { repo: "AlgoNetwork", target: (name) => (name === "banner_home" ? "public/images/banner.png" : `public/images/og/${slug(name)}.jpg`) },
   braincore: { repo: "Braincore-id", target: (name) => `static/images/${name}.webp` },
-  ironline: { repo: "ironline-id", target: (name) => `public/og/${name.replace("banner_", "")}.png` },
-  megalogic: { repo: "Megalogic", target: () => "public/opengraph.jpg" },
-  revolta: { repo: "revolta-id", target: () => "public/og.jpg" },
+  ironline: { repo: "ironline-id", target: (name) => `public/og/${slug(name)}.png` },
+  megalogic: { repo: "Megalogic", target: (name) => (name === "banner_home" ? "public/opengraph.jpg" : `public/opengraph-${slug(name)}.jpg`) },
+  revolta: { repo: "revolta-id", target: (name) => (name === "banner_home" ? "public/og.jpg" : `public/og/${slug(name)}.jpg`) },
 };
 
 const [brandName = "", ...only] = process.argv.slice(2);

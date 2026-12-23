@@ -1,0 +1,8 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Raleway,sans-serif;background:#030712;color:#fff}
+svg{position:absolute;inset:0}
+.logo{position:absolute;left:56px;top:46px;height:70px}
+.mark{position:absolute;left:830px;top:240px;width:150px;height:150px;object-fit:contain}
+h1{position:absolute;left:68px;bottom:122px;font-size:84px;line-height:1;font-weight:700;letter-spacing:-.025em}
+p{position:absolute;left:70px;bottom:66px;font-size:32px;line-height:1.2;font-weight:500;color:#d1d5db}
