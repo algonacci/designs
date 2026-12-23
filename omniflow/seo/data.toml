@@ -204,3 +204,91 @@ scene = "pelanggan"
 id = ["Vecta", "Riwayat chat dan data CRM jadi satu."]
 en = ["Vecta", "Chat history and CRM records together."]
 zh = ["Vecta", "聊天记录与 CRM 资料合二为一。"]
+
+[about]
+scene = "kasir"
+id = ["Tentang Omniflow", "ERP modular. Pilih modul sesuai pekerjaan tim Anda."]
+en = ["About Omniflow", "A modular ERP. Choose the modules your team needs."]
+zh = ["关于 Omniflow", "模块化 ERP，按团队需要选择模块。"]
+
+[careers]
+scene = "kantor"
+id = ["Karier", "Info lowongan di Omniflow."]
+en = ["Careers", "Job openings at Omniflow."]
+zh = ["加入我们", "Omniflow 招聘信息。"]
+
+[support]
+scene = "pelanggan"
+id = ["Bantuan", "Cara menghubungi tim Omniflow."]
+en = ["Support", "How to reach the Omniflow team."]
+zh = ["支持", "如何联系 Omniflow 团队。"]
+
+[privacy]
+scene = "fasad"
+id = ["Kebijakan privasi", "Data yang kami terima dan cara kami memakainya."]
+en = ["Privacy policy", "What data we receive and how we use it."]
+zh = ["隐私政策", "我们收到哪些数据以及如何使用。"]
+
+[terms]
+scene = "fasad"
+id = ["Ketentuan situs", "Aturan penggunaan omniflow.id."]
+en = ["Website terms", "Rules for using omniflow.id."]
+zh = ["使用条款", "omniflow.id 的使用规则。"]
+
+[cookies]
+scene = "fasad"
+id = ["Cookie", "Tanpa cookie pelacak dan tanpa analitik pihak ketiga."]
+en = ["Cookies", "No tracking cookies and no third-party analytics."]
+zh = ["Cookie", "不使用跟踪 Cookie 或第三方分析工具。"]
+
+[tools]
+scene = "kantor"
+id = ["Tools gratis untuk HR", "Kalkulator dan surat kerja, langsung di browser."]
+
+[tool-kalkulator-thr]
+scene = "kantor"
+id = ["Kalkulator THR", "THR penuh dan proporsional, lengkap dengan rumusnya."]
+
+[tool-kalkulator-pph-21]
+scene = "kantor"
+id = ["Kalkulator PPh 21", "Potongan bulanan tarif TER dan hitungan ulang Desember."]
+
+[tool-kalkulator-lembur]
+scene = "mesin"
+id = ["Kalkulator lembur", "Upah lembur hari kerja, hari istirahat, dan libur resmi."]
+
+[tool-kalkulator-cuti]
+scene = "kantor"
+id = ["Kalkulator cuti", "Sisa cuti tahunan, istirahat panjang, dan cuti melahirkan."]
+
+[tool-kalkulator-pesangon]
+scene = "gudang"
+id = ["Kalkulator pesangon", "Pesangon, penghargaan masa kerja, dan uang pisah."]
+
+[tool-kalkulator-kompensasi-pkwt]
+scene = "gudang"
+id = ["Kompensasi PKWT", "Uang kompensasi per periode kontrak."]
+
+[tool-slip-gaji-online]
+scene = "kantor"
+id = ["Slip gaji online", "Pendapatan dan potongan dengan total otomatis."]
+
+[tool-surat-keterangan-kerja]
+scene = "kantor"
+id = ["Surat keterangan kerja", "Untuk karyawan aktif atau paklaring."]
+
+[tool-surat-pengunduran-diri]
+scene = "kantor"
+id = ["Surat resign", "Contoh surat formal dengan pratinjau langsung."]
+
+[tool-surat-perpanjangan-kontrak]
+scene = "kantor"
+id = ["Surat kontrak kerja", "Perpanjangan, tidak diperpanjang, atau permohonan PKWT."]
+
+[tool-tes-disc-online]
+scene = "kasir"
+id = ["Tes DISC gratis", "Kenali gaya kerja Anda dari 24 soal."]
+
+[umk]
+scene = "fasad"
+id = ["UMK dan UMP 2027", "Angka tiap kota dan provinsi, lengkap dengan sumbernya."]

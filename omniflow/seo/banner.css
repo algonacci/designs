@@ -11,3 +11,7 @@ h1{line-height:1.04;font-weight:700;letter-spacing:-.05em}
 .wide h1{font-weight:600;letter-spacing:-.045em}
 :lang(zh) h1{letter-spacing:-.01em;line-height:1.16}
 p{margin-top:24px;font-size:30px;line-height:1.36;font-weight:500;color:#33415c}
+.wage .panel{width:440px}
+.wage .text{width:660px}
+.wage h1{font-size:50px;line-height:1.12;letter-spacing:-.035em;text-wrap:balance}
+.wage b{margin-top:22px;line-height:1.05;font-weight:700;letter-spacing:-.055em;color:#1d4ed8;white-space:nowrap}
