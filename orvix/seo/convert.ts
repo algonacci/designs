@@ -19,11 +19,10 @@ import { readdirSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { siteDir } from "../../seo/sites";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const PNG_DIR = join(SCRIPT_DIR, "..", "..", "output", "orvix", "seo");
-const PUBLIC_DIR = join(SCRIPT_DIR, "..", "..", "..", "orvix-id", "public");
-const OG_DIR = join(PUBLIC_DIR, "og");
 
 // Banners for sites that live in other repositories, keyed by CLI flag.
 // Every platform route except /login sits behind auth, so one banner covers
@@ -70,6 +69,9 @@ async function main() {
     await convertSeparateSite(site.key, site.publicDir);
     return;
   }
+
+  const PUBLIC_DIR = join(siteDir("orvix-id"), "public");
+  const OG_DIR = join(PUBLIC_DIR, "og");
 
   if (!existsSync(PNG_DIR)) {
     console.log("No PNGs at " + PNG_DIR + " — run render.ts first.");

@@ -1,0 +1,48 @@
+// Copies finished banners from output/<brand>/seo into the website repo.
+// Bizzagi, Orvix and Omniflow have their own convert.ts.
+//
+// Usage: cd designs && bun run seo/copy.ts <brand> [banner ...]
+
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { basename, dirname, extname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+import { siteDir } from "./sites";
+
+const BRANDS: Record<string, { repo: string; target: (name: string) => string }> = {
+  algonetwork: { repo: "AlgoNetwork", target: () => "public/images/banner.png" },
+  braincore: { repo: "Braincore-id", target: (name) => `static/images/${name}.webp` },
+  ironline: { repo: "ironline-id", target: (name) => `public/og/${name.replace("banner_", "")}.png` },
+  megalogic: { repo: "Megalogic", target: () => "public/opengraph.jpg" },
+  revolta: { repo: "revolta-id", target: () => "public/og.jpg" },
+};
+
+const [brandName = "", ...only] = process.argv.slice(2);
+const brand = BRANDS[brandName];
+if (!brand) {
+  console.error(`Usage: bun run seo/copy.ts <${Object.keys(BRANDS).join("|")}> [banner ...]`);
+  process.exit(1);
+}
+
+const source = join(dirname(fileURLToPath(import.meta.url)), "..", "output", brandName, "seo");
+const names = readdirSync(source)
+  .filter((file) => file.endsWith(".png"))
+  .map((file) => basename(file, ".png"))
+  .filter((name) => only.length === 0 || only.includes(name));
+const unknown = only.filter((name) => !names.includes(name));
+if (unknown.length) throw new Error(`Not rendered yet: ${unknown.join(", ")}`);
+
+const root = siteDir(brand.repo);
+for (const name of names) {
+  const target = join(root, brand.target(name));
+  if (!existsSync(dirname(target))) mkdirSync(dirname(target), { recursive: true });
+  const image = sharp(join(source, `${name}.png`));
+  const { width, height } = await image.metadata();
+  if (width !== 1200 || height !== 630) image.resize(1200, 630, { fit: "cover" });
+  const type = extname(target);
+  if (type === ".webp") image.webp({ quality: 88 });
+  else if (type === ".jpg") image.jpeg({ quality: 88, progressive: true });
+  else image.png({ compressionLevel: 9 });
+  await image.toFile(target);
+  console.log(`  OK ${name} -> ${target}`);
+}

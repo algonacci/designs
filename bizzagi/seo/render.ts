@@ -1,5 +1,6 @@
 // Batch renderer: one Playwright Chromium browser screenshots every banner_*.html
-// into designs/output/bizzagi/seo/banner_*.png (1200x630).
+// into designs/output/bizzagi/seo/banner_*.webp (1200x630). WebP, because the
+// same set as PNG is over 100 MB.
 //
 // Usage: cd designs && bun run bizzagi/seo/render.ts [--force]
 
@@ -7,6 +8,7 @@ import { chromium, type Browser, type Page } from "playwright";
 import { existsSync, mkdirSync, readdirSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import sharp from "sharp";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = join(SCRIPT_DIR, "..", "..", "output", "bizzagi", "seo");
@@ -39,7 +41,8 @@ async function renderOne(page: Page, htmlPath: string, outputPath: string): Prom
     timeout: 25000,
   });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: outputPath, type: "png", fullPage: false });
+  const png = await page.screenshot({ type: "png", fullPage: false });
+  await sharp(png).webp({ quality: 88 }).toFile(outputPath);
   console.log("  OK " + basename(outputPath));
 }
 
@@ -58,7 +61,7 @@ async function main() {
 
   const work = htmlFiles.map((f) => ({
     htmlPath: f,
-    outputPath: join(OUTPUT_DIR, basename(f).replace(/\.html$/, ".png")),
+    outputPath: join(OUTPUT_DIR, basename(f).replace(/\.html$/, ".webp")),
   }));
 
   const pending = FORCE ? work : work.filter((w) => !existsSync(w.outputPath));
