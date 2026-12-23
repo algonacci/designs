@@ -152,4 +152,22 @@ export const art: Record<string, () => string> = {
       return line(d, lit ? LIT : s % 2 ? "#3f5078" : MID, lit ? 3 : 2);
     }));
   },
+  isobars: () => faded(each(9, (i) => {
+    const r = 20 + i * 23;
+    return line("M" + each(73, (k) => { const a = (k * 5 * Math.PI) / 180, w = r * (1 + 0.13 * Math.sin(2 * a + i * 0.34) + 0.07 * Math.sin(3 * a - i * 0.5)); return `${k ? "L" : ""}${n(X + w * 2.15 * Math.cos(a))} ${n(Y + w * 0.62 * Math.sin(a))}`; }) + "Z", i === 3 ? LIT : i % 2 ? DIM : MID, i === 3 ? 4 : 2);
+  })) + dot(X, Y, 8, "#fff"),
+  twocodes: () => [[-26, -20, DIM, 2.5], [-13, -10, MID, 2.5], [0, 0, LIT, 4]].map(([dx, dy, stroke, width]) => `<text x="${X + 13 + +dx}" y="${364 + +dy}" text-anchor="middle" font-family="Jakarta" font-size="270" font-weight="700" letter-spacing="-4" fill="${BG}" stroke="${stroke}" stroke-width="${width}">3171</text>`).join(""),
+  fingerprint: () => each(9, (i) => {
+    const r = 15 + i * 15.5, lit = i === 4, top = Y - 6, foot = [92, 100, 112, 122, 130, 128, 118, 100, 76][i];
+    return line(`M${n(X - r)} ${n(top + foot)}V${n(top)}A${n(r)} ${n(r)} 0 0 1 ${n(X + r)} ${n(top)}V${n(top + foot - (i % 3) * 26)}`, lit ? LIT : i % 2 ? DIM : MID, lit ? 5 : 3.2);
+  }) + line(`M${X} ${Y - 4}V${Y + 116}`, "#dbe7ff", 4),
+  backoff: () => {
+    let x = 176; const ground = 392;
+    return faded(line(`M50 ${ground}H1150`, DIM)) + [52, 104, 208, 416].map((w, i) => { const start = x, lit = i === 3; x += w; return each(lit ? 1 : 3, (k) => line(`M${start} ${ground}C${n(start + w * 0.2)} ${n(ground - (w * 0.62 + 24) * (1.28 - k * 0.3))} ${n(x - w * 0.2)} ${n(ground - (w * 0.62 + 24) * (1.28 - k * 0.3))} ${x} ${ground}`, lit ? LIT : k ? DIM : MID, lit ? 4.5 : 2.4)) + ring(start, ground, 9, "#dbe7ff", 3, BG); }).join("") + ring(x, ground, 15, LIT, 4, BG) + dot(x, ground, 5, "#fff");
+  },
+  sixteen: () => each(16, (i) => `<ellipse cx="${156 + i * 59.2}" cy="${Y}" rx="21" ry="${i ? 62 : 98}" stroke="${i ? (i % 2 ? MID : "#3f5078") : LIT}" stroke-width="${i ? 2.5 : 5}"/>`) + line("M186 398H1064", DIM) + line("M156 398H156", LIT, 9),
+  recode: () => {
+    const from = [0, 1, 2, 3, 4, 5, 6, 7], to: [number, number][] = [[0, 0], [1, 1], [2, 1], [3, 2], [4, 3], [4, 4], [4, 5], [4, 6], [5, 7], [6, 8], [7, 8]], yl = (i: number) => 128 + i * 38.3, yr = (i: number) => 120 + i * 35.5;
+    return to.map(([a, b]) => line(flow(300, yl(a), 900, yr(b)), a === 4 ? LIT : a % 2 ? DIM : MID, a === 4 ? 3.5 : 2)).join("") + from.map((i) => box(206, yl(i) - 10, 84, 20, 5, i === 4 ? LIT : MID, i === 4 ? 4 : 2.2, BG)).join("") + each(9, (i) => box(910, yr(i) - 10, 84, 20, 5, i > 2 && i < 7 ? "#dbe7ff" : MID, 2.4, BG));
+  },
 };

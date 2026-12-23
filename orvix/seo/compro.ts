@@ -23,11 +23,17 @@ type Banner = [name: string, headline: string, drawing: string];
 const POST_DRAWINGS: Record<string, string> = {
   "ai-gateway-indonesia-atau-provider-langsung": "routes",
   "apa-itu-ai-gateway": "gate",
+  "api-bmkg-gempa-dan-cuaca": "isobars",
   "api-hari-libur-nasional": "year",
+  "api-wilayah-indonesia": "twocodes",
+  "arti-nik-ktp": "fingerprint",
   "bayar-api-ai-pakai-qris": "code2d",
+  "error-429-api-ai": "backoff",
   "evaluasi-ringkasan-rapat-ai": "meeting",
   "mengukur-waktu-respons-api-ai": "latency",
+  "npwp-16-digit": "sixteen",
   "opencode-api-orvix": "prompt",
+  "perbedaan-kbli-2020-dan-2025": "recode",
   "token-ai-murah": "tokens",
   "validasi-hasil-ekstraksi-cv": "matching",
 };
