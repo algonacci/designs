@@ -1,0 +1,24 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:Poppins,sans-serif;background:#6fff63;color:#0b140a;font-variant-numeric:tabular-nums}
+.logo{display:block;height:44px;filter:brightness(0)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;padding:48px 56px 0}
+.head h1{font-size:68px;line-height:1.06;font-weight:700;letter-spacing:-.035em}
+.head .logo{margin-top:12px}
+table{position:absolute;left:56px;bottom:40px;width:1088px;border-collapse:collapse;font-size:27px;font-weight:500}
+td{border-top:3px solid #0b140a;padding:13px 0 12px;white-space:nowrap}
+td:first-child{width:150px;font-weight:600}
+td:last-child{text-align:right;font-weight:700}
+.categories{position:absolute;left:56px;right:56px;bottom:44px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:36px;list-style:none;font-size:26px;font-weight:500}
+.categories li{display:flex;justify-content:space-between;align-items:center;height:82px;border-top:3px solid #0b140a;white-space:nowrap}
+.categories b{font-size:40px;font-weight:700;letter-spacing:-.03em}
+.dark{background:#0b140a;color:#6fff63}
+.dark .logo{filter:none}
+.dark h1{font-size:58px}
+.rules{position:absolute;left:56px;right:56px;bottom:44px;list-style:none;font-size:32px;font-weight:500}
+.rules li{height:82px;display:flex;align-items:center;border-top:3px solid #6fff63}
+.code{display:flex;justify-content:space-between;align-items:center;padding:46px 56px 0;font-size:30px;font-weight:600}
+.title{padding:30px 56px 0;font-size:78px;line-height:1.05;font-weight:700;letter-spacing:-.035em;text-wrap:balance}
+.price{position:absolute;left:0;right:0;bottom:0;height:196px;padding:0 56px;display:flex;justify-content:space-between;align-items:center;background:#0b140a;color:#6fff63}
+.price b{font-size:96px;font-weight:700;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.price p{max-width:440px;text-wrap:balance;font-size:29px;line-height:1.35;text-align:right;font-weight:500}
