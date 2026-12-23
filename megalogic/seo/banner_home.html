@@ -1,22 +1,45 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<title>Megalogic OG</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<title>Megalogic: software house untuk aplikasi web dan mobile berbasis database</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
-html,body{width:1200px;height:630px;overflow:hidden;font-family:Inter,sans-serif;color:#080d0b;background:#fff}
-.canvas{width:1200px;height:630px;padding:76px 84px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:12px solid #2fffb3}
-.brand{height:64px;align-self:flex-start}
-h1{font-size:68px;line-height:1.1;font-weight:700;letter-spacing:-.04em;max-width:1000px}
-p{font-size:28px;font-weight:500;color:#475569}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#fff;color:#080d0b}
+svg{position:absolute;inset:0}
+.logo{position:absolute;left:58px;top:56px;height:66px}
+h1{position:absolute;left:72px;bottom:72px;font-size:54px;line-height:1.14;font-weight:700;letter-spacing:-.035em}
 </style>
 </head>
-<body><div class="canvas">
-<img class="brand" src="../../img/megalogic/megalogic-horizontal.svg" alt="Megalogic">
-<h1>Software house untuk aplikasi web dan mobile berbasis database</h1>
-<p>megalogic.id</p>
-</div></body>
+<body>
+<svg id="layers" width="1200" height="630" fill="none" stroke="#080d0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+<img class="logo" src="../../img/megalogic/megalogic-horizontal.svg" alt="Megalogic">
+<h1>Software house<br>untuk aplikasi web<br>dan mobile<br>berbasis database</h1>
+<script>
+const COS = Math.cos(Math.PI / 6), SIN = 0.5, OX = 902, OY = 302;
+const at = (u, v, z) => [OX + (u - v) * COS, OY + (u + v) * SIN - z].map((n) => n.toFixed(1)).join(" ");
+const round = (u, v, w, h, r, z) =>
+  `M${at(u + r, v, z)}L${at(u + w - r, v, z)}Q${at(u + w, v, z)} ${at(u + w, v + r, z)}L${at(u + w, v + h - r, z)}Q${at(u + w, v + h, z)} ${at(u + w - r, v + h, z)}L${at(u + r, v + h, z)}Q${at(u, v + h, z)} ${at(u, v + h - r, z)}L${at(u, v + r, z)}Q${at(u, v, z)} ${at(u + r, v, z)}Z`;
+const line = (u1, v1, u2, v2, z) => `<path d="M${at(u1, v1, z)}L${at(u2, v2, z)}"/>`;
+const plate = (u, v, w, h, r, z, fill, depth = 10) => {
+  let s = "";
+  for (let d = depth; d > 0; d -= 1) s += `<path d="${round(u, v, w, h, r, z - d)}" fill="#080d0b" stroke="#080d0b"/>`;
+  return s + `<path d="${round(u, v, w, h, r, z)}" fill="${fill}"/>`;
+};
+let art = "";
+art += plate(-150, -150, 300, 300, 22, -120, "#2fffb3");
+for (let k = 1; k < 6; k++) art += line(-150, -150 + k * 50, 150, -150 + k * 50, -120);
+for (const u of [-90, 10]) art += line(u, -150, u, 150, -120);
+art += plate(-150, -150, 300, 300, 22, 20, "#fff");
+art += line(-150, -108, 150, -108, 20) + line(-70, -108, -70, 150, 20);
+for (const v of [44, 74, 104]) art += line(-128, v, -94, v, 20);
+for (const [k, h] of [70, 120, 95, 160, 140].entries()) art += `<path d="${round(-44 + k * 36, 122 - h, 20, h, 4, 20)}" fill="${k === 3 ? "#2fffb3" : "#fff"}"/>`;
+art += plate(-52, -100, 104, 200, 20, 150, "#fff");
+art += line(-14, -84, 14, -84, 150);
+for (const v of [-56, -14, 28]) art += `<path d="${round(-36, v, 72, 30, 6, 150)}" fill="${v === -14 ? "#2fffb3" : "#fff"}"/>`;
+document.getElementById("layers").innerHTML = art;
+</script>
+</body>
 </html>

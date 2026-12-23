@@ -18,15 +18,18 @@ Semua banner OG diproduksi di repo ini, lalu hasil jadinya dicopy ke repo situs.
 
 Tiap brand punya gaya sendiri yang diambil dari situsnya. Jangan samakan antar brand (keputusan owner, 23 Desember 2026).
 
+Selera owner (24 Desember 2026): elegan, yaitu satu gambar kuat yang berkaitan dengan isi, banyak ruang kosong, judul sedang, dan
+garis halus. Yang ditolak: kolase foto, diagram padat penuh label, dan banner yang hanya berisi teks.
+
 | Brand | Gaya |
 |---|---|
-| Braincore | Foto hasil kerja nyata di atas, judul di blok biru |
+| Braincore | Biru tua, garis data yang dihitung sungguhan (`braincore/seo/art.js`), satu gambar per topik |
 | Bizzagi | Hijau penuh, harga paling besar |
 | Omniflow | Putih dengan ilustrasi ruko |
-| Revolta | Diagram jaringan, logo di switch |
+| Revolta | Biru gelap, kabel patch tertata rapi, satu kabel menyala |
 | AlgoNetwork | Bola dunia dan daftar unit bisnis |
 | Orvix | Gelap, teks di tengah |
-| Megalogic | Putih, teks rata kiri, garis hijau |
+| Megalogic | Putih, lapisan database, web, dan mobile dalam gambar isometrik |
 | Ironline | Gelap, rata kiri, logo besar samar |
 
 ## Render
