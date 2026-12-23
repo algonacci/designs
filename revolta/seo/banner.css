@@ -1,0 +1,8 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:"Plus Jakarta Sans",sans-serif;background:#0f172a;color:#f1f5f9}
+svg{position:absolute;inset:0}
+.logo{position:absolute;left:54px;top:44px;height:84px}
+.text{position:absolute;left:72px;bottom:64px}
+h1{font-size:60px;line-height:1.14;font-weight:700;letter-spacing:-.03em;word-spacing:.06em}
+p{margin-top:36.6px;font-size:26px;line-height:1.45;font-weight:500;color:#94a3b8}
