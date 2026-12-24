@@ -1,69 +1,103 @@
 // Banners for orvix.id. Service descriptions and blog posts are read from the
 // orvix-id repo, so a new article gets its banner without an entry here.
 //
+// The drawing behind each headline comes from art.ts.
+//
 // Usage: cd designs && bun run orvix/seo/compro.ts
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { siteDir } from "../../seo/sites";
+import { art } from "./art";
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const SITE = siteDir("orvix-id");
 
 // orvix-id resolves its blog folder from the working directory.
 process.chdir(SITE);
-const { getMetadata, posts } = await import(pathToFileURL(join(SITE, "scripts", "seo-base.mjs")).href);
+const { posts } = await import(pathToFileURL(join(SITE, "scripts", "seo-base.mjs")).href);
 
-type Banner = [name: string, path: string, label: string, line1: string, line2: string, description: string];
+type Banner = [name: string, headline: string, drawing: string];
 
-// Break article titles after a question mark or colon, else near the middle.
-const splitTitle = (title: string): [string, string] => {
-  const at = title.search(/[?:] /);
-  if (at > 0) return [title.slice(0, at + 1), title.slice(at + 2)];
-  const words = title.split(" ");
-  const half = Math.ceil(words.length / 2);
-  return [words.slice(0, half).join(" "), words.slice(half).join(" ")];
+const POST_DRAWINGS: Record<string, string> = {
+  "ai-gateway-indonesia-atau-provider-langsung": "routes",
+  "apa-itu-ai-gateway": "gate",
+  "api-bmkg-gempa-dan-cuaca": "isobars",
+  "api-hari-libur-nasional": "year",
+  "api-wilayah-indonesia": "twocodes",
+  "arti-nik-ktp": "fingerprint",
+  "bayar-api-ai-pakai-qris": "code2d",
+  "error-429-api-ai": "backoff",
+  "evaluasi-ringkasan-rapat-ai": "meeting",
+  "mengukur-waktu-respons-api-ai": "latency",
+  "npwp-16-digit": "sixteen",
+  "opencode-api-orvix": "prompt",
+  "perbedaan-kbli-2020-dan-2025": "recode",
+  "token-ai-murah": "tokens",
+  "validasi-hasil-ekstraksi-cv": "matching",
 };
 
 const banners: Banner[] = [
-  ["home", "", "ORVIX CLOUD PLATFORM · AI-FIRST", "Akses AI,", "bangun aplikasi Anda.", "AI Gateway, paket AI dan coding, API data Indonesia,<br>serta domain dengan billing rupiah."],
-  ["harga", "/harga", "HARGA DALAM RUPIAH", "Pilih paket AI", "sesuai kebutuhan Anda.", "Token Plan, AI Plan dengan fair use,<br>Coding Plan, dan Image Credits."],
-  ["ai-gateway", "/ai-gateway", "AI GATEWAY · INDONESIA", "Satu API key.", "Pilihan model AI Anda.", "API kompatibel OpenAI, failover otomatis,<br>BYOK, dan billing rupiah."],
-  ["coding", "/coding", "CODING PLAN · INDONESIA", "AI untuk alur", "kerja coding Anda.", "Plugin untuk OpenCode, Pi, dan omp.<br>Paket token dengan endpoint coding khusus."],
-  ["api-store", "/api-store", "API STORE · INDONESIA", "Ekstraksi dokumen", "dan data Indonesia", "Baca KTP, NPWP, dan CV dalam format JSON.<br>Akses API data Indonesia secara gratis."],
-  ["domain", "/domain", "DOMAIN · INDONESIA", "Nama untuk ide Anda.", "Saldo yang sama.", "Daftar domain .id dan ekstensi lainnya.<br>Cek ketersediaan dan harga terbaru di platform."],
-  ["about", "/tentang", "TENTANG ORVIX", "Cloud platform", "untuk developer Indonesia.", "AI-first, billing rupiah, dan visi developer cloud.<br>Kenali produk serta jalur enterprise Orvix."],
-  ["contact", "/kontak", "KONTAK ORVIX", "Mari bicarakan", "kebutuhan Anda.", "Pertanyaan produk, billing, atau proyek enterprise.<br>Hubungi tim melalui WhatsApp atau email."],
-  ["services", "/layanan", "ENTERPRISE SOLUTIONS", "Untuk workload dengan", "penanganan langsung.", "Kelola cloud, migrasi, dan infrastruktur bisnis.<br>Ruang lingkup disepakati per proyek."],
-  ...([
-    ["managed-cloud", "Kelola server", "sesuai kebutuhan bisnis."],
-    ["cloud-migration", "Rencanakan migrasi", "server bisnis Anda."],
-    ["managed-hosting", "Hosting terkelola", "untuk website bisnis."],
-    ["devops-cicd", "Diskusikan alur", "deployment aplikasi."],
-    ["backup-disaster-recovery", "Rencanakan backup", "dan pemulihan data."],
-    ["monitoring-security", "Diskusikan monitoring", "dan keamanan server."],
-    ["private-hybrid-cloud", "Arsitektur cloud", "untuk kebutuhan bisnis."],
-    ["ai-saas-infrastructure", "Fondasi infrastruktur", "aplikasi AI dan SaaS."],
-  ] as const).map(([slug, line1, line2]): Banner => [`service-${slug}`, `/services/${slug}`, "LAYANAN ENTERPRISE · SESUAI SCOPE", line1, line2, getMetadata(`/services/${slug}`).description]),
-  ["blog", "/blog", "BLOG ORVIX", "Panduan AI API", "untuk developer Indonesia.", "AI gateway, API kompatibel OpenAI, cloud,<br>dan pengembangan aplikasi."],
-  ...posts.map((post: any): Banner => [`blog-${post.slug}`, `/blog/${post.slug}`, "BLOG ORVIX", ...splitTitle(post.title), post.description]),
+  ["home", "Akses AI, bangun aplikasi Anda", "planet"],
+  ["harga", "Pilih paket AI sesuai kebutuhan Anda", "quotas"],
+  ["ai-gateway", "Satu API key untuk banyak pilihan model AI", "fan"],
+  ["coding", "AI untuk alur kerja coding Anda", "code"],
+  ["api-store", "Ekstraksi dokumen dan data Indonesia", "catalog"],
+  ["domain", "Daftar domain .id untuk ide Anda", "domain"],
+  ["about", "Cloud platform untuk developer Indonesia", "horizon"],
+  ["contact", "Mari bicarakan kebutuhan Anda", "ripples"],
+  ["services", "Layanan cloud dengan penanganan langsung", "constellation"],
+  ["service-managed-cloud", "Kelola server sesuai kebutuhan bisnis", "cloud"],
+  ["service-cloud-migration", "Rencanakan migrasi server ke cloud", "migrate"],
+  ["service-managed-hosting", "Hosting terkelola untuk website bisnis", "browser"],
+  ["service-devops-cicd", "DevOps dan CI/CD untuk aplikasi perusahaan", "loop"],
+  ["service-backup-disaster-recovery", "Rencanakan backup dan pemulihan data", "snapshots"],
+  ["service-monitoring-security", "Monitoring dan keamanan server", "radar"],
+  ["service-private-hybrid-cloud", "Private dan hybrid cloud untuk bisnis", "overlap"],
+  ["service-ai-saas-infrastructure", "Infrastruktur untuk aplikasi AI dan SaaS", "layers"],
+  ["api-ktp-ocr", "API OCR KTP dari foto ke JSON", "idCard"],
+  ["api-npwp-ocr", "API OCR NPWP dari foto kartu ke JSON", "taxCard"],
+  ["api-cv-extractor", "API CV Parser dari PDF ke JSON", "resume"],
+  ["api-nik-parser-indonesia", "API NIK Parser untuk cek struktur NIK", "digits"],
+  ["api-regional-indonesia", "API data wilayah Indonesia dan kode pos", "tree"],
+  ["api-schools-indonesia", "API data sekolah lewat nama atau NPSN", "school"],
+  ["api-universities-indonesia", "API data perguruan tinggi Indonesia", "cap"],
+  ["api-hospitals-indonesia", "API data rumah sakit Indonesia per wilayah", "cross"],
+  ["api-kbli-indonesia", "API KBLI 2025 untuk pencarian kode usaha", "sunburst"],
+  ["api-national-holidays", "API hari libur nasional dan cuti bersama", "month"],
+  ["api-bmkg-indonesia", "API BMKG untuk data cuaca dan gempa", "seismic"],
+  ["blog", "Panduan AI API untuk developer Indonesia", "book"],
+  ...posts.map((post: any): Banner => [`blog-${post.slug}`, post.title, POST_DRAWINGS[post.slug] ?? "book"]),
 ];
 
 const logoMark = readFileSync(join(SITE, "public", "logo.svg")).toString("base64");
-const font = (weight: number) =>
-  readFileSync(join(SITE, "node_modules/@fontsource/plus-jakarta-sans/files", `plus-jakarta-sans-latin-${weight}-normal.woff2`)).toString("base64");
+const font = readFileSync(join(SITE, "node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2")).toString("base64");
 
-for (const [name, path, label, line1, line2, description] of banners) {
-  writeFileSync(join(SCRIPT_DIR, `banner_${name}.html`), `<!doctype html><html lang="id"><head><meta charset="UTF-8"><title>Orvix OG ${name}</title><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&display=swap" rel="stylesheet"><style>
-      @font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${font(400)});font-weight:400}
-      @font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${font(800)});font-weight:800}
-      *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;color:#f1f5f9;background:radial-gradient(ellipse at 85% 12%,#173640 0%,transparent 54%),linear-gradient(130deg,#070b14,#131b2e);font-family:Jakarta,sans-serif;text-align:center;display:flex;align-items:center;justify-content:center}
-      body:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff03 1px,transparent 1px),linear-gradient(90deg,#ffffff03 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(black,transparent)}
-      body:after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,#43cfe4,transparent)}
-      main{position:relative;width:1080px}.logo{display:flex;justify-content:center;align-items:center;gap:26px;font-size:50px;letter-spacing:-2px;margin-bottom:18px}.logo em{font-style:normal;color:#42cfe6}.mark{width:64px;height:64px}
-      .label{display:inline-block;padding:6px 17px;border:1px solid #69d8eb40;border-radius:99px;background:#42cfe610;color:#9de9f3;font:800 14px "JetBrains Mono",monospace;letter-spacing:.7px}h1{font-size:49px;line-height:1.18;font-weight:800;letter-spacing:-2px;margin:22px 0 18px}h1 span{background:linear-gradient(90deg,#a0f2ef,#47d1ec,#7789ff);color:transparent;background-clip:text}p{text-wrap:balance;font-size:22px;line-height:1.5;color:#94a3b8;margin:0}.url{color:#64748b;font:800 17px "JetBrains Mono",monospace;margin-top:22px}
-    </style></head><body><main><div class="logo"><img class="mark" src="data:image/svg+xml;base64,${logoMark}" alt=""><span>Orvix<em>.id</em></span></div><div class="label">${label}</div><h1>${line1}<br><span>${line2}</span></h1><p>${description}</p><div class="url">orvix.id${path}</div></main></body></html>
+for (const [name, headline, drawing] of banners) {
+  writeFileSync(join(SCRIPT_DIR, `banner_${name}.html`), `<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Orvix: ${headline}</title>
+<style>
+@font-face{font-family:Jakarta;src:url(data:font/woff2;base64,${font});font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Jakarta,sans-serif;font-weight:700;background:#070b14;color:#f1f5f9;text-align:center}
+svg{position:absolute;inset:0}
+.logo{position:absolute;top:40px;left:100px;right:100px;display:flex;justify-content:center;align-items:center;gap:12px;font-size:32px;letter-spacing:-.03em}
+.logo img{width:42px;height:42px}
+.logo em{font-style:normal;color:#42cfe6}
+h1{position:absolute;left:100px;right:100px;top:444px;height:140px;display:grid;place-content:center;font-size:52px;line-height:1.2;letter-spacing:-.03em;word-spacing:.06em;text-wrap:balance}
+</style>
+</head>
+<body>
+<svg width="1200" height="630" fill="none"><defs><linearGradient id="lit" x1="250" x2="950" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#42cfe6"/><stop offset="1" stop-color="#8494ff"/></linearGradient><linearGradient id="side" x1="40" x2="1160" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#000"/><stop offset=".2" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sides" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="630"><rect width="1200" height="630" fill="url(#side)"/></mask></defs>${art[drawing]()}</svg>
+<div class="logo"><img src="data:image/svg+xml;base64,${logoMark}" alt=""><span>Orvix<em>.id</em></span></div>
+<h1>${headline}</h1>
+</body>
+</html>
 `);
 }
 console.log(`Done! ${banners.length} orvix.id banners written to ${SCRIPT_DIR}`);

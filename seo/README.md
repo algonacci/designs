@@ -10,9 +10,9 @@ Semua banner OG diproduksi di repo ini, lalu hasil jadinya dicopy ke repo situs.
 | omniflow.id | `omniflow/seo/data.toml` | `bun run omniflow/seo/generate.ts` | `bun run omniflow/seo/convert.ts` |
 | braincore.id | `braincore/seo/*.html` | – | `bun run seo/copy.ts braincore` |
 | ironline.id | `ironline/seo/*.html` | – | `bun run seo/copy.ts ironline` |
-| revolta.id | `revolta/seo/banner_home.html` | – | `bun run seo/copy.ts revolta` |
-| megalogic.id | `megalogic/seo/banner_home.html` | – | `bun run seo/copy.ts megalogic` |
-| algonetwork.id | `algonetwork/seo/banner_home.html` | – | `bun run seo/copy.ts algonetwork` |
+| revolta.id | `revolta/seo/*.html` | – | `bun run seo/copy.ts revolta` |
+| megalogic.id | `megalogic/seo/*.html` | – | `bun run seo/copy.ts megalogic` |
+| algonetwork.id | `algonetwork/seo/*.html` | – | `bun run seo/copy.ts algonetwork` |
 
 ## Gaya per brand
 
@@ -26,10 +26,10 @@ garis halus. Yang ditolak: kolase foto, diagram padat penuh label, dan banner ya
 | Braincore | Biru tua, garis data yang dihitung sungguhan (`braincore/seo/art.js`), satu gambar per topik |
 | Bizzagi | Hijau penuh, harga paling besar |
 | Omniflow | Putih dengan ilustrasi ruko |
-| Revolta | Biru gelap, kabel patch tertata rapi, satu kabel menyala |
-| AlgoNetwork | Bola dunia dan daftar unit bisnis |
-| Orvix | Gelap, teks di tengah |
-| Megalogic | Putih, lapisan database, web, dan mobile dalam gambar isometrik |
+| Revolta | Biru gelap, garis biru dan merah muda dari logo, satu gambar per layanan (`revolta/seo/art.js`) |
+| AlgoNetwork | Beranda: bola dunia dan daftar unit. Halaman unit: tujuh orbit, orbit unit itu menyala (`algonetwork/seo/unit.js`) |
+| Orvix | Gelap, satu gambar garis per halaman di tengah, judul di bawah (`orvix/seo/art.ts`) |
+| Megalogic | Putih, lempeng isometrik (`megalogic/seo/iso.js`), satu lempeng hijau |
 | Ironline | Gelap, rata kiri, logo besar samar |
 
 ## Render

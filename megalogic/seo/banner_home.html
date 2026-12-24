@@ -17,17 +17,8 @@ h1{position:absolute;left:72px;bottom:72px;font-size:54px;line-height:1.14;font-
 <svg id="layers" width="1200" height="630" fill="none" stroke="#080d0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></svg>
 <img class="logo" src="../../img/megalogic/megalogic-horizontal.svg" alt="Megalogic">
 <h1>Software house<br>untuk aplikasi web<br>dan mobile<br>berbasis database</h1>
+<script src="iso.js"></script>
 <script>
-const COS = Math.cos(Math.PI / 6), SIN = 0.5, OX = 902, OY = 302;
-const at = (u, v, z) => [OX + (u - v) * COS, OY + (u + v) * SIN - z].map((n) => n.toFixed(1)).join(" ");
-const round = (u, v, w, h, r, z) =>
-  `M${at(u + r, v, z)}L${at(u + w - r, v, z)}Q${at(u + w, v, z)} ${at(u + w, v + r, z)}L${at(u + w, v + h - r, z)}Q${at(u + w, v + h, z)} ${at(u + w - r, v + h, z)}L${at(u + r, v + h, z)}Q${at(u, v + h, z)} ${at(u, v + h - r, z)}L${at(u, v + r, z)}Q${at(u, v, z)} ${at(u + r, v, z)}Z`;
-const line = (u1, v1, u2, v2, z) => `<path d="M${at(u1, v1, z)}L${at(u2, v2, z)}"/>`;
-const plate = (u, v, w, h, r, z, fill, depth = 10) => {
-  let s = "";
-  for (let d = depth; d > 0; d -= 1) s += `<path d="${round(u, v, w, h, r, z - d)}" fill="#080d0b" stroke="#080d0b"/>`;
-  return s + `<path d="${round(u, v, w, h, r, z)}" fill="${fill}"/>`;
-};
 let art = "";
 art += plate(-150, -150, 300, 300, 22, -120, "#2fffb3");
 for (let k = 1; k < 6; k++) art += line(-150, -150 + k * 50, 150, -150 + k * 50, -120);

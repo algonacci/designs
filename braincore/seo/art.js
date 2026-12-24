@@ -152,3 +152,22 @@ function commission() {
   }
   svg.innerHTML = art;
 }
+
+// Coupled oscillators (Kuramoto model): out of step on the left, one rhythm on the right.
+function sync() {
+  const random = seeded(29), N = 27, LEFT = 520, RIGHT = 1210, STEP = 3;
+  const phase = Array.from({ length: N }, () => random() * 2 * Math.PI), pace = Array.from({ length: N }, () => 0.036 + (random() - 0.5) * 0.026);
+  const lines = Array.from({ length: N }, () => "");
+  for (let x = LEFT; x <= RIGHT; x += STEP) {
+    const t = Math.min(1, Math.max(0, (x - LEFT - 90) / 420)), ease = t * t * (3 - 2 * t);
+    const re = phase.reduce((s, p) => s + Math.cos(p), 0) / N, im = phase.reduce((s, p) => s + Math.sin(p), 0) / N;
+    const order = Math.hypot(re, im), mean = Math.atan2(im, re);
+    phase.forEach((p, i) => {
+      const y = 315 + (i - (N - 1) / 2) * (19.5 - 11 * ease) + Math.sin(p) * (11 + 46 * ease);
+      lines[i] += `${lines[i] ? "L" : "M"}${x} ${y.toFixed(1)}`;
+      phase[i] = p + STEP * (pace[i] + 0.075 * ease * order * Math.sin(mean - p));
+    });
+  }
+  const middle = (N - 1) / 2;
+  svg.innerHTML = `<defs><linearGradient id="fade" x1="0" x2="1"><stop offset=".5" stop-color="#000"/><stop offset=".66" stop-color="#fff"/></linearGradient><mask id="m"><rect width="1200" height="630" fill="url(#fade)"/></mask></defs><g mask="url(#m)" stroke-linejoin="round">${lines.map((d, i) => (i === middle ? "" : `<path d="${d}" stroke="#8fa6cc" stroke-opacity="${(0.85 - Math.abs(i - middle) * 0.035).toFixed(2)}" stroke-width="2"/>`)).join("")}<path d="${lines[middle]}" stroke="#47b2e4" stroke-width="5"/></g>`;
+}
