@@ -1,0 +1,11 @@
+“Kak, kami pesan tur buat berempat hari Sabtu. Kalau dua orang pindah ke Minggu, bisa?”
+
+Bayangkan kamu yang pegang daftar peserta. Minggu masih punya dua kursi kosong. Pas banget. Tapi saat kamu membuka pesanan, cuma ada satu tombol “Ubah tanggal”. Kalau ditekan, siapa saja yang ikut pindah?
+
+Di simulasi ini, agen bisa memilih dua peserta dulu. Sambil menunggu persetujuan, keduanya tetap terdaftar untuk Sabtu. Kalau satu kursi Minggu keburu diambil orang lain, agen masih bisa menawarkan tanggal lain tanpa menghilangkan tempat mereka.
+
+Detail seperti ini yang kami bahas sebelum merancang aplikasi web dan mobile di Megalogic.
+
+Kalau kamu mengelola tur, bagian mana yang masih harus kamu cek lewat chat setiap hari? Ceritakan lewat DM ke @megalogic.id, cukup pakai contoh rekaan tanpa data pelanggan.
+
+#Megalogic #AplikasiTravel #AgenWisata #SoftwareHouseIndonesia

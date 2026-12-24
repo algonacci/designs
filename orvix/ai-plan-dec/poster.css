@@ -1,0 +1,52 @@
+.poster {
+  padding:54px 76px;
+  background-image:radial-gradient(ellipse 530px 430px at 18% 23%,#3746a4,#181943 51%,transparent 90%),
+    radial-gradient(ellipse 500px 390px at 90% 64%,#34256970,transparent);
+}
+.poster header img {width:282px;height:auto;margin-left:-28px}
+.poster .orbit {top:130px;left:-34px;width:1080px;transform-origin:0 0;transform:scale(.395)}
+.lead {position:absolute;top:132px;left:394px}
+.lead h1 {font-size:106px;line-height:.97;letter-spacing:-.061em;word-spacing:.01em}
+.lead p {font-size:36px;margin-top:11px;color:#d2d6f6}
+.lead strong {color:white;font-weight:780}
+.poster section:not(.lead) {position:absolute;left:76px;right:76px}
+.additions {top:452px;color:var(--night);isolation:isolate}
+.additions::before {
+  content:'';position:absolute;inset:-25px -100px -17px;transform:skewY(-2deg);z-index:-1;
+  background:linear-gradient(107deg,#d4f5ff,#fff 49%,#dfddff);box-shadow:0 -6px #9485ff,0 7px #505297
+}
+.pair,article,.trio,.update,.deal,.link {display:flex;align-items:center}
+.pair {display:grid;grid-template-columns:56% 44%}
+article {gap:23px}
+.additions .pair {height:115px;border-bottom:2px solid #1719363a;padding-bottom:10px}
+.additions article>img {width:93px}
+.additions small,.update small {display:block;font:800 25px/1.4 Inter;letter-spacing:.09em}
+.additions small {color:#494668}
+.additions h2 {font-size:46px;letter-spacing:-.055em}
+.trio {height:87px;gap:24px;font-size:39px;font-weight:750;letter-spacing:-.044em;padding-top:7px;justify-content:space-between}
+.trio b {font-size:28px;text-transform:uppercase;letter-spacing:.04em;color:#c6ff79;background:#17182f;padding:6px 16px;border-radius:8px}
+.trio i {height:10px;width:10px;background:#7466ed;border-radius:50%}
+.update {top:699px;gap:26px;height:134px;border-bottom:2px solid #b4baff55;padding-bottom:10px}
+.disc {display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:linear-gradient(145deg,white 35%,#d9dbff);box-shadow:0 5px #817ebb}
+.disc img {width:74%;height:auto}
+.update h2 {font-size:54px;line-height:1.12}
+.extra {top:849px}
+.extra h3 {display:flex;align-items:center;gap:17px;font-size:31px;color:#c2b7ff;font-weight:820;letter-spacing:-.014em}
+.extra h3 span {font-size:28px;color:#d9d9eb;font-weight:540}
+.extra h3 span::before {content:'·';margin-right:17px}
+.extra .pair {margin-top:14px;grid-template-columns:46% 54%}
+.extra article {font-size:38px;font-weight:760;line-height:1.04;letter-spacing:-.034em}
+.extra article:first-child img {width:82%;margin-top:8px}
+.poster footer {height:337px;padding:48px 76px 0;flex-direction:column;align-items:stretch;justify-content:start}
+.poster footer::before {transform:skewY(-2deg)}
+.deal {justify-content:space-between}
+.deal b {font-size:68px;font-weight:890;letter-spacing:-.067em;white-space:nowrap}
+.deal b span {font-size:35px;letter-spacing:-.05em}
+.deal p {font-size:31px;line-height:1.08;width:319px;font-weight:600}
+.deal strong {font-weight:860}
+.terms {font-size:27px;font-weight:560;letter-spacing:-.018em}
+.link {margin-top:14px;padding:8px 30px 10px;background:#101020;color:white;border-radius:12px;gap:22px}
+.link strong {font-size:53px;letter-spacing:-.045em;font-weight:820}
+.link span {margin-left:auto;font-weight:620;font-size:29px}
+.link svg {color:var(--cyan)}
+.poster .stars {mask-image:linear-gradient(#000 20%,transparent 55%)}
