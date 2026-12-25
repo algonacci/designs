@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 import { siteDir } from "./sites";
 
-const slug = (name: string) => name.replace("banner_", "");
+const slug = (name: string) => name.replace("banner_", "").replace(/_(en|id)$/, "-$1");
 
 const BRANDS: Record<string, { repo: string; target: (name: string) => string }> = {
   algonetwork: { repo: "AlgoNetwork", target: (name) => (name === "banner_home" ? "public/images/banner.png" : `public/images/og/${slug(name)}.jpg`) },

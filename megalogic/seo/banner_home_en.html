@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Megalogic: a software house for database-driven web and mobile apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#fff;color:#080d0b}
+svg{position:absolute;inset:0}
+.logo{position:absolute;left:58px;top:56px;height:66px}
+h1{position:absolute;left:72px;bottom:72px;font-size:54px;line-height:1.14;font-weight:700;letter-spacing:-.035em}
+</style>
+</head>
+<body>
+<svg id="layers" width="1200" height="630" fill="none" stroke="#080d0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+<img class="logo" src="../../img/megalogic/megalogic-horizontal.svg" alt="Megalogic">
+<h1>A software house<br>for database-driven<br>web and mobile apps</h1>
+<script src="iso.js"></script>
+<script>
+let art = "";
+art += plate(-150, -150, 300, 300, 22, -120, "#2fffb3");
+for (let k = 1; k < 6; k++) art += line(-150, -150 + k * 50, 150, -150 + k * 50, -120);
+for (const u of [-90, 10]) art += line(u, -150, u, 150, -120);
+art += plate(-150, -150, 300, 300, 22, 20, "#fff");
+art += line(-150, -108, 150, -108, 20) + line(-70, -108, -70, 150, 20);
+for (const v of [44, 74, 104]) art += line(-128, v, -94, v, 20);
+for (const [k, h] of [70, 120, 95, 160, 140].entries()) art += `<path d="${round(-44 + k * 36, 122 - h, 20, h, 4, 20)}" fill="${k === 3 ? "#2fffb3" : "#fff"}"/>`;
+art += plate(-52, -100, 104, 200, 20, 150, "#fff");
+art += line(-14, -84, 14, -84, 150);
+for (const v of [-56, -14, 28]) art += `<path d="${round(-36, v, 72, 30, 6, 150)}" fill="${v === -14 ? "#2fffb3" : "#fff"}"/>`;
+document.getElementById("layers").innerHTML = art;
+</script>
+</body>
+</html>
