@@ -48,6 +48,7 @@ Requires `playwright` (with chromium installed) and `sharp`, both in
 | `designs/output/orvix/seo/banner_*.png` | intermediate, 1200×630 PNG |
 | `orvix-id/public/og/banner_*.webp` | per-route banners, quality 88 |
 | `orvix-id/public/og.jpg` | site-wide default, built from `banner_home` |
+| `orvix-id/public/og-en.jpg` | default for `/en`, built from `banner_home_en` |
 
 The default is JPEG on purpose — it is the fallback every scraper hits, and a
 few still handle WebP badly. Per-route banners can safely be WebP.
@@ -56,7 +57,8 @@ few still handle WebP badly. Per-route banners can safely be WebP.
 
 - **Blog article**: draw it in `art.ts` and map the slug in `POST_DRAWINGS` (`compro.ts`). Without a mapping it gets the generic book.
 - **Page or service**: draw it in `art.ts`, add a row to `banners` in `compro.ts`, then point the
-  route's `og:image` at `/og/banner_KEY.webp`.
+  route's `og:image` at `/og/banner_KEY.webp`. A fourth value is the English headline and also
+  writes `banner_KEY_en`.
 
 ## Design notes (platform and docs)
 

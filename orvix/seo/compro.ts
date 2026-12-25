@@ -18,7 +18,7 @@ const SITE = siteDir("orvix-id");
 process.chdir(SITE);
 const { posts } = await import(pathToFileURL(join(SITE, "scripts", "seo-base.mjs")).href);
 
-type Banner = [name: string, headline: string, drawing: string];
+type Banner = [name: string, headline: string, drawing: string, english?: string];
 
 const POST_DRAWINGS: Record<string, string> = {
   "ai-gateway-indonesia-atau-provider-langsung": "routes",
@@ -39,34 +39,34 @@ const POST_DRAWINGS: Record<string, string> = {
 };
 
 const banners: Banner[] = [
-  ["home", "Akses AI, bangun aplikasi Anda", "planet"],
-  ["harga", "Pilih paket AI sesuai kebutuhan Anda", "quotas"],
-  ["ai-gateway", "Satu API key untuk banyak pilihan model AI", "fan"],
-  ["coding", "AI untuk alur kerja coding Anda", "code"],
-  ["api-store", "Ekstraksi dokumen dan data Indonesia", "catalog"],
-  ["domain", "Daftar domain .id untuk ide Anda", "domain"],
-  ["about", "Cloud platform untuk developer Indonesia", "horizon"],
-  ["contact", "Mari bicarakan kebutuhan Anda", "ripples"],
-  ["services", "Layanan cloud dengan penanganan langsung", "constellation"],
-  ["service-managed-cloud", "Kelola server sesuai kebutuhan bisnis", "cloud"],
-  ["service-cloud-migration", "Rencanakan migrasi server ke cloud", "migrate"],
-  ["service-managed-hosting", "Hosting terkelola untuk website bisnis", "browser"],
-  ["service-devops-cicd", "DevOps dan CI/CD untuk aplikasi perusahaan", "loop"],
-  ["service-backup-disaster-recovery", "Rencanakan backup dan pemulihan data", "snapshots"],
-  ["service-monitoring-security", "Monitoring dan keamanan server", "radar"],
-  ["service-private-hybrid-cloud", "Private dan hybrid cloud untuk bisnis", "overlap"],
-  ["service-ai-saas-infrastructure", "Infrastruktur untuk aplikasi AI dan SaaS", "layers"],
-  ["api-ktp-ocr", "API OCR KTP dari foto ke JSON", "idCard"],
-  ["api-npwp-ocr", "API OCR NPWP dari foto kartu ke JSON", "taxCard"],
-  ["api-cv-extractor", "API CV Parser dari PDF ke JSON", "resume"],
-  ["api-nik-parser-indonesia", "API NIK Parser untuk cek struktur NIK", "digits"],
-  ["api-regional-indonesia", "API data wilayah Indonesia dan kode pos", "tree"],
-  ["api-schools-indonesia", "API data sekolah lewat nama atau NPSN", "school"],
-  ["api-universities-indonesia", "API data perguruan tinggi Indonesia", "cap"],
-  ["api-hospitals-indonesia", "API data rumah sakit Indonesia per wilayah", "cross"],
-  ["api-kbli-indonesia", "API KBLI 2025 untuk pencarian kode usaha", "sunburst"],
-  ["api-national-holidays", "API hari libur nasional dan cuti bersama", "month"],
-  ["api-bmkg-indonesia", "API BMKG untuk data cuaca dan gempa", "seismic"],
+  ["home", "Akses AI, bangun aplikasi Anda", "planet", "Access AI, build your app"],
+  ["harga", "Pilih paket AI sesuai kebutuhan Anda", "quotas", "Choose the AI plan that fits your needs"],
+  ["ai-gateway", "Satu API key untuk banyak pilihan model AI", "fan", "One API key for many AI models"],
+  ["coding", "AI untuk alur kerja coding Anda", "code", "AI for your coding workflow"],
+  ["api-store", "Ekstraksi dokumen dan data Indonesia", "catalog", "Document extraction and Indonesian data"],
+  ["domain", "Daftar domain .id untuk ide Anda", "domain", "Register a .id domain for your idea"],
+  ["about", "Cloud platform untuk developer Indonesia", "horizon", "A cloud platform for developers in Indonesia"],
+  ["contact", "Mari bicarakan kebutuhan Anda", "ripples", "Let's talk about what you need"],
+  ["services", "Layanan cloud dengan penanganan langsung", "constellation", "Cloud services with hands-on help"],
+  ["service-managed-cloud", "Kelola server sesuai kebutuhan bisnis", "cloud", "Server management that fits your business"],
+  ["service-cloud-migration", "Rencanakan migrasi server ke cloud", "migrate", "Plan your server migration to the cloud"],
+  ["service-managed-hosting", "Hosting terkelola untuk website bisnis", "browser", "Managed hosting for business websites"],
+  ["service-devops-cicd", "DevOps dan CI/CD untuk aplikasi perusahaan", "loop", "DevOps and CI/CD for company applications"],
+  ["service-backup-disaster-recovery", "Rencanakan backup dan pemulihan data", "snapshots", "Plan your data backup and recovery"],
+  ["service-monitoring-security", "Monitoring dan keamanan server", "radar", "Server monitoring and security"],
+  ["service-private-hybrid-cloud", "Private dan hybrid cloud untuk bisnis", "overlap", "Private and hybrid cloud for businesses"],
+  ["service-ai-saas-infrastructure", "Infrastruktur untuk aplikasi AI dan SaaS", "layers", "Infrastructure for AI and SaaS applications"],
+  ["api-ktp-ocr", "API OCR KTP dari foto ke JSON", "idCard", "KTP OCR API: ID card photo to JSON"],
+  ["api-npwp-ocr", "API OCR NPWP dari foto kartu ke JSON", "taxCard", "NPWP OCR API: tax card photo to JSON"],
+  ["api-cv-extractor", "API CV Parser dari PDF ke JSON", "resume", "CV Parser API: from PDF to JSON"],
+  ["api-nik-parser-indonesia", "API NIK Parser untuk cek struktur NIK", "digits", "NIK Parser API for Indonesian ID numbers"],
+  ["api-regional-indonesia", "API data wilayah Indonesia dan kode pos", "tree", "Indonesia regions and postal code API"],
+  ["api-schools-indonesia", "API data sekolah lewat nama atau NPSN", "school", "Indonesian schools API by name or NPSN"],
+  ["api-universities-indonesia", "API data perguruan tinggi Indonesia", "cap", "Indonesian universities and colleges API"],
+  ["api-hospitals-indonesia", "API data rumah sakit Indonesia per wilayah", "cross", "Indonesian hospitals API by region"],
+  ["api-kbli-indonesia", "API KBLI 2025 untuk pencarian kode usaha", "sunburst", "KBLI 2025 API for business code lookup"],
+  ["api-national-holidays", "API hari libur nasional dan cuti bersama", "month", "Indonesian public holidays and joint leave API"],
+  ["api-bmkg-indonesia", "API BMKG untuk data cuaca dan gempa", "seismic", "BMKG API for weather and earthquake data"],
   ["blog", "Panduan AI API untuk developer Indonesia", "book"],
   ...posts.map((post: any): Banner => [`blog-${post.slug}`, post.title, POST_DRAWINGS[post.slug] ?? "book"]),
 ];
@@ -74,9 +74,14 @@ const banners: Banner[] = [
 const logoMark = readFileSync(join(SITE, "public", "logo.svg")).toString("base64");
 const font = readFileSync(join(SITE, "node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2")).toString("base64");
 
-for (const [name, headline, drawing] of banners) {
+const files = banners.flatMap(([name, headline, drawing, english]) => [
+  { name, lang: "id", headline, drawing },
+  ...(english ? [{ name: `${name}_en`, lang: "en", headline: english, drawing }] : []),
+]);
+
+for (const { name, lang, headline, drawing } of files) {
   writeFileSync(join(SCRIPT_DIR, `banner_${name}.html`), `<!doctype html>
-<html lang="id">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8">
 <title>Orvix: ${headline}</title>
@@ -100,4 +105,4 @@ h1{position:absolute;left:100px;right:100px;top:444px;height:140px;display:grid;
 </html>
 `);
 }
-console.log(`Done! ${banners.length} orvix.id banners written to ${SCRIPT_DIR}`);
+console.log(`Done! ${files.length} orvix.id banners written to ${SCRIPT_DIR}`);
