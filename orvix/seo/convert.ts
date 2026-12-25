@@ -1,6 +1,7 @@
 // Converts rendered PNGs into the shipping assets under orvix-id/public/.
 //   banner_*.png -> orvix-id/public/og/banner_*.webp   (per-route, ~25 KB each)
 //   banner_home.png -> orvix-id/public/og.jpg          (site-wide default)
+//   banner_home_en.png -> orvix-id/public/og-en.jpg   (default for /en)
 //
 // The default stays JPEG on purpose: it is the fallback every scraper hits,
 // and a few still handle WebP badly.
@@ -105,12 +106,14 @@ async function main() {
     );
   }
 
-  const homePng = join(PNG_DIR, "banner_home.png");
-  if (existsSync(homePng)) {
-    await sharp(homePng).jpeg({ quality: 86, progressive: true }).toFile(join(PUBLIC_DIR, "og.jpg"));
-    console.log("\n  OK   og.jpg (default, from banner_home)");
-  } else {
-    console.log("\n  WARN banner_home.png missing — og.jpg left untouched");
+  for (const [home, file] of [["banner_home", "og.jpg"], ["banner_home_en", "og-en.jpg"]]) {
+    const homePng = join(PNG_DIR, `${home}.png`);
+    if (existsSync(homePng)) {
+      await sharp(homePng).jpeg({ quality: 86, progressive: true }).toFile(join(PUBLIC_DIR, file));
+      console.log(`\n  OK   ${file} (default, from ${home})`);
+    } else {
+      console.log(`\n  WARN ${home}.png missing — ${file} left untouched`);
+    }
   }
 
   const done = readdirSync(OG_DIR).filter((f) => f.endsWith(".webp"));
