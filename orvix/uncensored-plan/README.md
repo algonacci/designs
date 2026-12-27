@@ -21,6 +21,14 @@ Versi 2x ada di `output/orvix/uncensored-plan/2x/`: tambahkan `--scale 2` dan ga
 
 Harga, kuota, dan masa aktif diambil dari [halaman harga](https://orvix.id/harga) pada 27 Desember 2026. Aturan pemakaian ada di [halaman ketentuan](https://orvix.id/uncensored-plan/ketentuan).
 
+## Banner share orvix.id
+
+Gambar untuk tautan `/uncensored-plan` dan `/en/uncensored-plan`, 1200 × 630:
+
+```sh
+node $R orvix/uncensored-plan/banner_uncensored-plan.html orvix/uncensored-plan/banner_uncensored-plan_en.html --out output/orvix/seo --size 1200x630 --margin 28
+```
+
 ## Aset
 
 - `orvix-horizontal-white.svg` disalin dari `../logo/cleaned/orvix/svg/horizontal-white.svg`.
