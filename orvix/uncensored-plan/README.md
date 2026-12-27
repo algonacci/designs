@@ -15,6 +15,8 @@ node $R orvix/uncensored-plan/fhd.html --out output/orvix/uncensored-plan --size
 
 Tambahkan `--format jpg` untuk berkas unggahan Instagram.
 
+Versi 2x ada di `output/orvix/uncensored-plan/2x/`: tambahkan `--scale 2` dan ganti `--out` ke folder itu. Untuk WhatsApp, kirim versi 2x sebagai Dokumen supaya tidak dikompres.
+
 ## Periksa sebelum posting
 
 Harga, kuota, dan masa aktif diambil dari [halaman harga](https://orvix.id/harga) pada 27 Desember 2026. Aturan pemakaian ada di [halaman ketentuan](https://orvix.id/uncensored-plan/ketentuan).
