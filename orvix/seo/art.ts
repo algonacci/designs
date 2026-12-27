@@ -31,6 +31,15 @@ export const art: Record<string, () => string> = {
       return each(Math.floor(r / 13), (k) => ring(cx, cy, r - 13 * (k + 1), DIM)) + ring(cx, cy, r, i === 3 ? LIT : MID, i === 3 ? 3.5 : 2.5);
     }).join("");
   },
+  // Redaction bars; the lit one is lifted off the line it covered.
+  redacted: () => {
+    const rows = [[150, 300, 110], [330, 90, 170], [], [110, 260, 190], [240, 140, 80]];
+    return rows.map((widths, row) => {
+      let x = 270;
+      const y = 134 + row * 58;
+      return widths.map((w, k) => { const s = `<rect x="${x}" y="${y}" width="${w}" height="30" fill="${k % 2 ? DIM : "#1d2840"}"/>`; x += w + 24; return s; }).join("");
+    }).join("") + line("M282 265H640M668 265H862", "#dbe7ff", 7) + `<g transform="rotate(-17 910 265)"><rect x="560" y="246" width="350" height="38" fill="${BG}"/><rect x="560" y="246" width="350" height="38" fill="${LIT}" fill-opacity=".18" stroke="${LIT}" stroke-width="3.5"/></g>`;
+  },
   fan: () => faded(each(13, (i) => line(flow(420, Y, 1150, 122 + i * 23.3), i === 4 ? LIT : i % 2 ? DIM : MID, i === 4 ? 4 : 2)) + line(`M50 ${Y}H420`, LIT, 4)) + ring(420, Y, 24, "#fff", 3, BG) + dot(420, Y, 8, "#fff"),
   code: () => {
     const rows: [number, number[]][] = [[0, [90, 150]], [1, [60, 200, 90]], [2, [130, 70]], [2, [210, 120]], [2, [60, 160, 50]], [1, [40]], [1, [170, 110]], [0, [40]]];
