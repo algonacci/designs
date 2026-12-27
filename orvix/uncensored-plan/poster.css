@@ -27,7 +27,7 @@ h1 b { display:block; font-weight:900; font-size:var(--judul); letter-spacing:-.
   display:flex; align-items:center; justify-content:space-between; padding:0 32px; height:96px;
   background:var(--putih); color:var(--hitam);
 }
-.link strong { font-size:52px; font-weight:860; letter-spacing:-.05em }
+.link strong { white-space:nowrap; font-size:46px; font-weight:860; letter-spacing:-.05em }
 .link span { font-size:29px; font-weight:640; letter-spacing:-.02em }
 .syarat { display:flex; align-items:center; gap:18px; font-size:27px; font-weight:560; letter-spacing:-.012em; white-space:nowrap }
 .syarat b { padding:4px 12px 5px; background:var(--merah); font-size:30px; font-weight:880 }
@@ -75,4 +75,6 @@ h1 b { display:block; font-weight:900; font-size:var(--judul); letter-spacing:-.
 .fhd .model li:nth-child(3) { width:530px }
 .fhd .harga { left:0; top:776px; width:1920px; height:304px; grid-template-columns:450px 1fr; padding:54px 88px 0 }
 .fhd .link { left:1040px; right:88px; top:832px; height:104px }
+.fhd .link strong { font-size:58px }
+.fhd .link span { position:absolute; left:0; top:162px; color:var(--putih); white-space:nowrap }
 .fhd .syarat { left:88px; top:990px }
