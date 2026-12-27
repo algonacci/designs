@@ -4,7 +4,7 @@ Tiga ukuran dari satu gaya: feed 1080 × 1350, Story 1080 × 1920, dan FHD 1920 
 
 Konsepnya dokumen yang disensor: batang hitam menutup teks, lalu satu pita dicopot dan nama paketnya terbaca. Nama model ditulis di atas batang yang sama. Merah mengikuti logo model di halaman harga orvix.id.
 
-Dari root repo:
+Dari root repo, jalankan satu per satu. Render bersamaan pernah merusak gambar:
 
 ```sh
 R=~/Documents/GitHub/Omniflow-Skills/skills/promo-asset-render/scripts/render_html.mjs
@@ -17,7 +17,7 @@ Tambahkan `--format jpg` untuk berkas unggahan Instagram.
 
 ## Periksa sebelum posting
 
-Harga, kuota, masa aktif, dan hitungan cache diambil dari [halaman harga](https://orvix.id/harga) pada 27 Desember 2026. Aturan pemakaian ada di [halaman ketentuan](https://orvix.id/uncensored-plan/ketentuan).
+Harga, kuota, dan masa aktif diambil dari [halaman harga](https://orvix.id/harga) pada 27 Desember 2026. Aturan pemakaian ada di [halaman ketentuan](https://orvix.id/uncensored-plan/ketentuan).
 
 ## Aset
 
