@@ -41,6 +41,7 @@ const POST_DRAWINGS: Record<string, string> = {
 const banners: Banner[] = [
   ["home", "Akses AI, bangun aplikasi Anda", "planet", "Access AI, build your app"],
   ["harga", "Pilih paket AI sesuai kebutuhan Anda", "quotas", "Choose the AI plan that fits your needs"],
+  ["uncensored-plan", "API AI uncensored dalam rupiah", "redacted", "Uncensored AI API in rupiah"],
   ["ai-gateway", "Satu API key untuk banyak pilihan model AI", "fan", "One API key for many AI models"],
   ["coding", "AI untuk alur kerja coding Anda", "code", "AI for your coding workflow"],
   ["api-store", "Ekstraksi dokumen dan data Indonesia", "catalog", "Document extraction and Indonesian data"],
