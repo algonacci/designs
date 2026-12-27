@@ -1,0 +1,13 @@
+.og { width:1200px; height:630px; --judul:120px }
+.og .logo { width:250px; left:42px; top:4px }
+.og h1 { left:64px; top:239px }
+.og h1 b { margin-top:24px }
+.og .lead { left:440px; top:356px; font-size:33px }
+.og .pita { list-style:none; right:0; top:122px }
+.og .pita li { display:flex; align-items:center; width:172px; height:86px; margin-bottom:12px; padding-left:28px; background:var(--hitam) }
+.og .pita i { display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background:var(--putih) }
+.og .pita img { width:44px; height:44px; object-fit:contain }
+.og .bawah { left:0; right:0; bottom:0; height:148px; padding:0 70px; display:flex; align-items:center; justify-content:space-between; background:var(--hitam) }
+.og .bawah strong { font-size:70px; font-weight:900; letter-spacing:-.05em; white-space:nowrap }
+.og .bawah strong small { font-size:36px; font-weight:650; letter-spacing:-.025em; margin-right:14px }
+.og .syarat { font-size:28px }
