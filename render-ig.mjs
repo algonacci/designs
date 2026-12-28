@@ -1,6 +1,6 @@
 // Render carousel + Story dari satu index.html, lalu cek batas teks.
 //   node render-ig.mjs <brand>/<campaign> [...]
-// Tiap <section data-out="01"> jadi output/<brand>/<campaign>/01.jpg.
+// Tiap <section data-out="01"> jadi output/<brand>/<campaign>/01.jpg, atau 01.png tanpa kompresi kalau diberi data-png.
 import { chromium } from "playwright";
 import sharp from "sharp";
 import { copyFile, mkdir } from "node:fs/promises";
@@ -105,10 +105,12 @@ try {
     const files = [];
     for (const section of await page.locator("section[data-out]").all()) {
       const id = await section.getAttribute("data-out");
-      const file = join(out, `${id}.jpg`);
+      const png = (await section.getAttribute("data-png")) !== null;
+      const file = join(out, `${id}.${png ? "png" : "jpg"}`);
       const image = await shoot(section);
       for (const line of await missing(image, printed[id])) bad.push(`${id}: teks tidak tercetak "${line.text}"`);
-      await sharp(image).flatten().jpeg({ quality: 92, chromaSubsampling: "4:4:4", mozjpeg: true }).toFile(file);
+      const rata = sharp(image).flatten();
+      await (png ? rata.png({ compressionLevel: 9 }) : rata.jpeg({ quality: 92, chromaSubsampling: "4:4:4", mozjpeg: true })).toFile(file);
       files.push(file);
     }
     await page.close();

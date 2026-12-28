@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const W = 2160, H = 2700, NYALA = 0;
+const STORY = location.search === "?story", W = 2160, H = STORY ? 3840 : 2700, TURUN = (H - 2700) / 2, NYALA = 0;
 const PORT = [0, 1, 2, 3, 4].map((i) => (i - 2) * 1.86);
 const CYAN = new THREE.Color("#22d3ee");
 
@@ -17,7 +17,7 @@ const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.22;
 
-const camera = new THREE.PerspectiveCamera(16, W / H, 1, 200);
+const camera = new THREE.PerspectiveCamera(THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(8)) * H / 2700)), W / H, 1, 200);
 const naik = THREE.MathUtils.degToRad(33), jarak = 50;
 const pusat = new THREE.Vector3(0, 3.82, 0);
 camera.position.set(0, pusat.y + Math.sin(naik) * jarak, Math.cos(naik) * jarak);
@@ -43,7 +43,7 @@ const nyala = new THREE.Group();
 scene.add(nyala);
 
 const jalur = (i) => {
-  const x = PORT[i], tinggi = 5.35 - i * 0.6, r = 0.95 - i * 0.09, z = 0.12;
+  const x = PORT[i], tinggi = (STORY ? 5.9 : 5.35) - i * (STORY ? 0.68 : 0.6), r = 0.95 - i * 0.09, z = 0.12;
   const p = new THREE.CurvePath();
   const v = (a, b, c = z) => new THREE.Vector3(a, b, c);
   p.add(new THREE.LineCurve3(v(x, 1), v(x, tinggi - r)));
@@ -93,7 +93,10 @@ for (const [x, y, z, kuat] of [[PORT[0] + 0.3, 0.7, 1.5, 7], [PORT[0] + 0.9, 3.4
   scene.add(c);
 }
 
-const hasil = document.getElementById("hasil").getContext("2d");
+const kanvas = document.getElementById("hasil");
+kanvas.width = W;
+kanvas.height = H;
+const hasil = kanvas.getContext("2d");
 const cahaya = (x, y, r, warna) => {
   const g = hasil.createRadialGradient(x, y, 0, x, y, r);
   g.addColorStop(0, warna);
@@ -103,9 +106,9 @@ const cahaya = (x, y, r, warna) => {
 };
 hasil.fillStyle = "#070a11";
 hasil.fillRect(0, 0, W, H);
-cahaya(420, 1560, 1500, "rgba(24,62,104,.62)");
-cahaya(1900, 1250, 1100, "rgba(20,120,150,.28)");
-cahaya(1080, 2360, 980, "rgba(0,0,0,.85)");
+cahaya(420, 1560 + TURUN, 1500, "rgba(24,62,104,.62)");
+cahaya(1900, 1250 + TURUN, 1100, "rgba(20,120,150,.28)");
+cahaya(1080, 2360 + TURUN, 980, "rgba(0,0,0,.85)");
 
 const lapis = (tipe, kabur, kuat) => {
   hasil.globalCompositeOperation = tipe;
@@ -139,5 +142,5 @@ for (let i = 0; i < data.data.length; i += 4) {
   for (let k = 0; k < 3; k++) data.data[i + k] += n;
 }
 hasil.putImageData(data, 0, 0);
-window.titik = PORT.map((x) => new THREE.Vector3(x, -1.15, 1.18).project(camera)).map((v) => [Math.round((v.x + 1) * 540), Math.round((1 - v.y) * 675)]);
+window.titik = PORT.map((x) => new THREE.Vector3(x, -1.15, 1.18).project(camera)).map((v) => [Math.round((v.x + 1) * 540), Math.round((1 - v.y) * H / 4)]);
 window.selesai = true;
