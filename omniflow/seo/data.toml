@@ -50,157 +50,157 @@ en = ["Free consultation", "See which setup fits your business."]
 zh = ["免费咨询", "了解适合您业务的系统。"]
 
 [module-hris]
-scene = "kantor"
+scene = "modules/hris"
 id = ["HRIS", "Rekrutmen, dokumen karyawan, cuti, dan kehadiran."]
 en = ["HRIS", "Hiring, employee documents, leave and attendance."]
 zh = ["HRIS", "招聘、员工文件、休假和考勤。"]
 
 [module-accounting]
-scene = "kantor"
+scene = "modules/accounting"
 id = ["Akuntansi", "Buku besar, transaksi, dan laporan keuangan."]
 en = ["Accounting", "General ledger, transactions and financial reports."]
 zh = ["会计", "总账、交易和财务报告。"]
 
 [module-sales]
-scene = "pelanggan"
+scene = "modules/sales"
 id = ["Penjualan", "Pipeline penjualan dan status setiap deal."]
 en = ["Sales", "Your sales pipeline and the status of every deal."]
 zh = ["销售", "销售管道与每笔商机的进展。"]
 
 [module-purchasing]
-scene = "gudang"
+scene = "modules/purchasing"
 id = ["Pembelian", "Proses pengadaan dan data vendor di satu tempat."]
 en = ["Purchasing", "Procurement and vendor records in one place."]
 zh = ["采购", "采购流程与供应商资料集中管理。"]
 
 [module-inventory]
-scene = "gudang"
+scene = "modules/inventory"
 id = ["Inventaris", "Tingkat stok dan operasi gudang."]
 en = ["Inventory", "Stock levels and warehouse operations."]
 zh = ["库存", "库存水平与仓库运营。"]
 
 [module-asset-management]
-scene = "mesin"
+scene = "modules/asset-management"
 id = ["Manajemen aset", "Lacak aset perusahaan sepanjang siklus hidupnya."]
 en = ["Asset management", "Track company assets through their whole lifecycle."]
 zh = ["资产管理", "跟踪企业资产的完整生命周期。"]
 
 [module-analytics]
-scene = "kantor"
+scene = "modules/analytics"
 id = ["Analitik", "Laporan dari BCA, Shopee, Majoo, Moka, dan OrderOnline."]
 en = ["Analytics", "Reports from BCA, Shopee, Majoo, Moka and OrderOnline."]
 zh = ["数据分析", "汇总 BCA、Shopee、Majoo、Moka 和 OrderOnline 的报告。"]
 
 [module-xrm]
-scene = "pelanggan"
+scene = "modules/xrm"
 id = ["Software CRM", "Kelola pengguna, hak akses, dan aktivitas tim."]
 en = ["CRM software", "Manage users, access permissions and team activity."]
 zh = ["CRM 软件", "管理用户、访问权限和团队活动。"]
 
 [module-customers]
-scene = "pelanggan"
+scene = "modules/customers"
 id = ["Data pelanggan", "Profil setiap pelanggan di satu tempat."]
 en = ["Customer data", "Every customer profile in one place."]
 zh = ["客户数据", "集中管理每位客户的档案。"]
 
 [module-ecommerce]
-scene = "truk"
+scene = "modules/ecommerce"
 id = ["Toko online", "Produk, stok, pesanan, dan pembayaran."]
 en = ["Online store", "Products, stock, orders and payments."]
 zh = ["在线商店", "管理产品、库存、订单和付款。"]
 
 [module-pos]
-scene = "kasir"
+scene = "modules/pos"
 id = ["Kasir", "Penjualan dicatat di kasir, stok langsung berubah."]
 en = ["Point of sale", "A sale at the register updates stock right away."]
 zh = ["收银", "收银完成销售，库存随即更新。"]
 
 [module-telemarketing]
-scene = "kantor"
+scene = "modules/telemarketing"
 id = ["Telemarketing", "Kelola kontak dan jalankan panggilan otomatis."]
 en = ["Telemarketing", "Manage contacts and run auto-dial campaigns."]
 zh = ["电话营销", "管理联系人并运行自动拨号活动。"]
 
 [module-helpdesk]
-scene = "kantor"
+scene = "modules/helpdesk"
 id = ["Helpdesk", "Tiket, pelacakan SLA, dan basis pengetahuan."]
 en = ["Helpdesk", "Tickets, SLA tracking and a knowledge base."]
 zh = ["帮助台", "工单、SLA 跟踪和知识库。"]
 
 [module-payment-gateway]
-scene = "kasir"
+scene = "modules/payment-gateway"
 id = ["Payment gateway", "Terima QRIS, virtual account, dan e-wallet."]
 en = ["Payment gateway", "Accept QRIS, virtual accounts and e-wallets."]
 zh = ["支付网关", "接受 QRIS、虚拟账户和电子钱包付款。"]
 
 [module-lms]
-scene = "kantor"
+scene = "modules/lms"
 id = ["LMS", "Kuis, bank soal, dan kemajuan peserta."]
 en = ["LMS", "Quizzes, question banks and learner progress."]
 zh = ["LMS", "测验、题库和学习进度。"]
 
 [module-booking-engine]
-scene = "pelanggan"
+scene = "modules/booking-engine"
 id = ["Booking", "Kelola reservasi dan sumber daya bisnis Anda."]
 en = ["Booking", "Manage reservations and the resources behind them."]
 zh = ["预订管理", "管理预约和相关资源。"]
 
 [module-event-ticketing]
-scene = "fasad"
+scene = "modules/event-ticketing"
 id = ["Tiket acara", "Penjualan tiket, registrasi, dan check-in QR."]
 en = ["Event tickets", "Ticket sales, registration and QR check-in."]
 zh = ["活动票务", "售票、报名和二维码签到。"]
 
 [module-habitat]
-scene = "fasad"
+scene = "modules/habitat"
 id = ["Habitat", "Fasilitas, pengumuman, dan tagihan untuk hunian."]
 en = ["Habitat", "Facilities, announcements and billing for residents."]
 zh = ["Habitat", "住宅社区的设施、公告和账单。"]
 
 [module-property-management]
-scene = "fasad"
+scene = "modules/property-management"
 id = ["Manajemen properti", "Properti, penyewa, sewa, dan perawatan."]
 en = ["Property management", "Properties, tenants, leases and maintenance."]
 zh = ["物业管理", "房产、租户、租约和维护。"]
 
 [module-simklinik]
-scene = "kantor"
+scene = "modules/simklinik"
 id = ["SIMKlinik", "Data pasien, rekam medis, apotek, dan tagihan."]
 en = ["SIMKlinik", "Patients, medical records, pharmacy and billing."]
 zh = ["SIMKlinik", "患者、病历、药房和账单。"]
 
 [module-profilex]
-scene = "kantor"
+scene = "modules/profilex"
 id = ["Profilex", "Asesmen karyawan dengan penilaian otomatis."]
 en = ["Profilex", "Employee assessments with automated scoring."]
 zh = ["Profilex", "自动评分的员工测评。"]
 
 [module-urls]
-scene = "kantor"
+scene = "modules/urls"
 id = ["URLs", "Pendekkan tautan dan pantau kliknya."]
 en = ["URLs", "Shorten links and track every click."]
 zh = ["URLs", "缩短链接并跟踪点击。"]
 
 [module-bizzcard]
-scene = "pelanggan"
+scene = "modules/bizzcard"
 id = ["Bizzcard", "Kartu nama digital lewat NFC atau QR."]
 en = ["Bizzcard", "Digital business cards by NFC or QR."]
 zh = ["Bizzcard", "通过 NFC 或二维码分享数字名片。"]
 
 [module-ai]
-scene = "mesin"
+scene = "modules/ai"
 id = ["AI", "Otomatisasi proses dan prediksi untuk bisnis."]
 en = ["AI", "Process automation and predictions for business."]
 zh = ["AI", "流程自动化与业务预测。"]
 
 [module-ecf]
-scene = "fasad"
+scene = "modules/ecf"
 id = ["Equity crowdfunding", "Hubungkan operator proyek dengan investor."]
 en = ["Equity crowdfunding", "Connect project operators with investors."]
 zh = ["股权众筹", "连接项目运营方与投资者。"]
 
 [module-vecta]
-scene = "pelanggan"
+scene = "modules/vecta"
 id = ["Vecta", "Riwayat chat dan data CRM jadi satu."]
 en = ["Vecta", "Chat history and CRM records together."]
 zh = ["Vecta", "聊天记录与 CRM 资料合二为一。"]

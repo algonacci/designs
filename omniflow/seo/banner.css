@@ -4,6 +4,7 @@ body{position:relative;font-family:Manrope,"Noto Sans SC",sans-serif;background:
 .logo{position:absolute;left:56px;top:50px;height:46px}
 .panel{position:absolute;right:0;top:0;width:690px;height:630px;overflow:hidden}
 .panel img{position:absolute}
+.module-art{position:absolute;right:24px;top:0;width:674px;height:630px;object-fit:contain}
 .shop{position:absolute;left:408px;bottom:-14px;width:880px;mix-blend-mode:multiply}
 .text{position:absolute;left:56px;top:96px;bottom:0;width:426px;display:flex;flex-direction:column;justify-content:center;padding-bottom:48px}
 .wide .text{width:380px}

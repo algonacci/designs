@@ -38,6 +38,9 @@ const titleSize = (title: string, lang: Lang) => {
 
 function illustration(scene: string): string {
   if (scene === "ruko") return '<img class="shop" src="../../img/omniflow/ruko.webp" alt="">';
+  if (/^modules\/[a-z-]+$/.test(scene)) {
+    return `<img class="module-art" src="../../img/omniflow/${scene}.webp" alt="">`;
+  }
   const crop = SCENES[scene];
   if (!crop) throw new Error(`Unknown scene ${scene}`);
   const [left, top, width] = crop;
