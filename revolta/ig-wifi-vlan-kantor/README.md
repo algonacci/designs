@@ -1,6 +1,6 @@
 # Revolta · Wi-Fi kantor dan VLAN tamu
 
-Enam slide 1080 × 1350 dan satu Story 1080 × 1920. Palet dan font mengikuti [`wifi-kantor`](../wifi-kantor/). Denah kantor hanya ilustrasi.
+Enam slide 1080 × 1350 dan satu Story 1080 × 1920. Palet dan font mengikuti [`wifi-kantor`](../wifi-kantor/). Kantor 3D digambar dari kode di `kantor.js` dan hanya ilustrasi. Gedung yang sama dipakai di slide 2, 3, 4, dan Story; yang berubah cuma ruang yang terputus dan jalur kabelnya.
 
 Render dari root repo: `node render-ig.mjs revolta/ig-wifi-vlan-kantor`. Skrip memotret tiap `<section>` jadi JPEG q92 di [output](../../output/revolta/ig-wifi-vlan-kantor/) dan gagal kalau teks keluar area aman, bertabrakan, di bawah 24 px, atau tidak tercetak. Kalau Chromium Playwright belum terpasang, isi `CHROME_PATH` dengan lokasi Chrome.
 

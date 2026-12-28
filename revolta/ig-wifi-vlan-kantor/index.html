@@ -14,55 +14,45 @@
 </section>
 
 <section data-out="02">
+  <svg class="lantai" viewBox="0 0 1080 1350" data-seni="lantai"></svg>
   <header><img src="assets/revolta-horizontal-primary.svg" alt="Revolta"><span>Tes saat rapat berlangsung</span></header>
   <div class="fill">
     <h2>Hanya <b>satu ruangan</b><br>yang putus</h2>
-    <svg class="art" viewBox="0 0 928 500" data-denah="satu"></svg>
+    <svg class="art" viewBox="0 0 928 660" data-seni="satu"></svg>
     <p>Minta rekan di ruang sebelah mengecek panggilan yang sama. Kalau di sana lancar, mulai dari <strong>access point di ruang rapat</strong> dan jumlah perangkat yang tersambung ke situ.</p>
   </div>
 </section>
 
 <section data-out="03">
+  <svg class="lantai" viewBox="0 0 1080 1350" data-seni="lantai"></svg>
   <header><img src="assets/revolta-horizontal-primary.svg" alt="Revolta"><span>Tes saat rapat berlangsung</span></header>
   <div class="fill">
     <h2><b>Satu gedung</b> putus,<br>yang pakai kabel juga</h2>
-    <svg class="art" viewBox="0 0 928 500" data-denah="semua"></svg>
+    <svg class="art" viewBox="0 0 928 660" data-seni="semua"></svg>
     <p>Komputer berkabel ikut terganggu? Periksa jalur yang dipakai bersama: <strong>switch, router, lalu koneksi internet</strong>. Mengganti access point belum tentu membantu.</p>
   </div>
 </section>
 
 <section data-out="04">
+  <svg class="lantai" viewBox="0 0 1080 1350" data-seni="lantai"></svg>
   <header><img src="assets/revolta-horizontal-primary.svg" alt="Revolta"><span>Contoh pembagian jaringan</span></header>
   <div class="fill">
     <h2>HP tamu jangan satu<br>jaringan dengan <b>PC kantor</b></h2>
-    <svg class="art" viewBox="0 0 928 520">
-      <g fill="none" stroke-width="6" stroke-linejoin="round">
-        <path d="M250 260H330V76H414" stroke="#22d3ee"/>
-        <path d="M250 260H414" stroke="#ffb454"/>
-        <path d="M250 260H330V444H414" stroke="#8fa3bb"/>
-      </g>
-      <rect x="2" y="170" width="248" height="180" fill="#0e1522" stroke="#4b6079" stroke-width="4"/>
-      <text x="126" y="250" text-anchor="middle" font-size="36">Router</text>
-      <text x="126" y="296" text-anchor="middle" font-size="28" style="fill:#b9c6d6;font-weight:600">+ firewall</text>
-      <g font-size="38">
-        <rect x="414" y="2" width="512" height="148" fill="#0e1522" stroke="#22d3ee" stroke-width="4"/>
-        <text x="446" y="68">Karyawan</text><text x="894" y="68" text-anchor="end" style="fill:#22d3ee">VLAN 10</text>
-        <text x="446" y="116" font-size="28" style="fill:#b9c6d6;font-weight:500">Laptop, printer, server file</text>
-        <rect x="414" y="186" width="512" height="148" fill="#0e1522" stroke="#ffb454" stroke-width="4"/>
-        <text x="446" y="252">Tamu</text><text x="894" y="252" text-anchor="end" style="fill:#ffb454">VLAN 20</text>
-        <text x="446" y="300" font-size="28" style="fill:#b9c6d6;font-weight:500">Internet saja, SSID terpisah</text>
-        <rect x="414" y="370" width="512" height="148" fill="#0e1522" stroke="#8fa3bb" stroke-width="4"/>
-        <text x="446" y="436">CCTV</text><text x="894" y="436" text-anchor="end" style="fill:#b9c6d6">VLAN 30</text>
-        <text x="446" y="484" font-size="28" style="fill:#b9c6d6;font-weight:500">Kamera dan perekam</text>
-      </g>
-    </svg>
+    <div class="pusat"><svg class="art" viewBox="0 0 928 520" data-seni="vlan"></svg><div><b>Router</b><br>+ firewall</div></div>
+    <div class="vlan">
+      <div style="--w:#22d3ee"><b>VLAN 10</b><strong>Karyawan</strong><span>Laptop, printer, server file</span></div>
+      <div style="--w:#ffb454"><b>VLAN 20</b><strong>Tamu</strong><span>Internet saja, SSID terpisah</span></div>
+      <div style="--w:#8fa3bb"><b>VLAN 30</b><strong>CCTV</strong><span>Kamera dan perekam</span></div>
+    </div>
     <p>VLAN memisahkan jaringannya. Akses antar-VLAN tetap harus <strong>dibatasi di firewall</strong>, karena router masih bisa menghubungkan semuanya.</p>
   </div>
 </section>
 
 <section data-out="05">
+  <svg class="lantai" viewBox="0 0 1080 1350" data-seni="lantai"></svg>
   <header><img src="assets/revolta-horizontal-primary.svg" alt="Revolta"><span>Simpan buat tim IT</span></header>
   <div class="fill">
+    <svg class="rapat" viewBox="0 0 400 330" data-seni="rapat"></svg>
     <h2>Catat ini sebelum<br><b>panggil teknisi</b></h2>
     <div class="lapor">
       <div><span>Lokasi</span><em>Ruang rapat lantai 2</em></div>
@@ -87,35 +77,15 @@
 </section>
 
 <section data-out="story" class="story">
+  <svg class="lantai" viewBox="0 0 1080 1920" data-seni="lantai"></svg>
   <header><img src="assets/revolta-horizontal-primary.svg" alt="Revolta"><span>Jaringan kantor</span></header>
   <div class="fill">
     <h1>Sinyal penuh,<br>Zoom <b>putus?</b></h1>
-    <svg class="art" viewBox="0 0 928 500" data-denah="satu" style="margin:56px 0 50px"></svg>
+    <svg class="art" viewBox="0 0 928 660" data-seni="satu" style="margin:44px 0 40px"></svg>
     <p style="font-size:42px">Tanya ruang sebelah. Kalau di sana lancar, masalahnya ada di sekitar <strong>ruang rapat itu saja</strong>.</p>
     <p style="font-size:34px;margin-top:34px">Langkah berikutnya ada di postingan terbaru @revolta_id.</p>
   </div>
 </section>
 
-<script>
-  const rooms = [
-    { x: 3, y: 3, w: 330, h: 240, name: "Ruang rapat", ap: [168, 74] },
-    { x: 333, y: 3, w: 270, h: 240, name: "Keuangan", ap: [468, 74] },
-    { x: 603, y: 3, w: 322, h: 240, name: "Penjualan", ap: [764, 74] },
-    { x: 3, y: 243, w: 470, h: 254, name: "Area kerja", ap: [238, 322] },
-    { x: 473, y: 243, w: 452, h: 254, name: "Router & switch", ap: null },
-  ];
-  const wave = (x, y, color, broken) =>
-    [22, 42, 62].map((r, i) => `<path d="M${x - r * 0.8} ${y - r * 0.6}A${r} ${r} 0 0 1 ${x + r * 0.8} ${y - r * 0.6}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" ${broken && i ? 'stroke-dasharray="2 19"' : ""}/>`).join("") + `<circle cx="${x}" cy="${y}" r="9" fill="${color}"/>`;
-  for (const svg of document.querySelectorAll("[data-denah]")) {
-    const all = svg.dataset.denah === "semua";
-    svg.innerHTML = rooms.map((r, i) => {
-      const bad = all || i === 0, color = bad ? "#ffb454" : "#22d3ee";
-      const status = !r.ap ? (all ? "Periksa di sini dulu" : "Lancar") : bad ? "Terputus" : "Lancar";
-      const cx = r.x + r.w / 2;
-      return `<rect class="room" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>` + (bad ? `<rect class="bad" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>` : "") +
-        (r.ap ? wave(r.ap[0], r.ap[1] + 34, color, bad) : [0, 1].map((k) => `<rect x="${cx - 95}" y="${r.y + 44 + k * 36}" width="190" height="26" fill="none" stroke="${color}" stroke-width="5"/>${[0, 1, 2, 3].map((n) => `<circle cx="${cx - 74 + n * 22}" cy="${r.y + 57 + k * 36}" r="5" fill="${color}"/>`).join("")}`).join("")) +
-        `<text x="${cx}" y="${r.y + r.h - 70}" text-anchor="middle" font-size="31">${r.name.replace("&", "&amp;")}</text><text x="${cx}" y="${r.y + r.h - 28}" text-anchor="middle" font-size="28" style="fill:${color};font-weight:600">${status}</text>`;
-    }).join("") + rooms.map((r) => `<rect class="wall" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/>`).join("");
-  }
-</script>
+<script src="kantor.js"></script>
 </html>
