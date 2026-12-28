@@ -1,6 +1,9 @@
 # Braincore · 8 dataset publik
 
-Enam slide 1080 × 1350 dan satu Story 1080 × 1920. Gambar tiap dataset adalah ikon buatan sendiri di `glyph.js`. Kotak deteksi di sampul ditempatkan manual, tanpa angka keyakinan.
+Enam slide 1080 × 1350 dan satu Story 1080 × 1920. Garis kontur dan jalur putihnya menyambung dari slide 1 sampai 6, lalu berakhir di slide ajakan konsultasi.
+
+- `lanskap.js` menghitung satu permukaan selebar 6.480 px, memotongnya per slide, dan meredupkan garis di belakang teks. Render gagal kalau jalur putih menimpa teks.
+- `glyph.js` menggambar ikon tiap dataset.
 
 Render dari root repo: `node render-ig.mjs braincore/ig-dataset-portofolio-2027`. Skrip memotret tiap `<section>` jadi JPEG q92 di [output](../../output/braincore/ig-dataset-portofolio-2027/) dan gagal kalau teks keluar area aman, bertabrakan, di bawah 24 px, atau tidak tercetak. Kalau Chromium Playwright belum terpasang, isi `CHROME_PATH` dengan lokasi Chrome.
 
@@ -8,9 +11,9 @@ Render dari root repo: `node render-ig.mjs braincore/ig-dataset-portofolio-2027`
 
 | Berkas | Sumber | Lisensi |
 |---|---|---|
-| `sampul.jpg` | [Annie Spratt, Unsplash](https://images.unsplash.com/photo-1522071820081-009f0129c71c), dipotong ke 1080 × 800 | Unsplash |
 | `braincore-horizontal-white.svg` | Repo `logo`, `cleaned/braincore/svg/horizontal-white.svg` | Milik grup |
-| `jakarta.woff2` | [Plus Jakarta Sans](https://fontsource.org/fonts/plus-jakarta-sans) | OFL 1.1 |
+| `jost-500.woff2`, `jost-600.woff2` | [Jost](https://fontsource.org/fonts/jost) | OFL 1.1 |
+| `serif-400.woff2`, `serif-600.woff2` | [Source Serif 4](https://fontsource.org/fonts/source-serif-4) | OFL 1.1 |
 
 ## Klaim
 

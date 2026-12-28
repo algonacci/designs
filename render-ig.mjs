@@ -99,7 +99,7 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("requestfailed", (r) => errors.push(`gagal muat ${r.url().split("/").pop()}`));
     await page.goto(pathToFileURL(resolve(campaign, "index.html")).href);
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => Promise.all([document.fonts.ready, window.siap]));
     const { bad: found, printed } = await page.evaluate(inspect);
     const bad = [...errors, ...found];
     const files = [];
