@@ -1,0 +1,20 @@
+Simpan dulu, ini 8 dataset publik yang bisa kamu unduh untuk portofolio AI dan computer vision 2027:
+
+1. CORD: struk belanja dan restoran Indonesia
+2. TrashNet: foto sampah, 6 kelas
+3. MVTec AD: cacat produk, khusus nonkomersial
+4. PlantDoc: penyakit daun
+5. EuroSAT: citra satelit Sentinel-2
+6. COCO: deteksi dan segmentasi objek
+7. NusaX: sentimen dalam 10 bahasa daerah, Indonesia, dan Inggris
+8. Online Retail II: transaksi toko daring
+
+Baca lisensinya sebelum dipakai. MVTec AD tidak boleh dipakai untuk kebutuhan komersial, dan foto di COCO punya ketentuan yang berbeda-beda.
+
+Pilih satu, kerjakan sampai ada demo yang bisa dicoba orang lain, lalu tulis juga contoh yang salah ditebak modelmu.
+
+Mau diskusi topik atau modelnya? Buka braincore.id/consultation lewat tautan di bio.
+
+Foto sampul: Annie Spratt / Unsplash
+
+#DatasetAI #ComputerVision #MachineLearning #PortofolioData #Braincore

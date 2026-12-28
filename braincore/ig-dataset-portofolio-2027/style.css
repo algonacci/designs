@@ -1,0 +1,38 @@
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2);font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;--blue:#37517e;--deep:#22355a;--sky:#47b2e4;--soft:#dbe6f5;font-family:Jakarta;color:#fff;background:var(--blue)}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:72px 72px 70px;display:flex;flex-direction:column;background:var(--blue)}
+section>*{position:relative}
+header{display:flex;justify-content:space-between;align-items:center;height:76px}
+header img{height:76px;margin-left:-6px}
+header span{font-weight:600;font-size:27px;color:var(--soft)}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:100px;line-height:1.02;letter-spacing:-.05em;font-weight:800}
+h2{font-size:70px;line-height:1.06;letter-spacing:-.045em;font-weight:800}
+h1 b,h2 b{color:var(--sky);font-weight:800}
+h2 b{color:#7fd0f5}
+p{font-size:35px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.foto{isolation:isolate;position:absolute;left:0;right:0;top:0;height:800px;overflow:hidden}
+.foto div{position:absolute;inset:0;background:url(assets/sampul.jpg);filter:grayscale(1) contrast(1.05)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#22355af2 0,#22355a80 18%,#37517e33 36%,#37517e66 62%,#37517e 96%)}
+.foto::before{content:"";position:absolute;inset:0;background:#37517e;mix-blend-mode:color;z-index:1}
+.boxes{position:absolute;left:0;top:0;width:1080px;height:800px}
+.boxes text{font:700 26px Jakarta;fill:#0d2036}
+.set{display:grid;grid-template-columns:270px 1fr;gap:42px;align-items:center;padding:38px 0}
+.set+.set{border-top:2px solid #ffffff40}
+.set svg{width:270px;height:270px;background:var(--deep);display:block}
+.set h3{font-size:54px;line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.set .isi{font-size:32px;line-height:1.38;margin:12px 0 16px}
+.set .ide{font-size:32px;line-height:1.36;color:#fff;font-weight:700}
+.set .lisensi{font-size:26px;line-height:1.35;margin-top:14px;color:#c3d5ec}
+.pasangan h2{margin-bottom:12px}
+.url{align-self:flex-start;background:var(--sky);color:#0d2036;font-size:44px;font-weight:800;letter-spacing:-.035em;padding:30px 36px;margin:44px 0 32px}
+.langkah{list-style:none;margin:44px 0 0}
+.langkah li{border-top:2px solid #ffffff40;padding:26px 0;font-size:36px;line-height:1.36;color:var(--soft)}
+.langkah b{color:#fff}
+.story{height:1920px;padding:210px 72px 250px;justify-content:center}
+.story .fill{flex:none;margin-top:70px}
+.story h1{font-size:108px}
+.delapan{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:60px 0 52px}
+.delapan svg{width:100%;background:var(--deep);display:block}
+.delapan span{display:block;font-size:27px;font-weight:700;margin-top:12px;letter-spacing:-.03em;white-space:nowrap}

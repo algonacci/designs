@@ -1,0 +1,66 @@
+@font-face{font-family:Space;src:url(assets/space-grotesk.woff2);font-weight:300 700}
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2);font-weight:200 800}
+@font-face{font-family:Mono;src:url(assets/jetbrains-mono.woff2);font-weight:100 800}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;--green:#6fff63;--ink:#080c08;--soft:#d6ded4;--paper:#f3f5e9;font-family:Jakarta;color:#f7faf6;background:var(--ink)}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:70px 76px 72px;display:flex;flex-direction:column;background:linear-gradient(155deg,#080c08 32%,#101b12)}
+section>*{position:relative}
+.photo{position:absolute;inset:0;background-repeat:no-repeat}
+.photo::after{content:"";position:absolute;inset:0}
+header{display:flex;justify-content:space-between;align-items:center;height:66px}
+header .biz{height:50px}
+header .shp{height:50px}
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+.low{justify-content:flex-end}
+.eyebrow{font:600 26px/1 Mono;letter-spacing:.05em;color:var(--green);display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.eyebrow::before{content:"";width:22px;height:22px;background:linear-gradient(90deg,currentColor 37%,transparent 37% 63%,currentColor 63%);transform:skew(-24deg);margin-left:5px}
+h1,h2{font-family:Space;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:84px;line-height:1.06}
+h1 b{display:block;font-size:158px;line-height:1.02;letter-spacing:-.065em}
+h2{font-size:78px;line-height:1.04}
+h1 b,h2 b{color:var(--green);font-weight:700}
+p{font-size:35px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+footer{display:flex;justify-content:space-between;font:500 25px/1 Mono;color:#bdc9bb;padding-top:32px;border-top:2px solid #ffffff1f}
+.hint{font:600 27px/1 Mono;color:var(--green);margin-top:44px}
+
+.dots{display:block;width:928px;height:464px;margin:44px 0 40px}
+.legend{display:flex;gap:52px;font:600 29px/1.3 Jakarta;margin-bottom:34px}
+.legend span{display:flex;align-items:center;gap:16px}
+.legend i{width:24px;height:24px;border-radius:50%;background:#455345}
+.legend .on i{background:var(--green)}
+
+.bagi{display:grid;grid-template-columns:auto 1fr;column-gap:44px;align-items:center;margin:50px 0 46px}
+.bagi .atas,.bagi .bawah{font:700 74px/1 Space;letter-spacing:-.04em}
+.bagi small{display:block;font:500 29px/1.3 Jakarta;letter-spacing:0;color:var(--soft);margin-top:12px}
+.bagi .kiri{border-right:3px solid #ffffff2e;padding-right:44px}
+.bagi hr{border:0;border-top:4px solid var(--green);margin:30px 0}
+.bagi .hasil{font:700 100px/1 Space;letter-spacing:-.06em;color:var(--green)}
+
+.struk{background:linear-gradient(115deg,#edf2e6 0,#fcfcf1 52%,#e0e9dd);color:#101b12;padding:48px 48px 50px;margin-top:44px;
+mask:conic-gradient(from 135deg at top,black 90deg,transparent 0) center top/24px 13px repeat-x,linear-gradient(black,black) center/100% calc(100% - 24px) no-repeat,conic-gradient(from -45deg at bottom,black 90deg,transparent 0) center bottom/24px 13px repeat-x}
+.struk div{display:flex;justify-content:space-between;align-items:baseline;font:600 36px/1.2 Jakarta;padding:17px 0}
+.struk div b{font:700 40px/1 Mono;letter-spacing:-.03em}
+.struk .sisa{border-top:3px dashed #667860;margin-top:12px;padding-top:28px}
+.struk .akhir{background:var(--green);margin:14px -22px 0;padding:24px 22px}
+.struk .akhir b{font-size:52px}
+
+.skala{margin:56px 0 44px}
+.skala .jalur{position:relative;height:60px;background:#ffffff14}
+.skala .isi{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(115deg,#ff7a59 0 18px,#e8623f 18px 36px)}
+.skala .batas{position:absolute;top:-22px;bottom:-22px;width:7px;background:var(--green)}
+.skala .angka{display:flex;justify-content:space-between;margin-top:46px}
+.skala .angka div{font:700 104px/1 Space;letter-spacing:-.06em}
+.skala .angka div:last-child{color:var(--green);text-align:right}
+.skala .angka small{display:block;font:600 29px/1.3 Jakarta;letter-spacing:0;color:var(--soft);margin-bottom:12px}
+
+.url{align-self:flex-start;background:var(--green);color:#081208;font:700 38px/1 Mono;letter-spacing:-.03em;padding:28px 34px;margin:38px 0 26px}
+.kecil{font-size:27px;color:#bdc9bb;max-width:800px}
+
+.sampul .photo{background-image:url(assets/ecommerce-laptop-boxes.jpg);background-size:1080px auto;background-position:0 -40px}
+.sampul .photo::after{background:linear-gradient(180deg,#080c08 0,#080c08e0 8%,#080c0833 20%,transparent 34%,#080c08b3 49%,#080c08 63%)}
+.tutup .photo{background-image:url(assets/ecommerce-packing-boxes.jpg);background-size:1180px auto;background-position:-50px -160px}
+.tutup .photo::after{background:linear-gradient(180deg,#080c08 0,#080c08e6 9%,#080c0840 22%,#080c0859 32%,#080c08d9 43%,#080c08 58%)}
+.story{height:1920px;padding:250px 76px 290px}
+.story .photo{background-image:url(assets/ecommerce-laptop-boxes.jpg);background-size:1280px auto;background-position:-40px 60px}
+.story .photo::after{background:linear-gradient(180deg,#080c08e6 0,#080c0870 14%,#080c0820 28%,#080c08cc 44%,#080c08 58%)}
+.story .struk{margin-top:36px}
