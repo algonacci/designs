@@ -1,6 +1,6 @@
 # Revolta · Dua proyek 2026
 
-Tujuh slide 1080 × 1350, dibuat sebagai unggahan kedua @revolta_id setelah [`ig-perkenalan`](../ig-perkenalan/). Satu kabel cyan menyambung dari slide pertama sampai dicolok ke switch di slide terakhir, jadi urutan slide tidak boleh ditukar.
+Tujuh slide 4:5 (2160 × 2700), dibuat sebagai unggahan kedua @revolta_id setelah [`ig-perkenalan`](../ig-perkenalan/). Satu kabel cyan menyambung dari slide pertama sampai dicolok ke switch di slide terakhir, jadi urutan slide tidak boleh ditukar.
 
 **Belum boleh diunggah** sebelum ONNI Group, panitia DevFest Jakarta, dan orang di foto memberi izin.
 
