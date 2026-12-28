@@ -1,0 +1,34 @@
+@font-face{font-family:Jost;src:url(assets/jost-500.woff2);font-weight:500}
+@font-face{font-family:Jost;src:url(assets/jost-600.woff2);font-weight:600}
+@font-face{font-family:Serif4;src:url(assets/serif-400.woff2);font-weight:400}
+@font-face{font-family:Serif4;src:url(assets/serif-600.woff2);font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;--navy:#223a61;--accent:#47b2e4;--sky:#8bd8f3;--haze:#d5dff0;font-family:Serif4;color:#fff;background:var(--navy)}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--navy)}
+section>*{position:absolute;left:72px;right:72px}
+.lanskap{left:0;top:0;width:100%;height:100%}
+header{top:66px;display:flex;justify-content:space-between;align-items:center;height:80px}
+header img{height:80px;margin-left:-6px}
+header span{font:500 32px Jost;color:var(--sky)}
+h1,h2,h3{font-family:Jost;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:126px;line-height:.98}
+h2{font-size:76px;line-height:1}
+h1 b,h2 b{color:var(--sky);font-weight:600}
+p{font-size:35px;line-height:1.36;color:var(--haze);text-wrap:pretty}
+.set{height:470px;display:grid;grid-template-columns:318px 1fr;gap:38px;align-items:center}
+.set:nth-of-type(1){top:180px}
+.set:nth-of-type(2){top:752px}
+.set svg{width:318px;height:318px;display:block}
+.set h3{font-size:66px;line-height:1}
+.set .isi{font-size:33px;margin:12px 0 14px}
+.set .ide{font-size:33px;color:#fff;font-weight:600}
+.set .lisensi{font:500 26px/1.35 Jost;margin-top:14px;color:var(--sky)}
+.langkah{list-style:none;margin:20px 0 28px}
+.langkah li{padding:10px 0;font-size:33px;line-height:1.32;color:var(--haze)}
+.langkah b{color:#fff;font-weight:600}
+.url{display:inline-block;background:var(--accent);color:#10233f;font:600 50px/1 Jost;letter-spacing:-.015em;padding:27px 34px 32px;margin-bottom:26px;border-radius:4px}
+.story{height:1920px}
+.story header{top:214px}
+.delapan{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 24px;margin:44px 0 40px}
+.delapan svg{width:100%;display:block}
+.delapan span{display:block;font:600 32px/1 Jost;margin-top:12px;white-space:nowrap}

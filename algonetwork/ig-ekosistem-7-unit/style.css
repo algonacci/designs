@@ -1,0 +1,22 @@
+@font-face{font-family:Raleway;src:url(assets/raleway.woff2);font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;--night:#030712;--orange:#ff6431;--soft:#d1d5db;font-family:Raleway;font-feature-settings:"lnum";color:#fff;background:var(--night)}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--night)}
+.globe{position:absolute;left:0;top:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-linecap:round}
+.algo{position:absolute;left:62px;top:64px;height:92px}
+.unit{position:absolute;left:0;right:0;top:0;margin:auto;transform:translateY(-50%)}
+.copy{position:absolute;left:72px;right:72px;bottom:74px}
+h1{font-size:112px;line-height:1;font-weight:800;letter-spacing:-.035em}
+h1 b{color:var(--orange)}
+h2{font-size:66px;line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+p{font-size:36px;line-height:1.4;font-weight:500;color:var(--soft);text-wrap:pretty}
+.copy h2+p{margin-top:22px}
+.web{display:inline-block;font-size:50px;font-weight:800;letter-spacing:-.02em;color:var(--night);background:var(--orange);padding:20px 28px 22px;margin-top:36px}
+.story{height:1920px}
+.story .algo{top:250px;height:104px;left:60px}
+.story h1{position:absolute;left:72px;right:72px;top:410px;font-size:104px}
+.daftar{position:absolute;left:72px;right:72px;top:690px;border-top:2px solid #ffffff33}
+.daftar div{display:flex;justify-content:space-between;align-items:center;height:112px;border-bottom:2px solid #ffffff33}
+.daftar span{font-size:34px;font-weight:600;color:var(--soft)}
+.daftar img{display:block}
+.story .copy{bottom:260px}
