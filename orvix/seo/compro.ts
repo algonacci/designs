@@ -67,6 +67,8 @@ const banners: Banner[] = [
   ["api-kbli-indonesia", "API KBLI 2025 untuk pencarian kode usaha", "sunburst", "KBLI 2025 API for business code lookup"],
   ["api-national-holidays", "API hari libur nasional dan cuti bersama", "month", "Indonesian public holidays and joint leave API"],
   ["api-bmkg-indonesia", "API BMKG untuk data cuaca dan gempa", "seismic", "BMKG API for weather and earthquake data"],
+  ["kode-bank", "Kode bank transfer dan SWIFT di Indonesia", "catalog"],
+  ["kbli", "Cari kode usaha KBLI 2025", "sunburst"],
   ["blog", "Panduan AI API untuk developer Indonesia", "book"],
   ...posts.map((post: any): Banner => [`blog-${post.slug}`, post.title, POST_DRAWINGS[post.slug] ?? "book"]),
 ];

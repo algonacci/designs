@@ -4,6 +4,7 @@ body{position:relative;font-family:Poppins,sans-serif;background:#6fff63;color:#
 .logo{display:block;height:44px;filter:brightness(0)}
 .head{display:flex;justify-content:space-between;align-items:flex-start;padding:48px 56px 0}
 .head h1{font-size:68px;line-height:1.06;font-weight:700;letter-spacing:-.035em}
+.long .head h1{font-size:62px}
 .head .logo{margin-top:12px}
 table{position:absolute;left:56px;bottom:40px;width:1088px;border-collapse:collapse;font-size:27px;font-weight:500}
 td{border-top:3px solid #0b140a;padding:13px 0 12px;white-space:nowrap}

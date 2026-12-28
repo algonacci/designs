@@ -129,6 +129,14 @@ for (const lang of ["id", "en"] as const) {
   }
 }
 
+const GEO_SKUS = { "BZ-003": "B2B website design", "BZ-007": "Technical SEO + GEO audit", "BZ-008": "SEO & GEO article pack" };
+const geoRows = Object.entries(GEO_SKUS).map(([sku, label]) => {
+  const service = catalogs.en.services.find((item) => item.sku === sku);
+  if (!service) throw new Error(`${sku} is not in the en catalog`);
+  return [sku, label, price(service, "en")];
+});
+banners["geo-agency-en"] = page("en", "geo agency", headed("B2B SaaS websites<br>and GEO for<br>Southeast Asia.", table(geoRows)), "long");
+
 const blogTopics = ["SEO dan content marketing", "Social media dan iklan digital", "Jualan di marketplace"].map((topic) => `<li>${topic}</li>`);
 banners["blog-id"] = page(
   "id",
