@@ -1,6 +1,6 @@
 # Revolta · Perkenalan
 
-Satu gambar 1080 × 1350 dan satu Story 1080 × 1920 (PNG tanpa kompresi), dibuat sebagai unggahan pertama @revolta_id. Lima kabel layanan masuk ke satu switch, karena pesannya "semua diurus satu tim". Kabel dan satu warna cyan yang menyala mengikuti hero [revolta.id](https://revolta.id). Palet dan font sama dengan [`ig-wifi-vlan-kantor`](../ig-wifi-vlan-kantor/).
+Satu gambar 4:5 (2160 × 2700) dan satu Story 9:16 (2160 × 3840, PNG tanpa kompresi), dibuat sebagai unggahan pertama @revolta_id. Lima kabel layanan masuk ke satu switch, karena pesannya "semua diurus satu tim". Kabel dan satu warna cyan yang menyala mengikuti hero [revolta.id](https://revolta.id). Palet dan font sama dengan [`ig-wifi-vlan-kantor`](../ig-wifi-vlan-kantor/).
 
 Render dari root repo:
 

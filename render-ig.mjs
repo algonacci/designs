@@ -1,9 +1,10 @@
 // Render carousel + Story dari satu index.html, lalu cek batas teks.
 //   node render-ig.mjs <brand>/<campaign> [...]
 // Tiap <section data-out="01"> jadi output/<brand>/<campaign>/01.jpg, atau 01.png tanpa kompresi kalau diberi data-png.
+// <html data-hd> merender 2x (lebar 2160 px), karena tombol HD WhatsApp mati untuk gambar 1080 px.
 import { chromium } from "playwright";
 import sharp from "sharp";
-import { copyFile, mkdir } from "node:fs/promises";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -73,7 +74,7 @@ const shoot = async (section) => {
 };
 
 const missing = async (image, lines) => {
-  const { data, info } = await sharp(image).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(image).resize({ width: 1080 }).greyscale().raw().toBuffer({ resolveWithObject: true });
   return lines.filter(({ left, top, width, height }) => {
     let low = 255, high = 0;
     for (let y = Math.max(0, Math.floor(top)); y < Math.min(info.height, top + height); y++)
@@ -94,7 +95,8 @@ try {
   for (const campaign of campaigns) {
     const out = join("output", campaign);
     await mkdir(out, { recursive: true });
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+    const hd = /<html[^>]*\sdata-hd/.test(await readFile(join(campaign, "index.html"), "utf8"));
+    const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: hd ? 2 : 1 });
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("requestfailed", (r) => errors.push(`gagal muat ${r.url().split("/").pop()}`));
@@ -110,7 +112,7 @@ try {
       const image = await shoot(section);
       for (const line of await missing(image, printed[id])) bad.push(`${id}: teks tidak tercetak "${line.text}"`);
       const rata = sharp(image).flatten();
-      await (png ? rata.png({ compressionLevel: 9 }) : rata.jpeg({ quality: 92, chromaSubsampling: "4:4:4", mozjpeg: true })).toFile(file);
+      await (png ? rata.png({ compressionLevel: 9 }) : rata.jpeg({ quality: hd ? 95 : 92, chromaSubsampling: "4:4:4", mozjpeg: true })).toFile(file);
       files.push(file);
     }
     await page.close();
