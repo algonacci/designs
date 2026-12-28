@@ -237,9 +237,9 @@ zh = ["使用条款", "omniflow.id 的使用规则。"]
 
 [cookies]
 scene = "fasad"
-id = ["Cookie", "Tanpa cookie pelacak dan tanpa analitik pihak ketiga."]
-en = ["Cookies", "No tracking cookies and no third-party analytics."]
-zh = ["Cookie", "不使用跟踪 Cookie 或第三方分析工具。"]
+id = ["Cookie", "Cookie analitik yang dipakai dan cara menolaknya."]
+en = ["Cookies", "Which analytics cookies we use and how to opt out."]
+zh = ["Cookie", "我们使用的分析 Cookie 及退出方法。"]
 
 [tools]
 scene = "kantor"
@@ -284,6 +284,26 @@ id = ["Surat resign", "Contoh surat formal dengan pratinjau langsung."]
 [tool-surat-perpanjangan-kontrak]
 scene = "kantor"
 id = ["Surat kontrak kerja", "Perpanjangan, tidak diperpanjang, atau permohonan PKWT."]
+
+[tool-surat-peringatan]
+scene = "kantor"
+id = ["Surat peringatan", "SP 1, SP 2, dan SP 3 dengan masa berlaku otomatis."]
+
+[tool-surat-phk]
+scene = "kantor"
+id = ["Surat PHK", "Alasan, hak karyawan, dan jarak 14 hari kerja."]
+
+[tool-surat-penawaran-harga]
+scene = "kantor"
+id = ["Penawaran harga", "Barang, jumlah, harga, dan total otomatis."]
+
+[harga-accurate-online]
+scene = "kantor"
+id = ["Harga Accurate Online", "Paket dasar, add-on, dan contoh hitungan."]
+
+[harga-mekari-talenta]
+scene = "kantor"
+id = ["Harga Mekari Talenta", "Isi paket dan cara mendapat harganya."]
 
 [tool-tes-disc-online]
 scene = "kasir"
