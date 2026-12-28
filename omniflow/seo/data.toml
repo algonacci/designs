@@ -312,3 +312,7 @@ id = ["Tes DISC gratis", "Kenali gaya kerja Anda dari 24 soal."]
 [umk]
 scene = "fasad"
 id = ["UMK dan UMP 2027", "Angka tiap kota dan provinsi, lengkap dengan sumbernya."]
+
+[tool-invoice]
+scene = "meja"
+id = ["Invoice", "Hitung diskon dan pajak, lalu cetak tagihan."]
