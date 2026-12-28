@@ -1,0 +1,17 @@
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2);font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;font-family:Jakarta;color:#f4f8fc;background:#070a11}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:76px}
+.kabel{position:absolute;inset:0;width:1080px;height:1350px}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;height:74px}
+header img{height:74px;margin-left:-6px}
+header span{font-weight:600;font-size:29px;color:#b9c6d6}
+h1{position:relative;margin-top:30px;font-size:106px;line-height:1.02;letter-spacing:-.045em;word-spacing:.07em;font-weight:800}
+h1 b{color:#22d3ee;font-weight:800}
+li{position:absolute;top:1086px;width:190px;text-align:center;transform:translateX(-50%);list-style:none;font-size:35px;font-weight:700;letter-spacing:-.02em;color:#dbe5f1}
+li:nth-child(1){left:194px}li:nth-child(2){left:367px}li:nth-child(3){left:540px}li:nth-child(4){left:713px}li:nth-child(5){left:886px}
+.nyala{color:#67e8f9}
+footer{position:absolute;left:76px;right:76px;bottom:63px;display:flex;justify-content:space-between;align-items:center}
+p{font-size:31px;line-height:1.38;color:#b9c6d6}
+p strong{color:#fff;font-weight:700;font-size:34px}
+.url{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#070a11;background:#22d3ee;padding:19px 30px 23px}
