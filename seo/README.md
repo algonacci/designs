@@ -26,7 +26,7 @@ garis halus. Yang ditolak: kolase foto, diagram padat penuh label, dan banner ya
 | Braincore | Biru tua, garis data yang dihitung sungguhan (`braincore/seo/art.js`), satu gambar per topik |
 | Bizzagi | Hijau penuh, harga paling besar |
 | Omniflow | Putih dengan ilustrasi ruko |
-| Revolta | Biru gelap, garis biru dan merah muda dari logo, satu gambar per layanan (`revolta/seo/art.js`) |
+| Revolta | Biru gelap, garis biru dan merah muda dari logo, satu gambar per layanan (`revolta/seo/art.js`). Portofolio: satu foto asli yang sudah disensor di sisi kanan |
 | AlgoNetwork | Beranda: bola dunia dan daftar unit. Halaman unit: tujuh orbit, orbit unit itu menyala (`algonetwork/seo/unit.js`) |
 | Orvix | Gelap, satu gambar garis per halaman di tengah, judul di bawah (`orvix/seo/art.ts`). Kecuali Uncensored Plan: merah seperti posternya (`orvix/uncensored-plan/banner_uncensored-plan*.html`) |
 | Megalogic | Putih, lempeng isometrik (`megalogic/seo/iso.js`), satu lempeng hijau |
