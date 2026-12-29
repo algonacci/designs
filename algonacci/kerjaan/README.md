@@ -9,7 +9,7 @@ node ~/Documents/GitHub/Omniflow-Skills/skills/promo-asset-render/scripts/render
 node ~/Documents/GitHub/Omniflow-Skills/skills/promo-asset-render/scripts/render_html.mjs algonacci/kerjaan/2026-12-29_kolase_story.html --out output/algonacci/kerjaan --size 1080x1920
 ```
 
-Potongan profil beresolusi terbatas, jadi render 2× akan membuatnya buram.
+Berkas `_2k` (2560 × 1440 dan 1440 × 2560) dirender dengan tambahan `--scale 1.3333333333333333`, lalu diberi nama `_2k`. Potongan halaman cukup tajam sampai ukuran itu; di atasnya mulai buram.
 
 ## Aturan isi
 
@@ -22,7 +22,7 @@ Potongan profil beresolusi terbatas, jadi render 2× akan membuatnya buram.
 
 | Berkas | Sumber |
 |---|---|
-| `scholar-*.png` | [Google Scholar](https://scholar.google.com/citations?user=HqgguLkAAAAJ&hl=id), 29 Desember 2026. Tombol milik pemilik akun disembunyikan |
+| `scholar-*.png` | [Google Scholar](https://scholar.google.com/citations?user=HqgguLkAAAAJ&hl=id), 29 Desember 2026. Tombol milik pemilik akun disembunyikan, profil dan logo diperbesar di browser sebelum dipotong |
 | `ieee-*.png` | [IEEE Xplore](https://ieeexplore.ieee.org/author/248855342300943), 29 Desember 2026. |
 | `story-*.png` | Halaman yang sama, diperbesar di browser sebelum dipotong. Daftar penulis IEEE hanya baris pertamanya |
 | `hati.png`, `glaukoma.png` | Figure dua paper ICITRI 2026 |
