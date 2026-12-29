@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="adobe:ns:meta/" xmlns:ns3="http://ns.adobe.com/xap/1.0/mm/" xmlns:ns4="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500" width="2800" height="2800"><metadata><ns1:xmpmeta ns1:xmptk="XMP Core 6.0.0"><rdf:RDF><rdf:Description rdf:about="" ns3:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" ns3:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" ns4:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-dfcc2f63-96fd-49fd-b963-782a80be9790-adobe"> </rdf:Description></rdf:RDF></ns1:xmpmeta>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ns1="adobe:ns:meta/" xmlns:ns3="http://ns.adobe.com/xap/1.0/mm/" xmlns:ns4="http://purl.org/dc/terms/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 300" width="2800" height="1200"><svg viewBox="0 0 500 500" x="37" y="40" width="230" height="230"><metadata><ns1:xmpmeta ns1:xmptk="XMP Core 6.0.0"><rdf:RDF><rdf:Description rdf:about="" ns3:DocumentID="xmp.did:cb9f5498-bb58-4572-8043-8c369e6bfb9b" ns3:InstanceID="xmp.iid:cb9f5498-bb58-4572-8043-8c369e6bfb9b" ns4:provenance="https://cai-manifests.adobe.com/manifests/urn-c2pa-dfcc2f63-96fd-49fd-b963-782a80be9790-adobe"> </rdf:Description></rdf:RDF></ns1:xmpmeta>
 </metadata>
   <defs>
     <style>
       .cls-1 {
-        fill: url(#planet-fantasy-gradient-white-planet-linear-gradient-3);
+        fill: url(#planet-linear-gradient-3);
         mix-blend-mode: color-dodge;
       }
 
       .cls-2 {
-        fill: url(#planet-fantasy-gradient-white-planet-linear-gradient);
+        fill: url(#planet-linear-gradient);
       }
 
       .cls-2, .cls-3 {
@@ -17,7 +17,7 @@
       }
 
       .cls-3 {
-        fill: url(#planet-fantasy-gradient-white-planet-linear-gradient-2);
+        fill: url(#planet-linear-gradient-2);
       }
 
       .cls-4 {
@@ -28,18 +28,18 @@
         isolation: isolate;
       }
     </style>
-    <linearGradient id="planet-fantasy-gradient-white-planet-linear-gradient" x1="280.39" y1="141.93" x2="149.41" y2="230.01" gradientUnits="userSpaceOnUse">
+    <linearGradient id="planet-linear-gradient" x1="280.39" y1="141.93" x2="149.41" y2="230.01" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff" />
       <stop offset="1" stop-color="#2484c6" stop-opacity="0" />
     </linearGradient>
-    <linearGradient id="planet-fantasy-gradient-white-planet-linear-gradient-2" x1="312.97" y1="195.47" x2="159.78" y2="341.77" xlink:href="#planet-fantasy-gradient-white-planet-linear-gradient" />
-    <linearGradient id="planet-fantasy-gradient-white-planet-linear-gradient-3" x1="215.74" y1="365.4" x2="304.59" y2="328.64" gradientUnits="userSpaceOnUse">
+    <linearGradient id="planet-linear-gradient-2" x1="312.97" y1="195.47" x2="159.78" y2="341.77" xlink:href="#planet-linear-gradient" />
+    <linearGradient id="planet-linear-gradient-3" x1="215.74" y1="365.4" x2="304.59" y2="328.64" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#453be5" />
       <stop offset="1" stop-color="#2484c6" stop-opacity="0" />
     </linearGradient>
   </defs>
   <g class="cls-5">
-    <g id="planet-fantasy-gradient-white-planet-Layer_1" data-name="Layer 1">
+    <g id="planet-Layer_1" data-name="Layer 1">
       <g>
         <g>
           <g>
@@ -70,4 +70,17 @@
       </g>
     </g>
   </g>
-</svg>
+</svg><svg viewBox="0 0 700 300" x="110" y="18" width="630" height="270">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #00549b;
+      }
+    </style>
+  </defs>
+  <path class="cls-1" d="M232.29,112.49l-16.29,75.84c-5.28,24.52-13.11,39.08-36.04,39.08-24.06,0-29.56-16.74-24.72-39.9l16.45-77.93c4.84-22.93,14.98-36.99,35.63-36.99,22.51,0,29.91,16.98,24.98,39.89ZM185.97,109.52l-16.85,79.45c-3.78,17.72.09,26.25,12.23,26.25,10.98,0,16.41-8.39,20.28-25.93l16.85-78.58c3.64-17.15-.57-25.85-12.62-25.85-11.01,0-16.61,9.13-19.89,24.66Z" />
+  <path class="cls-1" d="M268.88,153.07l-15.32,72.37h-13.9l32.07-150.88h22.7c22.27,0,30.01,14.03,25.76,35.28l-1.87,9.43c-4.36,21.27-13.36,26.71-21.74,28.61,8.78,4.65,11.29,14.33,7.19,34.27-2.64,12.79-7.36,33.68-7.66,43.3h-13.97c.37-9.76,5.02-29.97,8.57-47.31,3.89-19.43-.45-25.06-14.14-25.06h-7.68ZM271.56,140.89h7c17.16,0,22.62-5.58,25.7-22.33l1.79-9.64c2.62-14.05-.26-22.19-14.25-22.19h-8.79l-11.45,54.16Z" />
+  <path class="cls-1" d="M341.68,225.44l6.7-150.88h14.21l-4.17,68.94c-1.37,21.27-3.64,54.07-5.16,66.74h.3c3.95-13.29,15.76-44.7,23.49-65.93l25.55-69.75h14.9l-58.09,150.88h-17.74Z" />
+  <path class="cls-1" d="M456.4,74.56l-32.08,150.88h-13.9l32.07-150.88h13.91Z" />
+  <path class="cls-1" d="M502.65,225.44l-7.42-64.71h-.23l-32.72,64.71h-14.6l42.68-80.19-10.24-70.7h14.45l6.69,56.68h.23l30.21-56.68h14.68l-40.1,71.09,10.59,79.8h-14.21Z" />
+</svg></svg>
