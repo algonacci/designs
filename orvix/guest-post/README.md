@@ -1,6 +1,6 @@
 # Sampul guest post Orvix
 
-Sampul artikel yang tayang di blog orang lain, 1200×630. Tanpa logo Orvix karena halamannya milik blog tujuan.
+Sampul artikel yang tayang di blog orang lain, 1200×630 dirender 2× (2400×1260). Tanpa logo Orvix karena halamannya milik blog tujuan.
 
 | Berkas | Artikel | Gambar |
 |---|---|---|
@@ -10,5 +10,5 @@ Sampul artikel yang tayang di blog orang lain, 1200×630. Tanpa logo Orvix karen
 Font Plus Jakarta Sans disalin dari paket `@fontsource/plus-jakarta-sans` di `orvix-id`.
 
 ```bash
-node ../Omniflow-Skills/skills/promo-asset-render/scripts/render_html.mjs orvix/guest-post/banner_*.html --out output/orvix/guest-post
+node ../Omniflow-Skills/skills/promo-asset-render/scripts/render_html.mjs orvix/guest-post/banner_*.html --out output/orvix/guest-post --scale 2
 ```
