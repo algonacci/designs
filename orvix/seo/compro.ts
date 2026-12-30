@@ -24,6 +24,7 @@ const POST_DRAWINGS: Record<string, string> = {
   "ai-gateway-indonesia-atau-provider-langsung": "routes",
   "apa-itu-ai-gateway": "gate",
   "api-bmkg-gempa-dan-cuaca": "isobars",
+  "api-key-bocor": "leak",
   "api-hari-libur-nasional": "year",
   "api-wilayah-indonesia": "twocodes",
   "arti-nik-ktp": "fingerprint",
