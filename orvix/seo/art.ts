@@ -106,6 +106,11 @@ export const art: Record<string, () => string> = {
     return each(60, (i) => line(`M${246 + i * 12} 400V${n(396 - total[i])}`, i > p95 ? "#5fd3ee" : MID, 4.5)) + line(`M${252 + p95 * 12} 400V132`, "#fff", 3, 'stroke-dasharray="1 9"') + line("M230 410H970", DIM);
   },
   prompt: () => each(7, (i) => line(`M${330 + i * 54} 144L${444 + i * 54} ${Y}L${330 + i * 54} 380`, i === 6 ? LIT : MID, i === 6 ? 6 : 2.2, `stroke-opacity="${i === 6 ? 1 : n(0.25 + i * 0.13)}"`)) + line("M800 380H900", "#fff", 6),
+  // A key whose shaft breaks up into loose dots.
+  leak: () => {
+    const next = seeded(29);
+    return each(5, (i) => ring(330, Y, 36 + i * 15, i === 4 ? "#dbe7ff" : i % 2 ? DIM : MID, i === 4 ? 3.5 : 2)) + line(`M426 ${Y}H690M560 ${Y}V318M612 ${Y}V302M664 ${Y}V318`, LIT, 6) + each(70, (i) => { const t = i / 70, x = 706 + t * 330; return dot(x, Y + (next() - 0.5) * (12 + t * 230), n(5.5 - t * 3.5), i % 3 ? MID : "#8494ff"); });
+  },
   tokens: () => {
     const random = seeded(5);
     return each(6, (row) => { let x = 226, s = ""; while (x < 930) { const w = Math.min(30 + random() * 96, 974 - x), lit = random() < 0.16; s += box(x, 124 + row * 48, w, 36, 9, lit ? LIT : random() < 0.5 ? DIM : MID, lit ? 4 : 2.2); x += w + 12; } return s; });
