@@ -38,7 +38,7 @@ const titleSize = (title: string, lang: Lang) => {
 
 function illustration(scene: string): string {
   if (scene === "ruko") return '<img class="shop" src="../../img/omniflow/ruko.webp" alt="">';
-  if (/^(modules|tools)\/[a-z-]+$/.test(scene)) {
+  if (/^(modules|tools)\/[a-z0-9-]+$/.test(scene)) {
     return `<img class="module-art" src="../../img/omniflow/${scene}.webp" alt="">`;
   }
   const crop = SCENES[scene];

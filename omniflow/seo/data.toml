@@ -20,31 +20,31 @@ en = ["Built for your industry", ""]
 zh = ["为您的行业量身打造", ""]
 
 [integrations]
-scene = "truk"
+scene = "tools/integrasi"
 id = ["Integrasi", "Sambungkan aplikasi yang sudah dipakai tim Anda."]
 en = ["Integrations", "Connect the apps your team already uses."]
 zh = ["集成", "连接团队已在使用的应用。"]
 
 [blog]
-scene = "kantor"
+scene = "tools/blog"
 id = ["Blog Omniflow", "Panduan ERP, pengelolaan tim, dan teknologi bisnis."]
 en = ["Omniflow blog", "Practical guides on ERP, teams and business technology."]
 zh = ["Omniflow 博客", "ERP、团队管理和商业技术指南。"]
 
 [contact]
-scene = "pelanggan"
+scene = "tools/kontak"
 id = ["Hubungi tim kami", "Ceritakan kebutuhan tim Anda."]
 en = ["Talk to our team", "Tell us what your team needs."]
 zh = ["联系我们", "告诉我们团队的需求。"]
 
 [affiliate]
-scene = "truk"
+scene = "tools/afiliasi"
 id = ["Program afiliasi", "Dapatkan komisi dari setiap modul terjual."]
 en = ["Affiliate program", "Earn from every module sold."]
 zh = ["联盟计划", "每售出一个模块即可获得佣金。"]
 
 [consultation]
-scene = "kantor"
+scene = "tools/konsultasi"
 id = ["Konsultasi gratis", "Lihat sistem yang cocok untuk bisnis Anda."]
 en = ["Free consultation", "See which setup fits your business."]
 zh = ["免费咨询", "了解适合您业务的系统。"]
@@ -206,19 +206,19 @@ en = ["Vecta", "Chat history and CRM records together."]
 zh = ["Vecta", "聊天记录与 CRM 资料合二为一。"]
 
 [about]
-scene = "kasir"
+scene = "tools/tentang"
 id = ["Tentang Omniflow", "ERP modular. Pilih modul sesuai pekerjaan tim Anda."]
 en = ["About Omniflow", "A modular ERP. Choose the modules your team needs."]
 zh = ["关于 Omniflow", "模块化 ERP，按团队需要选择模块。"]
 
 [careers]
-scene = "kantor"
+scene = "tools/karier"
 id = ["Karier", "Info lowongan di Omniflow."]
 en = ["Careers", "Job openings at Omniflow."]
 zh = ["加入我们", "Omniflow 招聘信息。"]
 
 [support]
-scene = "pelanggan"
+scene = "tools/kontak"
 id = ["Bantuan", "Cara menghubungi tim Omniflow."]
 en = ["Support", "How to reach the Omniflow team."]
 zh = ["支持", "如何联系 Omniflow 团队。"]
@@ -246,12 +246,16 @@ scene = "tools/tools"
 id = ["Tools gratis untuk HR", "Kalkulator dan surat kerja, langsung di browser."]
 
 [tool-kalkulator-thr]
-scene = "kantor"
+scene = "tools/kalkulator-thr"
 id = ["Kalkulator THR", "THR penuh dan proporsional, lengkap dengan rumusnya."]
 
 [tool-kalkulator-pph-21]
-scene = "kantor"
+scene = "tools/kalkulator-pph-21"
 id = ["Kalkulator PPh 21", "Potongan bulanan tarif TER dan hitungan ulang Desember."]
+
+[tool-kalkulator-gaji-bersih]
+scene = "tools/kalkulator-gaji-bersih"
+id = ["Kalkulator gaji bersih", "Gaji setelah BPJS dan PPh 21."]
 
 [tool-kalkulator-lembur]
 scene = "tools/kalkulator-lembur"
@@ -270,43 +274,43 @@ scene = "tools/kalkulator-kompensasi-pkwt"
 id = ["Kompensasi PKWT", "Uang kompensasi per periode kontrak."]
 
 [tool-slip-gaji-online]
-scene = "kantor"
+scene = "tools/slip-gaji-online"
 id = ["Slip gaji online", "Pendapatan dan potongan dengan total otomatis."]
 
 [tool-surat-keterangan-kerja]
-scene = "kantor"
+scene = "tools/surat-serah-terima"
 id = ["Surat keterangan kerja", "Untuk karyawan aktif atau paklaring."]
 
 [tool-surat-pengunduran-diri]
-scene = "kantor"
+scene = "tools/surat-serah-terima"
 id = ["Surat resign", "Contoh surat formal dengan pratinjau langsung."]
 
 [tool-surat-perpanjangan-kontrak]
-scene = "kantor"
+scene = "tools/surat-kontrak"
 id = ["Surat kontrak kerja", "Perpanjangan, tidak diperpanjang, atau permohonan PKWT."]
 
 [tool-surat-peringatan]
-scene = "kantor"
+scene = "tools/surat-peringatan"
 id = ["Surat peringatan", "SP 1, SP 2, dan SP 3 dengan masa berlaku otomatis."]
 
 [tool-surat-phk]
-scene = "kantor"
+scene = "tools/surat-peringatan"
 id = ["Surat PHK", "Alasan, hak karyawan, dan jarak 14 hari kerja."]
 
 [tool-surat-penawaran-harga]
-scene = "kantor"
+scene = "tools/surat-penawaran-harga"
 id = ["Penawaran harga", "Barang, jumlah, harga, dan total otomatis."]
 
 [harga-accurate-online]
-scene = "kantor"
+scene = "tools/perbandingan-harga"
 id = ["Harga Accurate Online", "Paket dasar, add-on, dan contoh hitungan."]
 
 [harga-mekari-talenta]
-scene = "kantor"
+scene = "tools/perbandingan-harga"
 id = ["Harga Mekari Talenta", "Isi paket dan cara mendapat harganya."]
 
 [tool-tes-disc-online]
-scene = "kasir"
+scene = "tools/tes-disc-online"
 id = ["Tes DISC gratis", "Kenali gaya kerja Anda dari 24 soal."]
 
 [umk]
@@ -314,5 +318,5 @@ scene = "tools/umk"
 id = ["UMK dan UMP 2027", "Angka tiap kota dan provinsi, lengkap dengan sumbernya."]
 
 [tool-invoice]
-scene = "meja"
+scene = "tools/invoice"
 id = ["Invoice", "Hitung diskon dan pajak, lalu cetak tagihan."]
