@@ -38,7 +38,7 @@ const titleSize = (title: string, lang: Lang) => {
 
 function illustration(scene: string): string {
   if (scene === "ruko") return '<img class="shop" src="../../img/omniflow/ruko.webp" alt="">';
-  if (/^modules\/[a-z-]+$/.test(scene)) {
+  if (/^(modules|tools)\/[a-z-]+$/.test(scene)) {
     return `<img class="module-art" src="../../img/omniflow/${scene}.webp" alt="">`;
   }
   const crop = SCENES[scene];
@@ -74,10 +74,10 @@ function render(lang: Lang, scene: string, [title, description]: Copy): string {
   return document(lang, title, fonts, scene === "ruko" ? "wide" : "", [illustration(scene), LOGO, text].join("\n"));
 }
 
-function renderWage(name: string, amount: string, increase?: string): string {
-  const size = Math.min(104, Math.floor(1180 / amount.length));
+function renderWage(art: string, name: string, amount: string, increase?: string): string {
+  const size = Math.min(96, Math.floor(1090 / amount.length));
   const text = `<div class="text"><h1>${name}</h1><b style="font-size:${size}px">${amount}</b><p>per bulan${increase ? `, naik ${increase} dari 2026` : ""}</p></div>`;
-  return document("id", name, "Manrope:wght@500;600;700", "wage", [illustration("meja"), LOGO, text].join("\n"));
+  return document("id", name, "Manrope:wght@500;600;700", "wage", [illustration(`tools/${art}`), LOGO, text].join("\n"));
 }
 
 const write = (name: string, html: string) => writeFileSync(join(SCRIPT_DIR, `banner_${name}.html`), html, "utf8");
@@ -94,10 +94,11 @@ for (const [key, page] of Object.entries(pages)) {
 }
 
 const { UMK_REGION_PAGES, UMK_DATASET, buildRegionView } = await import(join(siteDir("Omniflow-id"), "src/lib/tools/umk.ts"));
+const { getRegionArt } = await import(join(siteDir("Omniflow-id"), "src/lib/tools/umk-art.ts"));
 for (const region of UMK_REGION_PAGES) {
   const { display2027, kenaikan } = buildRegionView(UMK_DATASET, region);
   if (display2027?.kind !== "nominal") throw new Error(`No 2027 amount for ${region.slug}`);
-  write(`umk-${region.slug}-id`, renderWage(`${region.jenis} ${region.label} 2027`, display2027.label, kenaikan?.persen));
+  write(`umk-${region.slug}-id`, renderWage(getRegionArt(region), `${region.jenis} ${region.label} 2027`, display2027.label, kenaikan?.persen));
   count++;
 }
 console.log(`Done! ${count} HTML files written to ${SCRIPT_DIR}`);
