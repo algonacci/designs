@@ -254,19 +254,19 @@ scene = "kantor"
 id = ["Kalkulator PPh 21", "Potongan bulanan tarif TER dan hitungan ulang Desember."]
 
 [tool-kalkulator-lembur]
-scene = "mesin"
+scene = "tools/kalkulator-lembur"
 id = ["Kalkulator lembur", "Upah lembur hari kerja, hari istirahat, dan libur resmi."]
 
 [tool-kalkulator-cuti]
-scene = "kantor"
+scene = "tools/kalkulator-cuti"
 id = ["Kalkulator cuti", "Sisa cuti tahunan, istirahat panjang, dan cuti melahirkan."]
 
 [tool-kalkulator-pesangon]
-scene = "gudang"
+scene = "tools/kalkulator-pesangon"
 id = ["Kalkulator pesangon", "Pesangon, penghargaan masa kerja, dan uang pisah."]
 
 [tool-kalkulator-kompensasi-pkwt]
-scene = "gudang"
+scene = "tools/kalkulator-kompensasi-pkwt"
 id = ["Kompensasi PKWT", "Uang kompensasi per periode kontrak."]
 
 [tool-slip-gaji-online]
