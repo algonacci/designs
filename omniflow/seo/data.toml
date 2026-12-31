@@ -242,7 +242,7 @@ en = ["Cookies", "Which analytics cookies we use and how to opt out."]
 zh = ["Cookie", "我们使用的分析 Cookie 及退出方法。"]
 
 [tools]
-scene = "kantor"
+scene = "tools/tools"
 id = ["Tools gratis untuk HR", "Kalkulator dan surat kerja, langsung di browser."]
 
 [tool-kalkulator-thr]
@@ -310,7 +310,7 @@ scene = "kasir"
 id = ["Tes DISC gratis", "Kenali gaya kerja Anda dari 24 soal."]
 
 [umk]
-scene = "fasad"
+scene = "tools/umk"
 id = ["UMK dan UMP 2027", "Angka tiap kota dan provinsi, lengkap dengan sumbernya."]
 
 [tool-invoice]
