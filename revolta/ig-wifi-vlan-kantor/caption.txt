@@ -1,0 +1,13 @@
+Indikator Wi-Fi penuh cuma menunjukkan laptop dekat dengan access point. Panggilan video tetap bisa putus kalau jalurnya padat atau ada gangguan di perangkat lain.
+
+Saat rapat berikutnya bermasalah, lakukan tes ini di jam yang sama:
+• Hanya satu ruangan yang putus: mulai dari access point ruangan itu dan jumlah perangkat yang tersambung.
+• Semua ruangan putus, termasuk komputer berkabel: periksa switch, router, lalu koneksi internet.
+
+Setelah stabil, pisahkan jaringan tamu dari karyawan dengan VLAN dan SSID sendiri. Lengkapi dengan aturan firewall, karena VLAN saja belum membatasi akses antarjaringan.
+
+Kalau butuh tim yang datang memeriksa, lihat revolta.id/services/managed-network lewat tautan di bio. Konsultasi awal gratis lewat WhatsApp 0821 2560 9413 (dijawab tim Algo Network, grup induk Revolta).
+
+Foto: Sable Flow dan Jordan Harrison / Unsplash
+
+#WiFiKantor #JaringanKantor #VLAN #ManagedIT #Revolta

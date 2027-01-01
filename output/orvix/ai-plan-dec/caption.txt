@@ -1,0 +1,22 @@
+Orvix AI Plan kini punya 16 pilihan model, naik dari 11. Mau coba Muse Ember 1.1 dari Meta atau HY4 Flash dari Tencent dulu?
+
+Coba kirim potongan kode yang sama ke keduanya. Minta tiap model mencari satu bug dan menulis tes untuk membuktikannya. Jalankan kedua tes itu dan bandingkan hasilnya.
+
+Lima model yang masuk pada 15 Desember
+• muse-ember-1.1
+• hy4-flash
+• subq-savant-1.4:free
+• beam-1.0:free
+• iceman:free
+
+Untuk Beam dan Iceman, pakai data contoh. Penyedia bisa menggunakan prompt untuk melatih model. Hindari kode privat, kunci API, dan data pelanggan.
+
+Sudah pakai DeepSeek V4.1 Flash? Versi 1214 tetap memakai ID deepseek-v4.1-flash.
+
+Di luar AI Plan, Orvix AI Gateway juga menyediakan Amazon Ergo 1.0 untuk teks dan Qwen4 35B A3B Uncensored untuk teks dan gambar.
+
+Rp100.000 untuk 30 hari, dengan kuota hingga 20 juta token terhitung per hari. Kuota direset pukul 00.00 WIB. Bobot token berbeda menurut model. Batas pemakaian wajar berlaku dan daftar model bisa berubah.
+
+Aktifkan dengan QRIS di orvix.id/ai-plan
+
+#Orvix #OrvixAIPlan #DeepSeek #AIIndonesia #DeveloperIndonesia

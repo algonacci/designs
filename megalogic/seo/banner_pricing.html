@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Megalogic: biaya konsultasi website dan aplikasi</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:Inter,sans-serif;background:#fff;color:#080d0b}
+svg{position:absolute;inset:0}
+.logo{position:absolute;left:58px;top:56px;height:66px}
+h1{position:absolute;left:72px;bottom:72px;font-size:54px;line-height:1.14;font-weight:700;letter-spacing:-.035em}
+</style>
+</head>
+<body>
+<svg id="layers" data-y="382" width="1200" height="630" fill="none" stroke="#080d0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></svg>
+<img class="logo" src="../../img/megalogic/megalogic-horizontal.svg" alt="Megalogic">
+<h1>Biaya konsultasi<br>website dan<br>aplikasi</h1>
+<script src="iso.js"></script>
+<script>
+// Chat, video call, project: each step adds layers.
+const S = 150, STEP = 44;
+const stack = (v, layers, top) => {
+  let s = "";
+  for (let k = 0; k < layers; k++) s += plate(-S / 2, v, S, S, 18, k * STEP, k === layers - 1 ? top : "#fff");
+  return [s, (layers - 1) * STEP];
+};
+let art = "";
+const [project, pz] = stack(-220, 4, "#fff");
+art += project + `<path d="${round(-50, -195, 100, 100, 10, pz)}"/>` + line(-50, -169, 50, -169, pz) + line(-18, -169, -18, -95, pz) + line(0, -146, 32, -146, pz) + line(0, -122, 32, -122, pz);
+const [video, vz] = stack(-45, 3, "#2fffb3");
+art += video + `<path d="${round(-54, -4, 74, 68, 12, vz)}" fill="#fff"/><path d="M${at(20, 20, vz)}L${at(52, 4, vz)}L${at(52, 56, vz)}L${at(20, 40, vz)}Z" fill="#fff"/>`;
+const [chat, cz] = stack(130, 1, "#fff");
+art += chat + `<path d="M${at(-38, 160, cz)}L${at(38, 160, cz)}Q${at(52, 160, cz)} ${at(52, 174, cz)}L${at(52, 218, cz)}Q${at(52, 232, cz)} ${at(38, 232, cz)}L${at(-8, 232, cz)}L${at(-30, 256, cz)}L${at(-30, 232, cz)}L${at(-38, 232, cz)}Q${at(-52, 232, cz)} ${at(-52, 218, cz)}L${at(-52, 174, cz)}Q${at(-52, 160, cz)} ${at(-38, 160, cz)}Z"/>` + line(-26, 184, 26, 184, cz) + line(-26, 206, 8, 206, cz);
+document.getElementById("layers").innerHTML = art;
+</script>
+</body>
+</html>

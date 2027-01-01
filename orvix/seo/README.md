@@ -1,18 +1,21 @@
 # Orvix.id OG Banner Generator
 
 Branded Open Graph (`og:image`) banners for every route on orvix.id.
-12 banners, 1200×630, ~28 KB WebP each.
+1200×630, ~28 KB WebP each.
 
 Same pipeline as `designs/omniflow/seo`, retuned for the Orvix brand.
 
-> **orvix.id compro banners are no longer made here.** The compro renders its own
-> from `orvix-id/scripts/generate-og.mjs` (27 banners, blog included). Running
-> `convert.ts` without `--platform` or `--docs` would overwrite them with the stale
-> entries below, so don't. Only `banner_platform` and `banner_docs` ship from here.
+Two sources live here:
+
+- `compro.ts` makes every orvix.id banner. Page copy is in the file; service
+  descriptions and blog posts are read from the `orvix-id` checkout.
+- `data.toml` + `generate.ts` make `banner_platform` and `banner_docs`.
 
 ```
 designs/orvix/seo/
-├── data.toml       ← single source of truth, edit this
+├── compro.ts       ← orvix.id banners → banner_*.html in this dir
+├── art.ts          ← one line drawing per orvix.id banner
+├── data.toml       ← platform and docs banners
 ├── generate.ts     ← data.toml → banner_*.html in this dir
 ├── render.ts       ← 1 Playwright browser → screenshots every HTML to PNG
 ├── convert.ts      ← PNG → WebP in orvix-id/public/og/, plus og.jpg default
@@ -24,15 +27,15 @@ designs/orvix/seo/
 
 ```bash
 cd designs
-bun run orvix/seo/generate.ts && bun run orvix/seo/render.ts && bun run orvix/seo/convert.ts
+bun run orvix/seo/compro.ts && bun run orvix/seo/render.ts && bun run orvix/seo/convert.ts
 ```
 
 `render.ts` and `convert.ts` skip files that already exist. Pass `--force` to
-both after editing `data.toml`, otherwise you will keep shipping the old images:
+both after editing a source, otherwise you will keep shipping the old images:
 
 ```bash
 cd designs
-bun run orvix/seo/generate.ts && bun run orvix/seo/render.ts --force && bun run orvix/seo/convert.ts --force
+bun run orvix/seo/compro.ts && bun run orvix/seo/render.ts --force && bun run orvix/seo/convert.ts --force
 ```
 
 Requires `playwright` (with chromium installed) and `sharp`, both in
@@ -45,42 +48,19 @@ Requires `playwright` (with chromium installed) and `sharp`, both in
 | `designs/output/orvix/seo/banner_*.png` | intermediate, 1200×630 PNG |
 | `orvix-id/public/og/banner_*.webp` | per-route banners, quality 88 |
 | `orvix-id/public/og.jpg` | site-wide default, built from `banner_home` |
+| `orvix-id/public/og-en.jpg` | default for `/en`, built from `banner_home_en` |
 
 The default is JPEG on purpose — it is the fallback every scraper hits, and a
 few still handle WebP badly. Per-route banners can safely be WebP.
 
-## Banners → routes
-
-| Key | Route |
-|---|---|
-| `home` | `/` |
-| `services` | `/services` |
-| `about` | `/about` |
-| `contact` | `/contact` |
-| `service-managed-cloud` | `/services/managed-cloud` |
-| `service-cloud-migration` | `/services/cloud-migration` |
-| `service-managed-hosting` | `/services/managed-hosting` |
-| `service-devops-cicd` | `/services/devops-cicd` |
-| `service-backup-disaster-recovery` | `/services/backup-disaster-recovery` |
-| `service-monitoring-security` | `/services/monitoring-security` |
-| `service-private-hybrid-cloud` | `/services/private-hybrid-cloud` |
-| `service-ai-saas-infrastructure` | `/services/ai-saas-infrastructure` |
-
-Service keys map 1:1 to the `slug` values in
-`orvix-id/src/data/siteContent.tsx`. Adding a service there means adding a
-`[banners.service-{slug}]` entry here.
-
-**Not yet wired.** `orvix-id/index.html` still points at the single `/og.jpg`
-for every page. Serving the per-route banners needs `og:image` set from Helmet
-in each page component — deliberately left for the SEO pass.
-
 ## Adding a route
 
-1. Add a `[banners.KEY]` section to `data.toml`.
-2. Regenerate with `--force` (see Quick start).
-3. Point the route's `og:image` at `/og/banner_KEY.webp`.
+- **Blog article**: draw it in `art.ts` and map the slug in `POST_DRAWINGS` (`compro.ts`). Without a mapping it gets the generic book.
+- **Page or service**: draw it in `art.ts`, add a row to `banners` in `compro.ts`, then point the
+  route's `og:image` at `/og/banner_KEY.webp`. A fourth value is the English headline and also
+  writes `banner_KEY_en`.
 
-## Design notes
+## Design notes (platform and docs)
 
 - **Canvas**: 1200×630, `linear-gradient(135deg,#070b14,#0b0e19,#121a2e)` with a
   56 px grid overlay masked out toward the bottom, plus two radial accent glows.

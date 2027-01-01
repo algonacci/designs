@@ -1,0 +1,14 @@
+Klik iklan Shopee ramai, saldo habis, tapi uangnya nggak kelihatan? Sebelum tambah saldo, ambil satu produk dan hitung 4 angka ini:
+
+1. Konversi: pesanan ÷ klik.
+2. Biaya iklan per pesanan: total biaya iklan ÷ pesanan dari iklan.
+3. Sisa per pesanan sebelum iklan: harga jual − modal − biaya platform, kemasan, dan promo.
+4. ROAS impas: harga jual ÷ sisa sebelum iklan.
+
+Di contoh slide 4, produk Rp100.000 menyisakan Rp25.000 sebelum iklan. Iklannya Rp30.000 per pesanan, jadi tiap pesanan rugi Rp5.000 walaupun ROAS-nya 3,3. Semua angka di slide cuma contoh hitungan, ganti dengan data toko lo.
+
+Mau dibantu cek iklan lama dan atur ulang? Lihat layanan Optimasi Marketplace di bizzagi.com/services, tautannya ada di bio. Setup dan optimasi iklan mulai Rp1.500.000, saldo iklan lo bayar langsung ke Shopee.
+
+WhatsApp Bizzagi: 0812 9985 1190
+
+#IklanShopee #SellerShopee #ROAS #JualanOnline #Bizzagi

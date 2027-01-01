@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IRONLINE OG — defense</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px;
+    height: 630px;
+    background: #090B0E;
+    background-image:
+      radial-gradient(circle at 86% 24%, rgba(15, 31, 56, 0.85) 0%, rgba(9, 11, 14, 0) 60%),
+      linear-gradient(to right, rgba(38, 45, 56, 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 45, 56, 0.28) 1px, transparent 1px);
+    background-size: 100% 100%, 60px 60px, 60px 60px;
+    color: #E6EAF0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    padding: 68px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #262D38;
+  }
+  .accent-rail {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00A3FF 0%, rgba(0, 163, 255, 0.15) 60%, transparent 100%);
+  }
+  .corner-mark {
+    position: absolute;
+    right: 76px;
+    top: 58px;
+    width: 310px;
+    height: 310px;
+    opacity: 0.11;
+    pointer-events: none;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+  }
+  .logo svg {
+    height: 64px;
+    width: auto;
+    display: block;
+    margin-left: -14px;
+  }
+  .badge {
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    color: #94A0B2;
+    border: 1px solid #262D38;
+    background: #13171D;
+    padding: 8px 14px;
+    text-transform: uppercase;
+  }
+  .content {
+    z-index: 1;
+    max-width: 960px;
+  }
+  .eyebrow {
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    letter-spacing: 0.15em;
+    color: #00A3FF;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 28px;
+    height: 2px;
+    background: #00A3FF;
+  }
+  h1 {
+    font-size: 58px;
+    line-height: 1.09;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #E6EAF0;
+  }
+  .subtitle {
+    font-size: 21px;
+    line-height: 1.48;
+    color: #94A0B2;
+    max-width: 820px;
+  }
+  .footer {
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid #262D38;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: #94A0B2;
+  }
+  .footer-right {
+    color: #E6EAF0;
+  }
+</style>
+</head>
+<body>
+  <div class="accent-rail"></div>
+  <div class="corner-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" fill="none"/>
+  <path d="M20.32 52.56L20.32 34.88L36.96 18.24L91.04 18.24L107.68 34.88L107.68 52.56L97.28 52.56L97.28 39.14L86.78 28.64L41.22 28.64L30.72 39.14L30.72 52.56Z" fill="#E6EAF0"/>
+  <path d="M36.96 52.56L36.96 41.74L43.82 34.88L84.18 34.88L91.04 41.74L91.04 52.56L84.28 52.56L84.28 44.55L81.37 41.64L46.63 41.64L43.72 44.55L43.72 52.56Z" fill="#94A0B2"/>
+  <path d="M59.84 46.84L68.16 46.84L68.16 52.56L59.84 52.56Z" fill="#E6EAF0"/>
+  <path d="M17.2 64L21.36 59.84L106.64 59.84L110.8 64L106.64 68.16L21.36 68.16Z" fill="#00A3FF"/>
+  <path d="M48.4 64L52.56 58.28L75.44 58.28L79.6 64L75.44 69.72L52.56 69.72Z" fill="#38BCFF"/>
+  <path d="M20.32 75.44L35.03 75.44L58.95 99.36L69.05 99.36L92.97 75.44L107.68 75.44L73.36 109.76L54.64 109.76Z" fill="#E6EAF0"/>
+  <path d="M43.86 75.44L53.41 75.44L64 86.03L74.59 75.44L84.14 75.44L66.46 93.12L61.54 93.12Z" fill="#94A0B2"/>
+</svg>
+</div>
+  <div class="top">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423.86 112" fill="none">
+  <path d="M30.08 47.64L30.08 34.72L42.24 22.56L81.76 22.56L93.92 34.72L93.92 47.64L86.32 47.64L86.32 37.84L78.64 30.16L45.36 30.16L37.68 37.84L37.68 47.64Z" fill="#E6EAF0"/>
+  <path d="M42.24 47.64L42.24 39.74L47.26 34.72L76.74 34.72L81.76 39.74L81.76 47.64L76.82 47.64L76.82 41.79L74.69 39.66L49.31 39.66L47.18 41.79L47.18 47.64Z" fill="#94A0B2"/>
+  <path d="M58.96 43.46L65.04 43.46L65.04 47.64L58.96 47.64Z" fill="#E6EAF0"/>
+  <path d="M27.8 56L30.84 52.96L93.16 52.96L96.2 56L93.16 59.04L30.84 59.04Z" fill="#00A3FF"/>
+  <path d="M50.6 56L53.64 51.82L70.36 51.82L73.4 56L70.36 60.18L53.64 60.18Z" fill="#38BCFF"/>
+  <path d="M30.08 64.36L40.83 64.36L58.31 81.84L65.69 81.84L83.17 64.36L93.92 64.36L68.84 89.44L55.16 89.44Z" fill="#E6EAF0"/>
+  <path d="M47.28 64.36L54.26 64.36L62 72.1L69.74 64.36L76.72 64.36L63.8 77.28L60.2 77.28Z" fill="#94A0B2"/>
+  <path d="M120 76V36H127.2V76Z" fill="#E6EAF0"/>
+  <path d="M141.54 76V36H158.76Q162.53 36 165.33 37.31Q168.14 38.62 169.69 41.02Q171.24 43.41 171.24 46.68V47.36Q171.24 51 169.5 53.23Q167.77 55.47 165.24 56.47V57.47Q167.5 57.58 168.77 59.01Q170.04 60.45 170.04 62.87V76H162.84V63.9Q162.84 62.48 162.1 61.62Q161.36 60.75 159.67 60.75H148.75V76ZM148.75 54.2H158Q160.84 54.2 162.44 52.69Q164.03 51.18 164.03 48.65V48.1Q164.03 45.57 162.47 44.06Q160.91 42.55 158 42.55H148.75Z" fill="#E6EAF0"/>
+  <path d="M198.62 76.8Q191.12 76.8 186.69 72.66Q182.26 68.51 182.26 60.78V51.22Q182.26 43.49 186.69 39.34Q191.12 35.2 198.62 35.2Q206.12 35.2 210.55 39.34Q214.98 43.49 214.98 51.22V60.78Q214.98 68.51 210.55 72.66Q206.12 76.8 198.62 76.8ZM198.62 70.36Q202.97 70.36 205.37 67.82Q207.78 65.28 207.78 60.99V51.01Q207.78 46.72 205.37 44.18Q202.97 41.64 198.62 41.64Q194.33 41.64 191.89 44.18Q189.46 46.72 189.46 51.01V60.99Q189.46 65.28 191.89 67.82Q194.33 70.36 198.62 70.36Z" fill="#E6EAF0"/>
+  <path d="M227.66 76V36H241.38L250.06 71.12H251.06V36H258.16V76H244.43L235.75 40.88H234.76V76Z" fill="#E6EAF0"/>
+  <path d="M272.57 76V36H279.77V69.45H298.3V76Z" fill="#E6EAF0"/>
+  <path d="M307.37 76V36H314.57V76Z" fill="#E6EAF0"/>
+  <path d="M329.14 76V36H342.87L351.54 71.12H352.54V36H359.64V76H345.92L337.24 40.88H336.24V76Z" fill="#E6EAF0"/>
+  <path d="M373.94 76V36H399.52V42.55H381.15V52.56H397.92V59.11H381.15V69.45H399.86V76Z" fill="#E6EAF0"/>
+</svg>
+</div>
+    <div class="badge">02 / SPEC</div>
+  </div>
+  <div class="content">
+    <div class="eyebrow">02 / IRONLINE DEFENSE</div>
+    <h1>Detect threats early.<br>Contain under pressure.</h1>
+    <p class="subtitle">Analyst-led SOC/MDR monitoring, detection engineering, incident response playbooks, and digital forensics.</p>
+  </div>
+  <div class="footer">
+    <span>NIST CSF 2.0 · SP 800-61 · MITRE ATT&CK</span>
+    <span class="footer-right">IRONLINE.ID/DEFENSE</span>
+  </div>
+</body>
+</html>

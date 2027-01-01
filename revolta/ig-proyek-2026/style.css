@@ -1,0 +1,20 @@
+@font-face{font-family:Jakarta;src:url(assets/jakarta.woff2);font-weight:200 800}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+body{width:1080px;font-family:Jakarta;color:#f4f8fc;background:#070a11}
+section{position:relative;width:1080px;height:1350px;overflow:hidden;padding:76px 76px 70px;display:flex;flex-direction:column;background:#070a11}
+section>*{position:relative}
+.foto{position:absolute;left:0;top:0;width:1080px;height:960px;object-fit:cover;filter:saturate(.86) contrast(1.04)}
+i{position:absolute;inset:0;background:linear-gradient(180deg,#070a11d9 0,#070a1180 11%,#070a1100 24%,#070a1100 44%,#070a11b3 60%,#070a11 70.5%)}
+.kabel{position:absolute;left:0;top:0;width:1080px;height:1350px}
+header{display:flex;justify-content:space-between;align-items:center;height:74px;margin-bottom:auto}
+header img{height:74px;margin-left:-6px}
+header span{font-weight:600;font-size:29px;color:#e3ebf5}
+h1{font-size:112px;line-height:1.03;letter-spacing:-.045em;word-spacing:.06em;font-weight:800}
+h2{font-size:78px;line-height:1.08;letter-spacing:-.04em;word-spacing:.06em;font-weight:800}
+h1 b,h2 b,.angka b{color:#22d3ee;font-weight:800}
+p{margin-top:26px;font-size:36px;line-height:1.42;word-spacing:.05em;color:#c3cfde;text-wrap:pretty}
+.angka{display:flex;align-items:center;gap:34px}
+.angka b{font-size:218px;line-height:.82;letter-spacing:-.06em}
+.angka strong{font-size:52px;line-height:1.14;letter-spacing:-.03em;word-spacing:.05em}
+.tutup{background:radial-gradient(900px 700px at 60% 34%,#12304a 0,transparent 72%),#070a11}
+.url{align-self:flex-start;margin-top:34px;font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1;color:#070a11;background:#22d3ee;padding:21px 30px 25px}

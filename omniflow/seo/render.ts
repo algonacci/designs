@@ -1,25 +1,48 @@
-// Batch renderer: opens 1 Playwright browser, renders all HTMLs in seo/ dir to PNG
-// Usage: cd designs && bun run omniflow/seo/render.ts
+// Batch renderer: one Playwright Chromium browser screenshots every banner_*.html
+// into designs/output/omniflow/seo/banner_*.webp (1200x630). WebP, because the
+// same set as PNG is over 100 MB.
+//
+// Usage: cd designs && bun run omniflow/seo/render.ts [--force]
 
 import { chromium, type Browser, type Page } from "playwright";
-import { readdirSync, existsSync, mkdirSync, statSync } from "node:fs";
-import { join, dirname, basename } from "node:path";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import sharp from "sharp";
 
-const SCRIPT_DIR = dirname(new URL(import.meta.url).pathname);
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const OUTPUT_DIR = join(SCRIPT_DIR, "..", "..", "output", "omniflow", "seo");
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const CONCURRENCY = 4;
+const FORCE = process.argv.includes("--force");
+
+async function launchBrowser(): Promise<Browser> {
+  try {
+    return await chromium.launch({ headless: true });
+  } catch {
+    // Fallback to system Edge/Chrome on Windows if bundled Playwright Chromium is absent
+    for (const channel of ["msedge", "chrome"] as const) {
+      try {
+        console.log(`Falling back to system browser channel: ${channel}`);
+        return await chromium.launch({ headless: true, channel });
+      } catch {
+        // try next
+      }
+    }
+    throw new Error("No Chromium/Edge/Chrome browser found. Run: bun run install-browsers");
+  }
+}
 
 async function renderOne(page: Page, htmlPath: string, outputPath: string): Promise<void> {
-  const fileUrl = "file://" + htmlPath.replace(/\\/g, "/");
-  await page.goto(fileUrl, { waitUntil: "networkidle", timeout: 15000 });
-  await page.screenshot({
-    path: outputPath,
-    type: "png",
-    fullPage: false,
+  await page.goto(pathToFileURL(htmlPath).href, {
+    waitUntil: "networkidle",
+    timeout: 25000,
   });
+  await page.evaluate(() => document.fonts.ready);
+  const png = await page.screenshot({ type: "png", fullPage: false });
+  await sharp(png).webp({ quality: 84 }).toFile(outputPath);
   console.log("  OK " + basename(outputPath));
 }
 
@@ -30,57 +53,44 @@ async function main() {
     .sort();
 
   if (htmlFiles.length === 0) {
-    console.log("No banner HTML files found in " + SCRIPT_DIR);
+    console.log("No banner HTML files in " + SCRIPT_DIR + ": run generate.ts first.");
     process.exit(1);
   }
 
-  if (!existsSync(OUTPUT_DIR)) {
-    mkdirSync(OUTPUT_DIR, { recursive: true });
-  }
+  if (!existsSync(OUTPUT_DIR)) mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  const work: { htmlPath: string; outputPath: string }[] = htmlFiles.map((f) => ({
+  const work = htmlFiles.map((f) => ({
     htmlPath: f,
-    outputPath: join(OUTPUT_DIR, basename(f).replace(/\.html$/, ".png")),
+    outputPath: join(OUTPUT_DIR, basename(f).replace(/\.html$/, ".webp")),
   }));
 
-  // Skip already-rendered files
-  const pending = work.filter((w) => !existsSync(w.outputPath));
+  const pending = FORCE ? work : work.filter((w) => !existsSync(w.outputPath));
   const skipped = work.length - pending.length;
-  console.log(
-    "Rendering " + pending.length + " banners (" + skipped + " already done) [" + WIDTH + "x" + HEIGHT + "]...\n"
-  );
-
+  console.log(`Rendering ${pending.length} banners (${skipped} already done) [${WIDTH}x${HEIGHT}]...\n`);
   if (pending.length === 0) {
     console.log("All done!");
     return;
   }
 
-  const browser: Browser = await chromium.launch();
+  const browser = await launchBrowser();
   const context = await browser.newContext({
     viewport: { width: WIDTH, height: HEIGHT },
     deviceScaleFactor: 1,
   });
 
-  // Render in concurrent batches
-  for (let i = 0; i < pending.length; i += CONCURRENCY) {
-    const batch = pending.slice(i, i + CONCURRENCY);
-    const pages: Page[] = [];
-    for (const w of batch) {
-      const page = await context.newPage();
-      pages.push(page);
+  try {
+    for (let i = 0; i < pending.length; i += CONCURRENCY) {
+      const batch = pending.slice(i, i + CONCURRENCY);
+      const pages = await Promise.all(batch.map(() => context.newPage()));
+      await Promise.all(batch.map((w, idx) => renderOne(pages[idx], w.htmlPath, w.outputPath)));
+      await Promise.all(pages.map((p) => p.close()));
     }
-    await Promise.all(
-      batch.map((w, idx) => renderOne(pages[idx], w.htmlPath, w.outputPath))
-    );
-    for (const page of pages) {
-      await page.close();
-    }
+  } finally {
+    await context.close();
+    await browser.close();
   }
 
-  await context.close();
-  await browser.close();
-
-  console.log("\nDone! " + pending.length + " banners rendered to " + OUTPUT_DIR);
+  console.log(`\nDone! ${pending.length} banners rendered to ${OUTPUT_DIR}`);
 }
 
 main().catch((err) => {

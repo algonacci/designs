@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<title>Algo Network · 7 tim spesialis</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<script>
+  const units = [
+    { file: "braincore", name: "Braincore", w: 372, head: "Konsultasi dan pengembangan AI", text: "Model machine learning, computer vision, dan perangkat IoT untuk bisnis dan tim riset.", web: "braincore.id", short: "AI dan IoT", s: 214 },
+    { file: "orvix", name: "Orvix", w: 420, head: "Satu API key untuk banyak model AI", text: "AI Gateway untuk developer, ditambah API data wilayah, sekolah, dan hari libur Indonesia.", web: "orvix.id", short: "AI Gateway", s: 186 },
+    { file: "omniflow", name: "Omniflow", w: 356, head: "ERP modular untuk operasional harian", text: "Penjualan, persediaan, pembelian, akuntansi, kasir, dan HRIS dalam satu sistem.", web: "omniflow.id", short: "ERP dan HRIS", s: 206 },
+    { file: "bizzagi", name: "Bizzagi", w: 340, head: "Pemasaran digital dan website", text: "Konten media sosial, iklan, SEO, desain, sampai pembuatan situs web.", web: "bizzagi.com", short: "Pemasaran digital", s: 206 },
+    { file: "megalogic", name: "Megalogic", w: 366, head: "Aplikasi web dan mobile sesuai kebutuhan", text: "Dari landing page sampai aplikasi yang tersambung ke CRM dan CMS perusahaan.", web: "megalogic.id", short: "Aplikasi web dan mobile", s: 226 },
+    { file: "revolta", name: "Revolta", w: 344, head: "Operasional IT kantor sehari-hari", text: "Jaringan, VPN antarkantor, server, helpdesk, pemantauan, dan pencadangan data.", web: "revolta.id", short: "Managed IT", s: 214 },
+    { file: "ironline", name: "Ironline", w: 350, head: "Keamanan siber dan uji penetrasi", text: "Pentest aplikasi, API, dan jaringan, pemantauan ancaman, serta kesiapan ISO/IEC 27001 dan UU PDP.", web: "ironline.id", short: "Keamanan siber", s: 218 },
+  ];
+  const N = units.length;
+  const orbit = (n, X, Y, R) => {
+    const tilt = 0.16 + (0.68 * ((n * 3) % N)) / (N - 1), turn = (n * Math.PI) / N + 0.35;
+    const u = [Math.cos(turn), Math.sin(turn)], w = [-Math.sin(turn) * tilt, Math.cos(turn) * tilt];
+    const at = (a) => [X + (u[0] * Math.cos(a) + w[0] * Math.sin(a)) * R, Y + (u[1] * Math.cos(a) + w[1] * Math.sin(a)) * R];
+    const half = (from) => `M${Array.from({ length: 73 }, (_, k) => at(from + (k * Math.PI) / 72).map((v) => v.toFixed(1)).join(" ")).join("L")}`;
+    return { front: half(0), back: half(Math.PI), at };
+  };
+  const path = (d, width, opacity, color = "#fff") => `<path d="${d}" stroke="${color}" stroke-width="${width}" stroke-opacity="${opacity}"/>`;
+  const globe = (h, X, Y, R, lit) => {
+    const all = units.map((_, n) => orbit(n, X, Y, R));
+    const clear = ([x, y]) => Math.abs(x - X) > 310 || Math.abs(y - Y) > 165;
+    const node = (n, r, color) => { let a = 0.55 + n * 0.33; if (lit !== null) while (!clear(all[n].at(a))) a += 0.1; const [x, y] = all[n].at(a); return `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="none"/>`; };
+    return `<svg class="globe" viewBox="0 0 1080 ${h}"><circle cx="${X}" cy="${Y}" r="${R}" stroke-width="2" stroke-opacity=".5"/>` +
+      all.map((o, n) => (n === lit ? "" : path(o.back, 2, 0.2) + path(o.front, 2.5, lit === null ? 0.85 : 0.42))).join("") +
+      (lit === null ? units.map((_, n) => node(n, 13, "#ff6431")).join("")
+        : path(all[lit].back, 4, 0.5, "#ff6431") + path(all[lit].front, 10, 1, "#ff6431") + `<ellipse cx="${X}" cy="${Y}" rx="278" ry="126" fill="#030712" stroke="none"/>` + node(lit, 19, "#fff")) + "</svg>";
+  };
+  const algo = `<img class="algo" src="assets/algo-network-horizontal-white.svg" alt="Algo Network Indonesia">`;
+  document.body.innerHTML =
+    `<section data-out="01">${globe(1350, 700, 560, 500, null)}<div style="position:absolute;inset:0;background:linear-gradient(180deg,#030712cc 0,transparent 20%,transparent 52%,#030712e6 72%,#030712 84%)"></div>${algo}
+      <div class="copy"><h1>1 grup teknologi Indonesia, <b>7 tim spesialis</b></h1><p style="margin-top:30px;font-size:39px">Kenalan dengan tim yang mengerjakan AI, ERP, aplikasi, jaringan, keamanan, dan pemasaran.</p></div></section>` +
+    units.map((u, n) => `<section data-out="0${n + 2}">${globe(1350, 540, 490, 345, n)}${algo}
+      <img class="unit" style="width:${u.w}px;top:490px" src="assets/${u.file}.svg" alt="${u.name}">
+      <div class="copy"><h2>${u.head}</h2><p>${u.text}</p><div class="web">${u.web}</div></div></section>`).join("") +
+    `<section data-out="story" class="story">${algo}<h1>1 grup, <b>7 tim spesialis</b></h1>
+      <div class="daftar">${units.map((u) => `<div><img style="width:${u.s}px" src="assets/${u.file}.svg" alt="${u.name}"><span>${u.short}</span></div>`).join("")}</div>
+      <div class="copy" style="bottom:270px"><p>Lihat profil tiap tim di algonetwork.id, tautannya ada di bio @algonetwork.</p></div></section>`;
+</script>
+</body>
+</html>

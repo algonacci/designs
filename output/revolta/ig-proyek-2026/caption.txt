@@ -1,0 +1,15 @@
+Dua jaringan yang kami kerjakan di 2026: satu kantor, satu konferensi.
+
+1. WiFi kantor ONNI Group
+Kabel, switch, dan access point Ruijie Reyee. Di jaringan dengan satu access point, jumlahnya 60 sampai 165 perangkat per hari. Tes kecepatan di dekat access point: 94 Mbps.
+
+2. Jaringan DevFest Jakarta 2026
+Acara GDG Jakarta di TMII, 1 November 2026. Eric dari Revolta satu dari empat orang di tim jaringannya. Router utamanya MikroTik CCR2004, dengan VLAN terpisah untuk peserta, workshop, panggung, kru, dan registrasi. Puncaknya 434 perangkat peserta, pukul 11.52.
+
+Foto lengkap dan grafik pemakaiannya ada di revolta.id/portofolio.
+
+Kantor baru, WiFi yang sering putus, atau acara bulan depan? Ceritakan kondisinya ke WhatsApp 0821-2560-9413 (dijawab tim Algo Network, grup induk Revolta). Konsultasi awal gratis.
+
+Isi layar, label perangkat, dan nama orang di foto kami samarkan.
+
+#JaringanKantor #WiFiKantor #MikroTik #DevFestJakarta #Revolta

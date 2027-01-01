@@ -1,0 +1,13 @@
+“Lho, tadi saya sudah ditelepon teman Mas.” 😅
+
+Kalau kamu pernah dengar kalimat ini, coba buka dua tugas telepon tadi di CRM. Bandingkan kode permintaannya.
+
+Kalau kodenya sama, cek siapa yang membagikan tugas. Bisa jadi sistem sudah menunjuk satu staf, lalu admin membagikan tugas yang sama ke staf lain.
+
+Kalau kodenya berbeda, cek riwayat formulir di website. Mungkin sistem mengirim ulang isian yang sama karena belum menerima konfirmasi. Bisa juga pelanggan memang minta dua penawaran untuk acara berbeda.
+
+Jadi, jangan buru-buru menghapus salah satunya hanya karena nomor teleponnya sama.
+
+Megalogic membantu tim sales menghubungkan website dengan CRM. Pernah ketemu kasus serupa? Ceritakan lewat DM pakai contoh rekaan, tanpa data pelanggan.
+
+#Megalogic #IntegrasiCRM #TimSales

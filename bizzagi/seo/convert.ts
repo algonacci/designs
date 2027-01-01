@@ -1,69 +1,37 @@
-// Converts rendered Bizzagi PNGs into shipping assets inside Bizzagi/assets/img/:
-//   banner_*.png       -> Bizzagi/assets/img/og/banner_*.webp   (per-route, ~20-30 KB each)
-//   banner_home-id.png -> Bizzagi/assets/img/og.jpg             (ID default JPEG for WhatsApp/scrapers)
-//   banner_home-en.png -> Bizzagi/assets/img/og-en.jpg          (EN default JPEG)
+// Copies the finished banners into Bizzagi/public/assets/img/:
+//   banner_*.webp       -> og/banner_*.webp
+//   banner_home-id.webp -> og.jpg      (ID default JPEG for WhatsApp/scrapers)
+//   banner_home-en.webp -> og-en.jpg   (EN default JPEG)
 //
 // Usage: cd designs && bun run bizzagi/seo/convert.ts [--force]
 
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { siteDir } from "../../seo/sites";
 
-const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
-const PNG_DIR = join(SCRIPT_DIR, "..", "..", "output", "bizzagi", "seo");
-const IMG_DIR = join(SCRIPT_DIR, "..", "..", "..", "Bizzagi", "assets", "img");
+const SOURCE_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "output", "bizzagi", "seo");
+const IMG_DIR = join(siteDir("Bizzagi"), "public", "assets", "img");
 const OG_DIR = join(IMG_DIR, "og");
-
 const FORCE = process.argv.includes("--force");
-const BATCH = 8;
 
-async function main() {
-  if (!existsSync(PNG_DIR)) {
-    console.log("No PNGs at " + PNG_DIR + " — run render.ts first.");
-    process.exit(1);
-  }
+const banners = readdirSync(SOURCE_DIR).filter((f) => f.endsWith(".webp"));
+if (banners.length === 0) throw new Error(`No banners in ${SOURCE_DIR}, run render.ts first`);
+if (!existsSync(OG_DIR)) mkdirSync(OG_DIR, { recursive: true });
 
-  const pngs = readdirSync(PNG_DIR)
-    .filter((f) => f.endsWith(".png"))
-    .sort();
-  if (pngs.length === 0) {
-    console.log("No PNGs to convert — run render.ts first.");
-    process.exit(1);
-  }
-
-  if (!existsSync(OG_DIR)) mkdirSync(OG_DIR, { recursive: true });
-
-  console.log(`Converting ${pngs.length} PNGs to WebP...\n`);
-  for (let i = 0; i < pngs.length; i += BATCH) {
-    await Promise.all(
-      pngs.slice(i, i + BATCH).map(async (png) => {
-        const name = basename(png, ".png");
-        const outPath = join(OG_DIR, name + ".webp");
-        if (!FORCE && existsSync(outPath)) {
-          return;
-        }
-        await sharp(join(PNG_DIR, png)).webp({ quality: 88 }).toFile(outPath);
-      }),
-    );
-  }
-
-  for (const [srcName, dstName] of [
-    ["banner_home-id.png", "og.jpg"],
-    ["banner_home-en.png", "og-en.jpg"],
-  ]) {
-    const src = join(PNG_DIR, srcName);
-    if (existsSync(src)) {
-      await sharp(src).jpeg({ quality: 86, progressive: true }).toFile(join(IMG_DIR, dstName));
-      console.log(`  OK ${dstName} (from ${srcName})`);
-    }
-  }
-
-  const done = readdirSync(OG_DIR).filter((f) => f.endsWith(".webp"));
-  console.log(`\nDone! ${done.length} WebP banners written to ${OG_DIR}`);
+let copied = 0;
+for (const file of banners) {
+  if (!FORCE && existsSync(join(OG_DIR, file))) continue;
+  copyFileSync(join(SOURCE_DIR, file), join(OG_DIR, file));
+  copied++;
 }
-
-main().catch((err) => {
-  console.error("Fatal:", err);
-  process.exit(1);
-});
+for (const [source, target] of [
+  ["banner_home-id.webp", "og.jpg"],
+  ["banner_home-en.webp", "og-en.jpg"],
+] as const) {
+  if (!FORCE && existsSync(join(IMG_DIR, target))) continue;
+  await sharp(join(SOURCE_DIR, source)).jpeg({ quality: 86, progressive: true }).toFile(join(IMG_DIR, target));
+  console.log(`  OK ${target} (from ${source})`);
+}
+console.log(`Done! ${copied} of ${banners.length} banners copied to ${OG_DIR}`);
